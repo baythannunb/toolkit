@@ -79,11 +79,12 @@ if(!window.claude){window.claude={use:function(n){return Promise.resolve(n==='do
 </script>
 </head>
 <body data-s="home">
-<header><svg viewBox='0 0 64 64' width='46' height='46' aria-hidden='true' style='flex:none'><rect x='1' y='1' width='62' height='62' rx='15' fill='#0b0b0d' stroke='#3a3e48' stroke-width='1.5'/><path d='M10 25h6.5l10-8v30l-10-8H10z' fill='#fff'/><path d='M34 27q4 5 0 10' fill='none' stroke='#5b8cff' stroke-width='2.8' stroke-linecap='round'/><rect x='42' y='11' width='11' height='20' rx='5.5' fill='#2f6bff'/><path d='M42 20.5h11M42 25h11' stroke='#0b0b0d' stroke-width='1.3' opacity='.55'/><path d='M39 27q0 12.5 8.5 12.5T56 27' fill='none' stroke='#fff' stroke-width='2.4' stroke-linecap='round'/><path d='M47.5 39.5V45' stroke='#fff' stroke-width='2.4' stroke-linecap='round'/><path d='M11 51.5Q24 58 34 51.5T47.5 45' fill='none' stroke='#ff3b43' stroke-width='3' stroke-linecap='round'/><circle cx='11' cy='51.5' r='2.6' fill='#ff3b43'/></svg><h1 aria-label='Engineer’s Toolkit, version 4.20'><span class='w1'>ENGINEER’S</span><span class='w2'>TOOLKIT</span><span class='sub2' id='ver'>Version 4.20</span></h1><button id="help" type="button" aria-label="Help: open the user guide">?</button></header>
+<header><svg viewBox='0 0 64 64' width='46' height='46' aria-hidden='true' style='flex:none'><rect x='1' y='1' width='62' height='62' rx='15' fill='#0b0b0d' stroke='#3a3e48' stroke-width='1.5'/><path d='M10 25h6.5l10-8v30l-10-8H10z' fill='#fff'/><path d='M34 27q4 5 0 10' fill='none' stroke='#5b8cff' stroke-width='2.8' stroke-linecap='round'/><rect x='42' y='11' width='11' height='20' rx='5.5' fill='#2f6bff'/><path d='M42 20.5h11M42 25h11' stroke='#0b0b0d' stroke-width='1.3' opacity='.55'/><path d='M39 27q0 12.5 8.5 12.5T56 27' fill='none' stroke='#fff' stroke-width='2.4' stroke-linecap='round'/><path d='M47.5 39.5V45' stroke='#fff' stroke-width='2.4' stroke-linecap='round'/><path d='M11 51.5Q24 58 34 51.5T47.5 45' fill='none' stroke='#ff3b43' stroke-width='3' stroke-linecap='round'/><circle cx='11' cy='51.5' r='2.6' fill='#ff3b43'/></svg><h1 aria-label='Engineer’s Toolkit, version 4.21'><span class='w1'>ENGINEER’S</span><span class='w2'>TOOLKIT</span><span class='sub2' id='ver'>Version 4.21</span></h1><button id="help" type="button" aria-label="Help: open the user guide">?</button></header>
 <div id="bar" hidden><button id="back">‹ Home</button><span id="btitle"></span></div>
 <main>
 
 <section id="home">
+ <div class="res" id="bkban" hidden style="border-left:4px solid var(--warn);margin:8px 0 4px"><b id="bkbt"></b><p class="note" id="bkbp" style="margin:4px 0 8px"></p><div class="rowb"><button class="btn" id="bkbgo" type="button">Back up now</button><button class="btn2" id="bkblater" type="button">Later</button></div></div>
  <p class='note' style='margin:8px 0 12px'>Choose a section</p>
  <div class='tiles'>
   <button class='tile' data-t='tix' style='--c:#2f6bff'><svg viewBox='0 0 24 24'><rect x='5' y='4' width='14' height='17' rx='2'/><path d='M9 4h6v3H9zM8 11h8M8 15h8'/></svg><b>Service tickets</b><span>New ticket and search</span></button>
@@ -799,7 +800,9 @@ $('svw').oninput=function(e){var i=e.target.id;if(i=='sq')SV.q=e.target.value;el
 /* backup and restore */
 function dstr(iso){try{return new Date(iso).toLocaleString('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})}catch(e){return String(iso)}}
 function lb(){try{return localStorage.getItem('tk-lastbackup')||''}catch(e){return ''}}
-function bkInfo(){var np=svy.reduce(function(a,s){return a+s.fs.reduce(function(b,f){return b+(f.n||0)},0)},0),has=tix.length||svy.length||np||Object.keys(TL.days).length,l=lb(),days=l?Math.floor((Date.now()-new Date(l))/864e5):0,
+function bkBan(){var el=$('bkban');if(!el)return;var np=svy.reduce(function(a,s){return a+s.fs.reduce(function(b,f){return b+(f.n||0)},0)},0),has=tix.length||svy.length||np||eq.length||Object.keys(TL.days).length,l=lb(),days=l?Math.floor((Date.now()-new Date(l))/864e5):0,td=new Date().toISOString().slice(0,10),ds='';try{ds=localStorage.getItem('tk-bkdis')||''}catch(e){}
+ var show=has&&(!l||days>=7)&&ds!==td;el.hidden=!show;if(!show)return;$('bkbt').textContent=l?'Time for a backup':'No backup yet';$('bkbp').textContent=l?'Your last backup was '+pl(days,'day')+' ago ('+dstr(l)+'). Save a copy to Files or iCloud Drive so a lost or reset phone does not lose your work.':'Your tickets and photos are stored on this phone. Save a copy to Files or iCloud Drive so a lost or reset phone does not lose your work.'}
+function bkInfo(){bkBan();var np=svy.reduce(function(a,s){return a+s.fs.reduce(function(b,f){return b+(f.n||0)},0)},0),has=tix.length||svy.length||np||Object.keys(TL.days).length,l=lb(),days=l?Math.floor((Date.now()-new Date(l))/864e5):0,
  h=esc(pl(tix.length,'ticket')+' \u00b7 '+pl(svy.length,'survey')+' \u00b7 '+pl(np,'photo')+(Object.keys(TL.days).length?' \u00b7 '+pl(Object.keys(TL.days).length,'time log day'):''))+' on this phone.<br>';
  h+=l?'Last backup: '+esc(dstr(l))+(days>=7?' <span class="warn">(over a week ago)</span>':''):(has?'<span class="warn">No backup yet.</span>':'No backup yet.');
  $('bkinfo').innerHTML=h;var t=$('bkt');if(t)t.innerHTML=l?(days>=7?'<span class="warn">Backup over a week old</span>':'Last backup '+esc(dstr(l))):(has?'<span class="warn">No backup yet</span>':'Save a copy of your data')}
@@ -812,6 +815,7 @@ function recount(){return allPh().then(function(L){var m={};L.forEach(function(p
 function saveFile(name,blob){return new Promise(function(res,rej){
  function fb(){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},4000);res({status:'saved'})}
  if(window.claude&&claude.use){claude.use('downloads').then(function(d){if(!d)return fb();d.save({filename:name,data:blob}).then(res,rej)},fb)}else fb()})}
+document.addEventListener('click',function(e){var id=e.target&&e.target.id;if(id=='bkbgo'){tab('bkp');doBackup()}else if(id=='bkblater'){try{localStorage.setItem('tk-bkdis',new Date().toISOString().slice(0,10))}catch(x){}bkBan()}});
 function doBackup(){var inc=$('bkph').checked,b=$('bkgo');b.disabled=true;toast('Preparing backup\u2026');
  (inc?allPh():Promise.resolve([])).then(function(L){L.sort(function(a,c){return String(a.id)<String(c.id)?-1:1});
   return Promise.all(L.map(function(p){return norm(p).then(function(x){return x.d?{id:p.id,fid:p.fid,n:p.n,d:x.d,t:x.t}:null})}))}).then(function(A){
