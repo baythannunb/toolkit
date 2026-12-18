@@ -64,7 +64,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--acc);outline-off
 #help{margin-left:auto;flex:none;width:38px;height:38px;border-radius:50%;border:2px solid #fff;background:none;color:#fff;font:800 20px/1 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;padding:0}#help:focus-visible{outline:2px solid #5b8cff;outline-offset:2px}details.gs{border-top:1px solid var(--line);padding:8px 0}details.gs>summary{font-weight:600}details.gs>*:not(summary){margin-left:0}
 .ckno{display:flex;gap:10px;align-items:center;background:var(--tint);border-radius:10px;padding:12px;margin:0 0 8px;font-size:16px}.ckw{border:1px solid var(--line);border-radius:10px;padding:10px;margin:0 0 10px}.ckw input[type=checkbox],.ckno input{width:22px;height:22px;margin:0;flex:none}.ckall,.ckb label,.ckact label,.ckd label{display:flex;gap:6px;align-items:center;margin:0}.ckall{margin:0 0 6px}.ckr{padding:8px 0;border-top:1px solid var(--line)}.ckn{font-weight:600;margin:0 0 4px}.ckb{display:flex;gap:14px;flex-wrap:wrap}.ckx{margin:6px 0 0}.ckx input.ck-v,.ckx input.ck-v2{margin:6px 0 0}.isb{margin-top:8px;border-top:2px solid var(--red);padding-top:6px}.isr{border:1px solid var(--line);border-radius:8px;padding:8px;margin:0 0 8px}.isr textarea{min-height:60px}
 [hidden]{display:none!important}
-#f_fsa{display:none!important}</style>
+#f_fsa{display:none!important}.tlhome{border:2px solid var(--red,#e0242b);border-radius:12px;padding:12px;margin:0 0 10px;text-align:center;background:rgba(224,36,43,.08)}.tlh1{font-weight:800;letter-spacing:.12em;font-size:13px;color:var(--red,#e0242b)}.tlh2{font-size:30px;font-weight:800;margin:4px 0}</style>
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -79,7 +79,7 @@ if(!window.claude){window.claude={use:function(n){return Promise.resolve(n==='do
 </script>
 </head>
 <body data-s="home">
-<header><svg viewBox='0 0 64 64' width='46' height='46' aria-hidden='true' style='flex:none'><rect x='1' y='1' width='62' height='62' rx='15' fill='#0b0b0d' stroke='#3a3e48' stroke-width='1.5'/><path d='M10 25h6.5l10-8v30l-10-8H10z' fill='#fff'/><path d='M34 27q4 5 0 10' fill='none' stroke='#5b8cff' stroke-width='2.8' stroke-linecap='round'/><rect x='42' y='11' width='11' height='20' rx='5.5' fill='#2f6bff'/><path d='M42 20.5h11M42 25h11' stroke='#0b0b0d' stroke-width='1.3' opacity='.55'/><path d='M39 27q0 12.5 8.5 12.5T56 27' fill='none' stroke='#fff' stroke-width='2.4' stroke-linecap='round'/><path d='M47.5 39.5V45' stroke='#fff' stroke-width='2.4' stroke-linecap='round'/><path d='M11 51.5Q24 58 34 51.5T47.5 45' fill='none' stroke='#ff3b43' stroke-width='3' stroke-linecap='round'/><circle cx='11' cy='51.5' r='2.6' fill='#ff3b43'/></svg><h1 aria-label='Engineer’s Toolkit, version 4.13'><span class='w1'>ENGINEER’S</span><span class='w2'>TOOLKIT</span><span class='sub2' id='ver'>Version 4.13</span></h1><button id="help" type="button" aria-label="Help: open the user guide">?</button></header>
+<header><svg viewBox='0 0 64 64' width='46' height='46' aria-hidden='true' style='flex:none'><rect x='1' y='1' width='62' height='62' rx='15' fill='#0b0b0d' stroke='#3a3e48' stroke-width='1.5'/><path d='M10 25h6.5l10-8v30l-10-8H10z' fill='#fff'/><path d='M34 27q4 5 0 10' fill='none' stroke='#5b8cff' stroke-width='2.8' stroke-linecap='round'/><rect x='42' y='11' width='11' height='20' rx='5.5' fill='#2f6bff'/><path d='M42 20.5h11M42 25h11' stroke='#0b0b0d' stroke-width='1.3' opacity='.55'/><path d='M39 27q0 12.5 8.5 12.5T56 27' fill='none' stroke='#fff' stroke-width='2.4' stroke-linecap='round'/><path d='M47.5 39.5V45' stroke='#fff' stroke-width='2.4' stroke-linecap='round'/><path d='M11 51.5Q24 58 34 51.5T47.5 45' fill='none' stroke='#ff3b43' stroke-width='3' stroke-linecap='round'/><circle cx='11' cy='51.5' r='2.6' fill='#ff3b43'/></svg><h1 aria-label='Engineer’s Toolkit, version 4.14'><span class='w1'>ENGINEER’S</span><span class='w2'>TOOLKIT</span><span class='sub2' id='ver'>Version 4.14</span></h1><button id="help" type="button" aria-label="Help: open the user guide">?</button></header>
 <div id="bar" hidden><button id="back">‹ Home</button><span id="btitle"></span></div>
 <main>
 
@@ -458,7 +458,7 @@ function rpUnLine(t){var a=rpN(t).filter(function(e){return e.u&&!e.rep});if(!a.
 function fields(){var h="";if($("ttpl").value=="pm")h+=ckTop();
  TP[$("ttpl").value].s.forEach(function(s){h+='<h3>'+s[0]+'</h3>';if($("ttpl").value=="pm"&&CKL[s[1]])h+=ckHtml(s[1])+'<p class="note">Add your own wording (optional)</p>';
   h+=s[1]=="*"?srl():(s[1]=='n'?'<label style="display:flex;gap:8px;align-items:center;margin:0 0 8px"><input type="checkbox" id="f_nn" style="width:auto;margin:0"> None</label>':'')+'<textarea id="f_'+s[1]+'"></textarea>'});
- h+='<h3>FURTHER SERVICE ACTIONS</h3><label style="display:flex;gap:8px;align-items:center;margin:0 0 8px"><input type="checkbox" id="f_nfa" style="width:auto;margin:0"> No further action</label>'+'<textarea id="f_fsa"></textarea>'+ndBlock()+rpBlock();
+ h+='<h3>FURTHER SERVICE ACTIONS</h3><label style="display:flex;gap:8px;align-items:center;margin:0 0 8px"><input type="checkbox" id="f_nfa" style="width:auto;margin:0"> No further action</label>'+'<textarea id="f_fsa"></textarea>'+rpBlock()+ndBlock();
  $("tfields").innerHTML=h;drawMM();mmFill();rpSet([]);ndFsaVis()}
 $("tcat").onchange=fillTpl;$("ttpl").onchange=fields;["lname","ltype","lch","lroom"].forEach(function(i){$(i).addEventListener("change",mmFill)});$("tfields").addEventListener("change",function(e){var m=/^f_(pc|sc|pa)$/.exec(e.target.id);if(m)mmBySerial(m[1]);
  if(e.target.id=="rpon"||e.target.id=="unon")ndFsaVis();if(e.target.id=="rpon"){$("rpw").hidden=!e.target.checked;if(e.target.checked&&$("unon")){$("unon").checked=false;$("unw").hidden=true}}if(e.target.id=="unon"){$("unw").hidden=!e.target.checked;if(e.target.checked&&$("rpon")){$("rpon").checked=false;$("rpw").hidden=true}}
@@ -918,7 +918,7 @@ function tlDayOf(t){var d=new Date(t.at),a=tlHm(t.st),z=tlHm(t.en),m=d.getHours(
 function tlAdd(kd){var n=tlNow(),k=kd=='start'?n.slice(0,10):tlState().k,tv=$('tl_at')?$('tl_at').value:'',nd=$('tl_nd')&&$('tl_nd').checked;
  if(/^\d\d:\d\d/.test(tv)){tv=tv.slice(0,5);if(nd){var d1=new Date(tlPt(k+'T'+tv));d1.setDate(d1.getDate()+1);n=tlKey(d1)+'T'+tv}else n=k+'T'+tv}
  if($('tl_at'))$('tl_at').value='';if($('tl_nd'))$('tl_nd').checked=false;
- var D=TL.days[k]||(TL.days[k]={ev:[]});D.ev.push({i:Date.now()+(++TLSEQ),k:kd,t:n});D.ev.sort(tlCmp);tlSave();toast(TLB[kd]+' '+n.slice(11));drawTl()}
+ var D=TL.days[k]||(TL.days[k]={ev:[]});D.ev.push({i:Date.now()+(++TLSEQ),k:kd,t:n});D.ev.sort(tlCmp);tlSave();toast(kd=='last'?'Heading home. Timer started.':TLB[kd]+' '+n.slice(11));drawTl()}
 function tlWhen(r){if(r.home)return 'Home';var a=r.a!=null?r.a:r.arr;if(a==null)return '';return a<720?'Morning':a<960?'Lunchtime':'Evening'}
 function tlCalc(k){
  var D=TL.days[k]||{ev:[]},ev=D.ev.slice().sort(tlCmp),legs=[],ts=null,hl=null,hh=null,warn=[],base=tlPk(k);
@@ -926,7 +926,7 @@ function tlCalc(k){
   if(e.k=='start'||e.k=='next')ts=t;
   else if(e.k=='arr'){legs.push({a:t,m:ts?Math.round((t-ts)/6e4):null});ts=null}
   else if(e.k=='last')hl=t;
-  else if(e.k=='home'){hh={a:t,m:hl?Math.round((t-hl)/6e4):null};hl=null}});
+  else if(e.k=='home'){hh={a:t,m:hl?Math.round((t-hl)/6e4):null,l:hl};hl=null}});
  var g={},order=[];
  tix.forEach(function(t){if(tlDayOf(t)!=k)return;var b=bk(t),r=g[b];if(!r){r=g[b]={site:b,calls:[],a:null,z:null,at:t.at};order.push(r)}
   if(t.call&&r.calls.indexOf(t.call)<0)r.calls.push(t.call);
@@ -937,6 +937,7 @@ function tlCalc(k){
  legs.forEach(function(l,i){if(rows[i])rows[i].tr=l.m;else rows.push({site:'Job '+(i+1)+' (no ticket yet)',calls:[],a:null,z:null,tr:l.m,wk:null,arr:Math.round((l.a-base)/6e4)})});
  if(legs.length&&legs.length!=order.length)warn.push(legs.length+' arrival'+(legs.length==1?'':'s')+' tapped but '+order.length+' site'+(order.length==1?'':'s')+' on tickets. Check the taps or the tickets.');
  if(hh){var H=Math.round((hh.a-base)/6e4);
+  if(hh.l){var lz=null;rows.forEach(function(r){if(!r.home&&r.z!=null&&(lz==null||r.z>lz))lz=r.z});var hs=(lz!=null&&base.getTime()+lz*6e4<=hh.a.getTime())?base.getTime()+lz*6e4:hh.l.getTime();hh.m=Math.round((hh.a.getTime()-hs)/6e4)}
   if(hh.m==null)warn.push('Trip home not timed. Tap Last job of the day before Arrived home.');
   if(H>=1050){var lr=rows[rows.length-1];if(lr){if(hh.m!=null)lr.tr=(lr.tr||0)+hh.m}else if(hh.m!=null)rows.push({site:'Travel home',calls:[],a:null,z:null,tr:hh.m,wk:null,arr:H})}
   else rows.push({home:true,site:'Home',sub:'Admin / standby / training',calls:[],a:H,z:1050,tr:hh.m,wk:1050-H})}
@@ -957,7 +958,7 @@ function tlWarn(k){var D=TL.days[k];if(!D||D.ev.length<2)return '';var e=D.ev.sl
  return w.length?'<p class="note warn">'+esc(w.join(' '))+'</p>':''}
 function tlOv(k,c){return tlOv0(k,c)+tlWarn(k)}
 function tlOv0(k,c){var base=tlPk(k),D=TL.days[k],it=[];
- (D?D.ev:[]).forEach(function(e){it.push({m:Math.round((tlPt(e.t)-base)/6e4),l:TLK[e.k]})});
+ (D?D.ev:[]).forEach(function(e){if(e.k=='last')return;it.push({m:Math.round((tlPt(e.t)-base)/6e4),l:TLK[e.k]})});
  c.rows.forEach(function(r){if(r.home)return;if(r.a!=null)it.push({m:r.a,l:'Work start: '+r.site});if(r.z!=null)it.push({m:r.z,l:'Work end: '+r.site})});
  if(!it.length)return '';
  it.sort(function(x,y){return x.m-y.m});
@@ -971,14 +972,20 @@ function tlEvEdit(k){var D=TL.days[k];if(!D)return '';
  D.ev.forEach(function(e){h+='<div class="row tle"><span class="tlk">'+esc(TLK[e.k])+'</span><input type="datetime-local" class="tl-t" value="'+esc(e.t)+'" data-d="'+k+'" data-i="'+e.i+'"><button class="btn2 tl-del" data-d="'+k+'" data-i="'+e.i+'" aria-label="Delete this tap">\u00d7</button></div>'});
  h+='<div class="row tle tladd"><select class="tl-k">'+Object.keys(TLK).map(function(x){return '<option value="'+x+'">'+esc(TLB[x])+'</option>'}).join('')+'</select><input type="datetime-local" class="tl-n" value="'+k+'T12:00"><button class="btn2 tl-add" data-d="'+k+'">Add tap</button></div>';
  return h+'<button class="btn2 tl-clr" data-d="'+k+'" style="margin-top:8px">Clear this day\u2019s taps</button>'}
+
+function tlLive(st){var m=Math.max(0,Math.floor((Date.now()-st)/6e4));return Math.floor(m/60)+' h '+tlPad(m%60)+' min'}
+setInterval(function(){var e=document.getElementById('tl_live');if(e&&e.dataset.s)e.textContent=tlLive(+e.dataset.s)},15000);
 function drawTl(){
  var S=tlState(),k=S.k,c=tlCalc(k),isT=k==tlKey(new Date()),h='<div class="card"><h2 style="margin:0 0 4px">'+(isT?'Today':'Open day')+'</h2><p class="note" style="margin:0 0 8px">'+esc(tlLong(k))+'</p>',tt=S.t?S.t.slice(11):'',nx;
- var msg={'':'Not started. Tap when you leave home.',home:'Day finished. Arrived home at '+tt+'.',start:'Travelling since '+tt+' (left home).',next:'Travelling to the next job since '+tt+'.',arr:'On site since '+tt+'. Work time comes from your tickets.',last:'Heading home since '+tt+'.'}[S.l];
- h+='<p style="margin:0 0 8px"><b>'+esc(msg)+'</b></p>';
+ var msg={'':'Not started. Tap when you leave home.',home:'Day finished. Arrived home at '+tt+'.',start:'Travelling since '+tt+' (left home).',next:'Travelling to the next job since '+tt+'.',arr:'On site since '+tt+'. Work time comes from your tickets.',last:'Heading home.'}[S.l];
+ if(S.l=='last'){var lz2=null;c.rows.forEach(function(r){if(!r.home&&r.z!=null&&(lz2==null||r.z>lz2))lz2=r.z});var tp=tlPt(S.t).getTime(),st=(lz2!=null&&tlPk(k).getTime()+lz2*6e4<=Date.now())?tlPk(k).getTime()+lz2*6e4:tp;
+  h+='<div class="tlhome"><div class="tlh1">HEADING HOME</div><div class="tlh2" id="tl_live" data-s="'+st+'">'+tlLive(st)+'</div><p class="note" style="margin:4px 0 0">'+(st!=tp?'Timer started from the end time on your last ticket ('+tlMm(lz2)+').':'Timer started when you tapped Last job of the day ('+esc(tt)+'). It will use the end time from your last ticket once that is saved.')+' Tap Arrived home when you get in.</p></div>'}
+ else h+='<p style="margin:0 0 8px"><b>'+esc(msg)+'</b></p>';
  nx={'':['start'],home:['start'],start:['arr'],next:['arr'],arr:['next','last'],last:['home']}[S.l]||['start'];
  h+='<div class="tlat"><label class="note" for="tl_at">Forgot to tap? Pick the time first, then tap the button. Leave it empty to use the time now.</label><div class="row"><input type="time" id="tl_at" step="60" aria-label="Time for the next tap"><label style="display:flex;gap:6px;align-items:center;margin:0 0 8px;font-size:14px"><input type="checkbox" id="tl_nd" style="width:auto;margin:0"> Next day (after midnight)</label></div></div>';
  nx.forEach(function(x,i){h+='<button class="'+(i?'btn2':'btn')+' tlb" data-tk="'+x+'">'+esc(TLB[x])+'</button>'});
  if(S.l)h+='<button class="btn2" id="tl_undo" style="width:100%;margin-top:6px">Undo last tap</button>';
+ if(S.l=='arr')h+='<p class="note" style="margin:6px 0 0">Last job of the day does not add a time. Your end time comes from the ticket. It just starts the timer for the trip home.</p>';
  h+=tlOv(k,c)+'<div style="margin-top:12px">'+tlTbl(c)+'</div></div>';
  var kv=$('tl_at')?$('tl_at').value:'',kn=$('tl_nd')?$('tl_nd').checked:false;
  $('tl_today').innerHTML=h;if($('tl_at'))$('tl_at').value=kv;if($('tl_nd'))$('tl_nd').checked=kn;
@@ -1110,7 +1117,7 @@ var G=[
 ]},
 {id:'timelog',t:`Time log`,s:[
  {t:`What the Time log does`,k:`time log timesheet travel work hours day month decimal`,h:`<ul><li>It records your travel and work for each day, so you can fill in your timesheet.</li><li>Travel comes from the buttons you tap. Work comes from the start and end times on your tickets.</li><li>Hours are shown as decimals. For example 1.50 is one and a half hours.</li></ul>`},
- {t:`The day buttons`,k:`buttons start work day arrived at site next job last job arrived home tap undo leave home`,h:`<ol><li>Tap <b>Start work day</b> when you leave home.</li><li>Tap <b>Arrived at site</b> when you get there.</li><li>When the job is done, tap <b>Next job</b> if you are driving to another site, or <b>Last job of the day</b> if you are heading home.</li><li>Tap <b>Arrived home</b> when you get in.</li></ol><p class='note'>Each tap stamps the time from your phone. <b>Undo last tap</b> removes the most recent one.</p><ul><li><b>Missed a whole day?</b> Open <b>Add a tap for another day</b> near the top, pick the event, the date and the time, and tap Add. Do that for each event.</li><li><b>Forgot to tap today?</b> Pick the time in the box above the buttons, for example 06:30, then tap the button. It is saved at that time on the day you are on. Tick <b>Next day</b> for a time after midnight. Leave the box empty to use the time right now.</li><li>You can also fix any time in the list under the day. If two arrivals or out-of-order times show up, a warning appears under the Day overview.</li></ul>`},
+ {t:`The day buttons`,k:`buttons start work day arrived at site next job last job arrived home tap undo leave home`,h:`<ol><li>Tap <b>Start work day</b> when you leave home.</li><li>Tap <b>Arrived at site</b> when you get there.</li><li>When the job is done, tap <b>Next job</b> if you are driving to another site, or <b>Last job of the day</b> if you are heading home. Last job of the day does not add a time to the log. Your end time comes from the ticket, and the tap starts a red <b>Heading home</b> timer.</li><li>Tap <b>Arrived home</b> when you get in. The trip home is counted from the end time on your last ticket to this tap.</li></ol><p class='note'>Each other tap stamps the time from your phone. <b>Undo last tap</b> removes the most recent one.</p><ul><li><b>Missed a whole day?</b> Open <b>Add a tap for another day</b> near the top, pick the event, the date and the time, and tap Add. Do that for each event.</li><li><b>Forgot to tap today?</b> Pick the time in the box above the buttons, for example 06:30, then tap the button. It is saved at that time on the day you are on. Tick <b>Next day</b> for a time after midnight. Leave the box empty to use the time right now.</li><li>You can also fix any time in the list under the day. If two arrivals or out-of-order times show up, a warning appears under the Day overview.</li></ul>`},
  {t:`How travel and work are worked out`,k:`travel work total morning lunchtime evening home row admin standby training 5:30 site rows call numbers midnight`,h:`<ul><li>Each site gets one row per day. Its start is the earliest start time and its end is the latest end time across that site\u2019s tickets.</li><li><b>Work</b> is end minus start. <b>Travel</b> is the time from leaving home, or from finishing the last job, until you tapped Arrived at site. <b>Total</b> is travel plus work.</li><li>Rows are labelled Morning (before 12:00), Lunchtime (12:00 to 16:00) and Evening (16:00 onwards). A job that runs past midnight counts for the day it started.</li><li>The <b>Day overview</b> under the buttons lists your taps and the work start and end in order. Times after midnight are marked (+1 day). A day that starts on Monday and ends with you getting home on Tuesday morning stays one day, filed under Monday.</li><li>If you get home <b>after 5:30 pm</b>, the trip home is added to the travel of the last job.</li><li>If you get home <b>before 5:30 pm</b>, a Home row is added: Admin / standby / training, from the time you got home until 5:30 pm, with the trip home as its travel.</li></ul>`},
  {t:`Start and end times on tickets`,k:`working hours start end tickets time on site start of work end of work`,h:`<ul><li>Every ticket has <b>Start of work</b> and <b>End of work</b>. Fill both in, because the Time log reads them.</li><li>They are not copied with the ticket and are not in the PDF.</li><li>A ticket with no end time shows a warning in the Time log and has no work hours.</li></ul>`},
  {t:`Fixing a missed tap`,k:`missed forgot tap edit change time delete add clear correct wrong`,h:`<ol><li>Open the day in the month list under the buttons.</li><li>Under <b>Taps for this day</b>, change a time, tap <b>\u00d7</b> to delete a tap, or pick a tap type and time and tap <b>Add tap</b>.</li><li>The table updates straight away.</li></ol>`},
