@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Engineer’s Toolkit</title>
+<meta name="claude:search" content="A phone-friendly toolkit for audio and PAVA engineers. Log site attendance, preventative maintenance and remote support tickets by court or council site and copy them as text, search past tickets, save tickets as PDF, and follow Fluke 115 and NTI Minirator test guides with diagrams, look up XLR, jack, Speakon and RJ45 wiring, typical multimeter readings for open and short circuits, and use Ohm’s law and 100 V line calculators. Works as a Home Screen web app.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Toolkit">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+:root{--bg:#f2f3f5;--card:#fff;--ink:#0b0b0d;--mute:#5d6470;--line:#d9dce2;--acc:#2f6bff;--acc-ink:#fff;--warn:#c8101b;--ok:#17803d;--red:#d4111c;--head:#0b0b0d;--tint:#e8eefc;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b0b0d;--card:#151518;--ink:#f4f5f7;--mute:#9aa1ad;--line:#2a2b30;--acc:#2f6bff;--acc-ink:#fff;--warn:#ff5a5f;--ok:#4cd48a;--red:#ff3b43;--head:#000;--tint:#10203f}}
+:root[data-theme="dark"]{--bg:#0b0b0d;--card:#151518;--ink:#f4f5f7;--mute:#9aa1ad;--line:#2a2b30;--acc:#2f6bff;--acc-ink:#fff;--warn:#ff5a5f;--ok:#4cd48a;--red:#ff3b43;--head:#000;--tint:#10203f}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*:before,*:after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding-bottom:48px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--head);z-index:10}
+header{display:flex;align-items:center;gap:12px;background:var(--head);color:#fff;padding:14px 16px 12px;border-bottom:3px solid var(--red)}
+h1{margin:0;line-height:1;display:flex;flex-direction:column;gap:4px;flex:1}.w1{font-size:11px;letter-spacing:.22em;font-weight:700;color:#9fb6ff}.w2{font-size:25px;font-weight:900;letter-spacing:.02em}.sub2{font-size:12px;color:#a9afba;margin-top:2px}
+h2{font-size:17px;margin:0 0 8px}
+h3{font-size:15px;margin:14px 0 4px}
+main{padding:8px 16px;max-width:720px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;margin:0 0 12px}details.card{border-left:4px solid var(--acc)}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+nav button{flex:1;border:0;background:none;color:var(--mute);font:600 13px/1 inherit;padding:14px 4px 12px}
+nav button[aria-selected="true"]{color:var(--acc);box-shadow:inset 0 3px 0 var(--acc)}
+input,textarea,select{width:100%;font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);margin:0 0 8px}
+textarea{min-height:90px;resize:vertical}
+.btn{background:var(--acc);color:var(--acc-ink);border:0;border-radius:8px;padding:12px 16px;font-family:inherit;font-weight:700;font-size:15px}
+.x{background:none;border:0;color:var(--mute);font-size:22px;padding:0 6px}
+.row{display:flex;gap:8px;align-items:flex-start}
+.row>*{flex:1}
+.item{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
+.item input[type=checkbox]{width:22px;height:22px;margin:2px 0 0;flex:none}
+.item .t{flex:1}
+.done .t b{text-decoration:line-through;color:var(--mute)}
+.sub{color:var(--mute);font-size:14px;white-space:pre-wrap}
+.due{color:var(--warn);font-size:13px;font-weight:700}.hok{color:#17a34a;font-size:13px;font-weight:700}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:600}
+.scroll{overflow-x:auto}
+.res{font-variant-numeric:tabular-nums;background:var(--tint);background:color-mix(in srgb,var(--acc) 12%,var(--card));border-radius:8px;padding:10px;margin-top:6px;font-size:15px}
+.note{font-size:13px;color:var(--mute)}
+.empty{color:var(--mute);padding:8px 0}
+.warn{color:var(--warn)}
+.pins{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-size:15px}
+ul,ol{padding-left:20px;margin:6px 0}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:6px 12px;font-family:inherit;font-weight:600;font-size:13px}.chip[aria-pressed="true"]{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}pre{white-space:pre-wrap;font:14px/1.4 -apple-system,sans-serif;margin:8px 0}summary{cursor:pointer}.btn2{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:9px 12px;font-family:inherit;font-weight:600;font-size:14px;margin:0 6px 6px 0}.chips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px;align-items:center}nav{display:none!important}
+body[data-s=tix]{--acc:#2f6bff;--acc-ink:#fff}body[data-s=ref]{--acc:var(--ink);--acc-ink:var(--card)}body[data-s=calc]{--acc:#f2a900;--acc-ink:#0b0b0d}body[data-s=svy]{--acc:#e0242b;--acc-ink:#fff}body[data-s=gde]{--acc:#0f9d8a;--acc-ink:#fff}body[data-s=bkp]{--acc:#5b6472;--acc-ink:#fff}body[data-s=db]{--acc:#7c4dff;--acc-ink:#fff}body[data-s=sct]{--acc:#17a34a;--acc-ink:#fff}body[data-s=tlog]{--acc:#c2255c;--acc-ink:#fff}.tlw{overflow-x:auto;-webkit-overflow-scrolling:touch}.tlt{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}.tlt th,.tlt td{border-bottom:1px solid var(--line);padding:6px 6px;text-align:left;vertical-align:top}.tlt th{font-size:11px;color:var(--mute);text-transform:uppercase}.tlg{font-size:11px;font-weight:800;color:var(--acc);text-transform:uppercase}.tlb{display:block;width:100%;margin:8px 0 0;padding:18px 16px;font-size:18px}.tlwk{margin:16px 0 6px;font-size:14px;color:var(--mute)}.tle{align-items:center;margin:4px 0}.tlk{flex:1;font-size:13px}.tle input,.tle select{flex:1;min-width:0}.tld summary{padding:2px 0}.tlov{margin:8px 0 0;padding-left:18px;font-size:14px}.tlov li{margin:2px 0}.tile:last-child:nth-child(odd){grid-column:1/-1;min-height:96px}.dev summary{line-height:1.4}.dev .sub{display:block}.rprow{border:1px solid var(--line);border-radius:10px;padding:10px;margin:0 0 10px}.rprow h4{margin:10px 0 4px;font-size:13px;color:var(--mute)}.rprow input{margin-bottom:6px}.rrl{display:flex;gap:8px;align-items:center;margin:6px 0}.rrl input{width:auto;margin:0}.rprow textarea{min-height:70px}.microw{display:flex;gap:10px;align-items:center;margin:0 0 6px}.microw .note{margin:0}.mic{flex:none;padding:8px 12px}.mic.rec{background:var(--red,#e0242b);color:#fff;border-color:transparent}.tile .warn{color:var(--red,#e0242b);font-weight:700}.ndl{display:flex;gap:10px;align-items:center;margin:0 0 8px}.ndl input,.ndi input[type=checkbox]{width:22px;height:22px;margin:0;flex:none}.ndi{display:flex;gap:10px;align-items:center;margin:0 0 6px}.ndi label{flex:1;display:flex;gap:10px;align-items:center;margin:0}.ndi[hidden]{display:none}.ndi .nd-q{width:72px;margin:0;flex:none}.ndh{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+#bar{display:flex;align-items:center;gap:14px;background:var(--acc);color:var(--acc-ink);padding:8px 16px;font-weight:800;font-size:17px}#bar button{background:none;border:0;color:inherit;font-family:inherit;font-weight:700;font-size:15px;padding:8px 0}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tile{display:flex;flex-direction:column;gap:6px;align-items:flex-start;text-align:left;min-height:128px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:10px;padding:14px;font-family:inherit;font-size:16px}.tile svg{width:30px;height:30px;color:var(--c);fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.tile span{font-size:13px;color:var(--mute)}.tile.soon{opacity:.55}
+.seg{display:flex;margin:0 0 12px;border:1px solid var(--line);border-radius:8px;overflow:hidden}.seg button{flex:1;border:0;background:var(--card);color:var(--ink);padding:12px;font-family:inherit;font-weight:700;font-size:15px}.seg button[aria-pressed=true]{background:var(--acc);color:var(--acc-ink)}
+#tix[data-v=new] .vs,#tix[data-v=search] .vn{display:none}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(24px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--card);padding:10px 16px;border-radius:20px;z-index:20;font-weight:600}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--acc);outline-offset:1px}
+.chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}.chain span{border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:6px;padding:6px 10px;font-size:14px;background:var(--card)}.chain i{font-style:normal;color:var(--mute)}
+.thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0}.th{position:relative}.th img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;display:block}.th button{position:absolute;top:2px;right:2px;background:#000a;color:#fff;border:0;border-radius:50%;width:26px;height:26px}.rowb{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.rowb .btn,.rowb .btn2{margin:0}.fl{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.fl b{display:block}
+#vw{position:fixed;inset:0;background:#000;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center}#vw img{max-width:100%;max-height:78vh;object-fit:contain}#vx{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:14px;background:none;border:0;color:#fff;font-size:34px}#vbar{display:flex;gap:24px;align-items:center;color:#fff;margin-top:14px;font-size:16px}#vbar button{background:#ffffff26;color:#fff;border:0;border-radius:8px;font-size:26px;padding:6px 18px}
+#help{margin-left:auto;flex:none;width:38px;height:38px;border-radius:50%;border:2px solid #fff;background:none;color:#fff;font:800 20px/1 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;padding:0}#help:focus-visible{outline:2px solid #5b8cff;outline-offset:2px}details.gs{border-top:1px solid var(--line);padding:8px 0}details.gs>summary{font-weight:600}details.gs>*:not(summary){margin-left:0}
+.ckno{display:flex;gap:10px;align-items:center;background:var(--tint);border-radius:10px;padding:12px;margin:0 0 8px;font-size:16px}.ckw{border:1px solid var(--line);border-radius:10px;padding:10px;margin:0 0 10px}.ckw input[type=checkbox],.ckno input{width:22px;height:22px;margin:0;flex:none}.ckall,.ckb label,.ckact label,.ckd label{display:flex;gap:6px;align-items:center;margin:0}.ckall{margin:0 0 6px}.ckr{padding:8px 0;border-top:1px solid var(--line)}.ckn{font-weight:600;margin:0 0 4px}.ckb{display:flex;gap:14px;flex-wrap:wrap}.ckx{margin:6px 0 0}.ckx input.ck-v,.ckx input.ck-v2{margin:6px 0 0}.isb{margin-top:8px;border-top:2px solid var(--red);padding-top:6px}.isr{border:1px solid var(--line);border-radius:8px;padding:8px;margin:0 0 8px}.isr textarea{min-height:60px}
+[hidden]{display:none!important}
+</style>
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b0b0d"><link rel="icon" href="data:image/png;base64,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">
+<script>
+/* hosted build: ordinary file download in place of the claude.ai download tool */
+if(!window.claude){window.claude={use:function(n){return Promise.resolve(n==='downloads'?{save:function(o){var a=document.createElement('a');a.href=URL.createObjectURL(o.data);a.download=o.filename;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},4000);return Promise.resolve({status:'saved'})}}:null)}}}
+/* ask the phone to keep this app's data, and warn if it cannot */
+(function(){var ok=false;try{localStorage.setItem('tk-probe','1');ok=localStorage.getItem('tk-probe')==='1';localStorage.removeItem('tk-probe')}catch(e){}
+ if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(function(){});
+ if(!ok)addEventListener('DOMContentLoaded',function(){var d=document.createElement('div');d.style.cssText='position:fixed;left:0;right:0;top:0;z-index:99999;background:#c8101b;color:#fff;padding:10px 14px;font:600 14px -apple-system,sans-serif;text-align:center';d.textContent='This browser is not keeping app data. Open the app from its Home Screen icon and not in a private tab.';document.body.appendChild(d)})})();
+</script>
+</head>
+<body data-s="home">
+<header><svg viewBox='0 0 64 64' width='46' height='46' aria-hidden='true' style='flex:none'><rect x='1' y='1' width='62' height='62' rx='15' fill='#0b0b0d' stroke='#3a3e48' stroke-width='1.5'/><path d='M10 25h6.5l10-8v30l-10-8H10z' fill='#fff'/><path d='M34 27q4 5 0 10' fill='none' stroke='#5b8cff' stroke-width='2.8' stroke-linecap='round'/><rect x='42' y='11' width='11' height='20' rx='5.5' fill='#2f6bff'/><path d='M42 20.5h11M42 25h11' stroke='#0b0b0d' stroke-width='1.3' opacity='.55'/><path d='M39 27q0 12.5 8.5 12.5T56 27' fill='none' stroke='#fff' stroke-width='2.4' stroke-linecap='round'/><path d='M47.5 39.5V45' stroke='#fff' stroke-width='2.4' stroke-linecap='round'/><path d='M11 51.5Q24 58 34 51.5T47.5 45' fill='none' stroke='#ff3b43' stroke-width='3' stroke-linecap='round'/><circle cx='11' cy='51.5' r='2.6' fill='#ff3b43'/></svg><h1 aria-label='Engineer’s Toolkit, version 4.5'><span class='w1'>ENGINEER’S</span><span class='w2'>TOOLKIT</span><span class='sub2' id='ver'>Version 4.5</span></h1><button id="help" type="button" aria-label="Help: open the user guide">?</button></header>
+<div id="bar" hidden><button id="back">‹ Home</button><span id="btitle"></span></div>
+<main>
+
+<section id="home">
+ <p class='note' style='margin:8px 0 12px'>Choose a section</p>
+ <div class='tiles'>
+  <button class='tile' data-t='tix' style='--c:#2f6bff'><svg viewBox='0 0 24 24'><rect x='5' y='4' width='14' height='17' rx='2'/><path d='M9 4h6v3H9zM8 11h8M8 15h8'/></svg><b>Service tickets</b><span>New ticket and search</span></button>
+  <button class='tile' data-t='tlog' style='--c:#c2255c'><svg viewBox='0 0 24 24'><circle cx='12' cy='13' r='8'/><path d='M12 9v4l3 2M9 3h6'/></svg><b>Time log</b><span>Travel and work hours</span></button>
+  <button class='tile' data-t='ref' style='--c:var(--ink)'><svg viewBox='0 0 24 24'><path d='M5 4h13v15H7a2 2 0 0 0-2 2z'/><path d='M9 8h6'/></svg><b>Look up</b><span>Wiring, meters, test guides</span></button>
+  <button class='tile' data-t='calc' style='--c:#f2a900'><svg viewBox='0 0 24 24'><rect x='5' y='3' width='14' height='18' rx='2'/><path d='M8 7h8M8 12h2M12 12h2M8 16h2M12 16h2'/></svg><b>Calculator</b><span>Ohm’s law, 100 V lines, amps</span></button>
+  <button class='tile' data-t='svy' style='--c:#e0242b'><svg viewBox='0 0 24 24'><rect x='3' y='7' width='18' height='13' rx='2'/><circle cx='12' cy='13.5' r='3.5'/><path d='M8 7l1.5-3h5L16 7'/></svg><b>Survey photos</b><span>Folders and site photos</span></button>
+  <button class='tile' data-t='sct' style='--c:#17a34a'><svg viewBox='0 0 24 24'><circle cx='12' cy='8' r='3.5'/><path d='M5 20c0-4 3-6 7-6s7 2 7 6'/></svg><b>Site information</b><span>Contacts and access codes</span></button>
+  <button class='tile' data-t='db' style='--c:#7c4dff'><svg viewBox='0 0 24 24'><ellipse cx='12' cy='6' rx='7' ry='3'/><path d='M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3'/></svg><b>Equipment database</b><span>Serials, makes and models</span></button>
+  <button class='tile' data-t='gde' style='--c:#0f9d8a'><svg viewBox='0 0 24 24'><circle cx='12' cy='12' r='9'/><path d='M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 1-1 1.7M12 17h.01'/></svg><b>User guide</b><span>How to use each section</span></button>
+  <button class='tile' data-t='bkp' style='--c:#5b6472'><svg viewBox='0 0 24 24'><path d='M12 4v10M8 10l4 4 4-4'/><path d='M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3'/></svg><b>Backup and restore</b><span id='bkt'>Save a copy of your data</span></button>
+ </div>
+</section>
+
+<section id="tlog" hidden>
+ <div id="tl_today"></div>
+ <div class="card"><div class="row"><button class="btn2" id="tl_prev" aria-label="Previous month">‹</button><b id="tl_lab" style="flex:1;text-align:center"></b><button class="btn2" id="tl_next" aria-label="Next month">›</button></div>
+  <button class="btn2" id="tl_copy" style="width:100%;margin-top:8px">Copy month as text</button></div>
+ <div id="tl_days"></div>
+ <details class="card"><summary><b>Timesheet settings</b></summary>
+  <label class="note">Month starts on day<input id="tl_ms" type="number" min="1" max="31" inputmode="numeric"></label>
+  <label class="note">Week starts on<select id="tl_ws"><option value="1">Monday</option><option value="2">Tuesday</option><option value="3">Wednesday</option><option value="4">Thursday</option><option value="5">Friday</option><option value="6">Saturday</option><option value="0">Sunday</option></select></label>
+  <p class="note">Use 1 for a calendar month, or the day your timesheet month starts, for example 26.</p>
+ </details>
+</section>
+<section id="bkp" hidden>
+<div class="card" id="bk">
+  <h2>Backup and restore</h2>
+  <p class="note" id="bkinfo"></p>
+  <label style="display:flex;gap:8px;align-items:center;margin:0 0 8px"><input type="checkbox" id="bkph" checked style="width:auto;margin:0"> Include survey photos</label>
+  <div class="rowb"><button class="btn" id="bkgo" type="button">Back up now</button><button class="btn2" id="bkrs" type="button">Restore from backup</button></div>
+  <input id="bkfile" type="file" accept=".json,application/json" hidden>
+  <div id="bkmsg"></div>
+ </div>
+ <div class="card" id="tt">
+  <h2>Test tickets</h2>
+  <p class="note" id="ttinfo"></p>
+  <p class="note">15 made-up tickets (5 Court, 5 Council, 5 PAVA) for trying out every feature. They are marked TEST. Loading them again replaces the old set. Delete them all when you have finished testing.</p>
+  <div class="rowb"><button class="btn" id="ttgo" type="button">Load test tickets</button><button class="btn2" id="ttdel" type="button">Delete test tickets</button></div>
+ </div>
+</section>
+
+<section id="tix" data-v="new" hidden>
+ <div class='seg'><button data-v='new' aria-pressed='true'>New ticket</button><button data-v='search' aria-pressed='false'>Search</button></div><button id='tnew' hidden></button>
+ <div class="card vn" id="tform">
+  <p class="res" id="tedit" hidden></p>
+  <div class="row"><select id="tcat"><option>Court</option><option>Council</option><option>PAVA</option></select><select id="ttpl"></select></div>
+  <h3>Location</h3>
+  <input id="lname" list="lnames" placeholder="Name (e.g. Southend)" autocapitalize="words">
+  <datalist id="lnames"></datalist><datalist id="mklist"></datalist><datalist id="mdlist"></datalist><datalist id="rtlist"></datalist>
+  <div class="row"><select id="ltype"></select><select id="lch"><option>Court</option><option>Hearing Room</option></select><input id="lroom" placeholder="Room"></div>
+  <label style="display:flex;gap:8px;align-items:center;margin:0 0 8px"><input type="checkbox" id="lmulti" style="width:auto;margin:0"> Multiple courts</label>
+  <div id="lxw" hidden><div id="lxrows"></div><button type="button" class="btn2" id="lxadd">+ Add another room</button></div>
+  <p class='note' id='tdate' style='font-weight:700;margin:8px 0 0'></p><h3>Working hours on site <span class='note'>(not copied; the Time log uses these)</span></h3>
+  <div class="row"><label class="note">Start of work<input id="tstart" type="time"></label><label class="note">End of work<input id="tend" type="time"></label></div>
+  <h3>Call number <span class='note'>(search only, not copied)</span></h3>
+  <input id="lcall" placeholder="Call number">
+  <input id="phin" type="file" accept="image/*" hidden>
+  <div id="tfields"></div>
+  <div class="row"><button class="btn" id="tsave">Save ticket</button><button class="btn2" id="tcancel">Cancel</button></div>
+ </div>
+ <input id="tq" class="vs" type="search" placeholder="Search name, site, serial, findings">
+ <div class="row vs"><select id="fp"><option value="">All templates</option><option value="sa">Site Attendance</option><option value="pm">Preventative Maintenance</option><option value="rs">Remote Support</option></select><select id="fh"><option value="">Court / Hearing Room</option><option>Court</option><option>Hearing Room</option></select><input id="fr" placeholder="Room"></div>
+ <div class="chips vs" id="tchips"></div>
+ <div id="tlist" class="vs"></div>
+</section>
+
+<section id="sct" hidden>
+ <div class="card" id="sc_form" hidden>
+  <h2 id="sc_title">Add site</h2>
+  <input id="sc_name" list="lnames" placeholder="Name (e.g. Southend)" autocapitalize="words">
+  <div class="row"><select id="sc_type"></select><select id="sc_ch"><option>Court</option><option>Hearing Room</option></select><input id="sc_room" placeholder="Room"></div>
+  <div id="sc_cw"><h3>Contacts</h3>
+  <div id="sc_cons"></div>
+  <button type="button" class="btn2" id="sc_conadd">+ Add contact</button></div>
+  <div id="sc_kw" hidden><h3>Access codes</h3>
+  <div id="sc_codes"></div>
+  <button type="button" class="btn2" id="sc_cadd">+ Add code</button></div>
+  <div id="sc_nw"><h3>Other notes <span class="note">(optional, e.g. parking or keys)</span></h3>
+  <textarea id="sc_nt"></textarea></div>
+  <div class="row"><button class="btn" id="sc_save">Save site</button><button class="btn2" id="sc_cancel">Cancel</button></div>
+ </div>
+ <div class="card">
+  <input id="sc_q" type="search" placeholder="Search site, contact, number or code" autocomplete="off">
+ </div>
+ <h3 class="tlwk">Site contacts</h3>
+ <button class="btn" id="sc_add" style="width:100%;margin-bottom:10px">+ Add new site contact</button>
+ <div id="sc_list"></div>
+ <h3 class="tlwk">Access codes</h3>
+ <button class="btn" id="sc_kadd" style="width:100%;margin-bottom:10px">+ Add access code</button>
+ <div id="sc_klist"></div>
+</section>
+
+<section id="db" hidden>
+ <div class="card">
+  <input id="dq" type="search" placeholder="Search serial, make, model or site" autocomplete="off">
+  <div class="row"><select id="dk"><option value="">All types</option></select></div><div class="row"><select id="dmk"><option value="">All makes</option></select><select id="dmd"><option value="">All models</option></select></div>
+  <p class="note" id="dcount"></p>
+ </div>
+ <div id="dlist"></div>
+</section>
+
+<section id="gde" hidden>
+ <button class="btn2" id="gback" hidden></button>
+ <input id="gq" type="search" placeholder="Search the guide: copy, serial, zip, 100V…">
+ <div class="chips" id="gidx"></div>
+ <div id="glist"></div>
+</section>
+
+<section id="svy" hidden><div id="svw"></div><input id="sph" type="file" accept="image/*" multiple hidden><input id="spc" type="file" accept="image/*" capture="environment" hidden></section>
+
+<section id="jobs" hidden>
+ <div class="card">
+  <h2>Add a job</h2>
+  <input id="jsite" placeholder="Site (e.g. Croydon Magistrates’)">
+  <input id="jtask" placeholder="What needs doing">
+  <div class="row"><input id="jdue" type="date" aria-label="Due date"><button class="btn" id="jadd">Add job</button></div>
+ </div>
+ <div class="card"><h2>Jobs</h2><div id="jlist"></div></div>
+</section>
+
+<section id="notes" hidden>
+ <div class="card">
+  <h2>New note</h2>
+  <input id="ntitle" placeholder="Title (site, room, kit…)">
+  <textarea id="nbody" placeholder="Fault found, settings, cable numbers, who to call…"></textarea>
+  <button class="btn" id="nadd">Save note</button>
+ </div>
+ <div id="nlist"></div>
+</section>
+
+<section id="ref" hidden>
+ <input id="q" type="search" placeholder="Search: XLR, short circuit, 100V, RJ45…">
+ <div id="rlist"></div>
+</section>
+
+<section id="calc" hidden>
+ <div class="card">
+  <h2>Ohm’s law</h2>
+  <p class="note">Fill in any two values.</p>
+  <div class="row"><input id="ov" type="number" step="any" inputmode="decimal" placeholder="Volts (V)"><input id="oi" type="number" step="any" inputmode="decimal" placeholder="Amps (A)"></div>
+  <div class="row"><input id="or" type="number" step="any" inputmode="decimal" placeholder="Ohms (Ω)"><input id="op" type="number" step="any" inputmode="decimal" placeholder="Watts (W)"></div>
+  <div class="res" id="ores">V = I × R · P = V × I</div>
+ </div>
+ <div class="card">
+  <h2>Amp overload check</h2>
+  <p class='note'>Enter the amp rating and any two of volts, ohms or watts for the speaker line.</p>
+  <input id='av' type='number' step='any' inputmode='decimal' placeholder='Line volts (V)'>
+  <div class='row'><input id='az' type='number' step='any' inputmode='decimal' placeholder='Impedance (Ω)'><input id='aw' type='number' step='any' inputmode='decimal' placeholder='Load (W)'></div>
+  <input id='ar' type='number' step='any' inputmode='decimal' placeholder='Amp rating (W)'>
+  <div class='res' id='ares'>Enter the amp rating and two values.</div>
+ </div>
+ <div class='card'>
+  <h2>Line speaker load (100 V / 70 V)</h2>
+  <select id="lv"><option value="100">100 V line</option><option value="70">70 V line</option></select>
+  <input id="lw" type="number" step="any" inputmode="decimal" placeholder="Total speaker tap watts">
+  <div class="res" id="lres">Add up all the speaker taps on the line.</div>
+  <h3>Tap to impedance (100 V line)</h3>
+  <div class="scroll"><table><tr><th>Tap</th><th>1 W</th><th>2.5 W</th><th>5 W</th><th>10 W</th><th>30 W</th></tr>
+  <tr><td>Z</td><td>10 kΩ</td><td>4 kΩ</td><td>2 kΩ</td><td>1 kΩ</td><td>333 Ω</td></tr></table></div>
+  <p class='note'>Z = V² ÷ P. On a 70 V line it is 4 900 ÷ P. A speaker tapped for 100 V but fed from a 70 V line only gives about half its tap power.</p><h3>How it works</h3><p>A 100 V line carries the amp’s full output at a higher voltage, so long cable runs lose less. Each speaker has a transformer with taps marked in watts. Add up all the taps on the line to get the load. The impedance is what the amp sees. If the load is more than the amp can supply, it overloads.</p>
+ </div>
+ <div class="card">
+  <h2>Audio levels</h2>
+  <div class="scroll"><table><tr><th>Level</th><th>Reference</th><th>Volts RMS</th></tr>
+  <tr><td>0 dBu</td><td>0.775 V</td><td>0.775</td></tr>
+  <tr><td>+4 dBu</td><td>Pro line level</td><td>1.228</td></tr>
+  <tr><td>−10 dBV</td><td>Consumer line level</td><td>0.316</td></tr>
+  <tr><td>0 dBV</td><td>1 V</td><td>1.000</td></tr></table></div>
+  <p class='note'>+6 dB doubles the voltage. +3 dB doubles the power.</p><h3>What these mean</h3><p>dBu is just a way of writing a voltage. 0 dBu is 0.775 V, and every +6 dB doubles it. Audio gear works at different levels along the same scale:</p><div class='scroll'><table><tr><th>Level</th><th>About</th></tr><tr><td>Mic level</td><td>−65 to −45 dBu (a few millivolts)</td></tr><tr><td>Line level</td><td>0 to +4 dBu (about 1 V)</td></tr><tr><td>100 V line</td><td>+42 dBu (100 V)</td></tr><tr><td>70 V line</td><td>+39 dBu (70 V)</td></tr></table></div><p>Normal talking close to a court microphone comes out at roughly −65 to −50 dBu at the mic itself. It varies with the microphone and the distance. The preamp or DSP adds gain to bring it up to line level.</p>
+ </div>
+</section>
+</main>
+<div id="vw" hidden><button id="vx" aria-label="Close">×</button><img id="vimg" alt=""><div id="vbar"><button id="vp" aria-label="Previous">‹</button><span id="vc"></span><button id="vn" aria-label="Next">›</button></div></div>
+<div id="toast" hidden></div>
+
+<nav role="tablist">
+ <button role="tab" data-t="tix" aria-selected="true">Tickets</button>
+ 
+ 
+ <button role="tab" data-t="ref" aria-selected="false">Look up</button>
+ <button role="tab" data-t="calc" aria-selected="false">Calc</button>
+</nav>
+<script src="lib/jspdf.umd.min.js"></script>
+<script src="lib/jszip.min.js"></script>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function load(k){try{var v=localStorage.getItem(k);return v?JSON.parse(v):[]}catch(e){return []}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var TL={};try{var _tv=localStorage.getItem("tk-time");if(_tv)TL=JSON.parse(_tv)}catch(e){TL={}}if(!TL||!TL.days)TL={days:{},cfg:{}};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+var TABS=["home","tix","ref","calc","svy","gde","bkp","db","sct","tlog"],TITLES={tlog:"Time log",sct:"Site information",db:"Equipment database",tix:"Service tickets",ref:"Look up",calc:"Calculator",svy:"Survey photos",gde:"User guide",bkp:"Backup and restore"};function toast(m){var t=$("toast");t.textContent=m;t.hidden=false;clearTimeout(toast.k);toast.k=setTimeout(function(){t.hidden=true},2000)}
+var jobs=load("tk-jobs"),notes=load("tk-notes"),tix=load("tk-tix"),cf="",tf="";
+
+/* tickets */
+var TYPES=["","Magistrates","Family","County","Crown","Tribunals","Coroners"];
+var TP={sa:{n:"Site Attendance",t:"SITE ATTENDANCE",s:[["DESCRIPTION","d"],["SOLUTION","s"]]},pm:{n:"Preventative Maintenance",t:"PREVENTATIVE MAINTENANCE",s:[["SERIAL NUMBER/ASSET TAG","*"],["DAR AND ACCESSORIES","a"],["RECORDING","r"],["ARCHIVING","v"],["NOTES","n"]]},rs:{n:"Remote Support",t:"REMOTE SUPPORT",s:[["DESCRIPTION","d"],["SOLUTION","s"]]}};
+$("ltype").innerHTML=TYPES.map(function(t){return '<option value="'+t+'">'+(t||'Type (none)')+'</option>'}).join("");
+var CKL={a:[["td","Time and date","Time and date correct."],["tda","Time and date adjusted","Time and date adjusted.","x"],["pc","PC condition and cleanliness","Condition of the PC is healthy."],["cd","C drive space","","d","C"],["dd","D drive space","","d","D"],["ic","Desktop icons sorted","Desktop icons sorted.","x"],["rb","Recycling bin emptied","Recycling bin emptied.","x"],["sc","Screen","Screen working as intended."],["pa","Preamp","Preamp working as intended."],["mo","Mouse",""],["kb","Keyboard",""]],
+ r:[["mc","Microphones, cabling, connectors, preamp sockets and room sockets","Microphones, cabling, connectors, preamp sockets and room sockets checked. All appear healthy."],["rp","Recording process","Recording process working as intended."],["lm","Live monitoring","Live monitoring working as intended."],["vo","Volume adjustments made","Volume adjustments made.","x"]],
+ v:[["fr","FTR Reporter","Archiving process tested via FTR Reporter. Recording successfully archived to disk."],["fm","FTR Manager","Archiving process tested via FTR Manager. Recording successfully archived to disk."]]};
+function dvApply(){var lap=$("dv_lap")&&$("dv_lap").checked;if(!$("scw"))return;$("scw").hidden=lap;
+ document.querySelectorAll("#tfields .ckr[data-id=sc]").forEach(function(r){r.hidden=lap;if(lap)r.querySelectorAll("input[type=checkbox]").forEach(function(i){i.checked=false});ckRefresh(r.closest(".ckw"))})}
+function dvChange(e){var t=e.target;if(t.id!="dv_lap"&&t.id!="dv_desk")return;if(t.checked)$(t.id=="dv_lap"?"dv_desk":"dv_lap").checked=false;dvApply()}
+function dvSet(d){if(!$("dv_lap"))return;$("dv_lap").checked=d=="laptop";$("dv_desk").checked=d=="desktop";dvApply()}
+function ckRow(c){var id=c[0];
+ if(c[3]=="x")return "<div class='ckr ckact' data-id='"+id+"'><label><input type='checkbox' class='ck-x'> "+esc(c[1])+"</label></div>";
+ var ex=c[3]=="d"?"<div class='ckx' hidden><input class='ck-v' autocomplete='off' placeholder='Free space (e.g. 120 GB)' aria-label='"+esc(c[1])+" free space'><div class='ckd' hidden><label><input type='checkbox' class='ck-xd'> Recordings older than 3 years deleted</label><input class='ck-v2' autocomplete='off' placeholder='Free space now' aria-label='Free space after deleting' hidden></div></div>":"";
+ return "<div class='ckr' data-id='"+id+"'><div class='ckn'>"+esc(c[1])+"</div><div class='ckb'><label><input type='checkbox' class='ck-h'> Healthy</label><label><input type='checkbox' class='ck-u'> Not healthy</label><label><input type='checkbox' class='ck-n'> N/A</label></div>"+ex+"</div>"}
+function ckIssue(a){a=a||[];return "<div class='isr'><input class='is-i' placeholder='Issue' value='"+esc(a[0]||"")+"'><textarea class='is-d' placeholder='Description of the issue'>"+esc(a[1]||"")+"</textarea><input class='is-n' placeholder='Next steps' value='"+esc(a[2]||"")+"'><button type='button' class='btn2' data-isdel='1'>Remove issue</button></div>"}
+function ckHtml(sid){return "<div class='ckw' data-sec='"+sid+"'><label class='ckall'><input type='checkbox' class='ck-all'> <b>All healthy</b></label>"+CKL[sid].map(ckRow).join("")+"<div class='isb' hidden><h4 style='margin:4px 0'>Issues</h4><div class='isw'></div><button type='button' class='btn2' data-isadd='1'>+ Add new issue</button><p class='note'>Each issue is added to Further service actions as its own bullet point.</p></div></div>"}
+function ckTop(){return "<label class='ckno'><input type='checkbox' id='ck_none'> <b>No issues found</b></label><p class='note'>Ticks every check below as healthy and No further action, so the whole ticket is ready to copy.</p>"}
+function ckRefresh(w){var anyU=false,anyH=false,cov=true;
+ w.querySelectorAll(".ckr:not(.ckact)").forEach(function(r){if(r.hidden)return;var h=r.querySelector(".ck-h").checked,u=r.querySelector(".ck-u").checked,n=r.querySelector(".ck-n").checked;
+  if(h)anyH=true;if(u)anyU=true;if(!(h||u||n))cov=false;
+  var x=r.querySelector(".ckx");if(x){x.hidden=!(h||u);var v=r.querySelector(".ck-v");v.placeholder=u?"Free space found":"Free space (e.g. 120 GB)";r.querySelector(".ckd").hidden=!u;r.querySelector(".ck-v2").hidden=!(u&&r.querySelector(".ck-xd").checked)}});
+ w.querySelector(".ck-all").checked=cov&&anyH;
+ var b=w.querySelector(".isb");b.hidden=!anyU;if(anyU&&!b.querySelector(".isr"))b.querySelector(".isw").insertAdjacentHTML("beforeend",ckIssue())}
+function ckAllOn(w,on){w.querySelectorAll(".ckr:not(.ckact)").forEach(function(r){if(r.hidden)return;var h=r.querySelector(".ck-h"),u=r.querySelector(".ck-u"),n=r.querySelector(".ck-n");
+ if(on){if(!u.checked&&!n.checked)h.checked=true}else if(h.checked)h.checked=false});ckRefresh(w)}
+function ckChange(e){var t=e.target;if(!t.classList)return;
+ if(t.id=="ck_none"){document.querySelectorAll("#tfields .ckw").forEach(function(w){ckAllOn(w,t.checked)});if($("f_nfa")){$("f_nfa").checked=t.checked;$("f_fsa").hidden=t.checked}return}
+ var w=t.closest&&t.closest(".ckw");if(!w)return;
+ if(t.classList.contains("ck-all")){ckAllOn(w,t.checked)}
+ else{var r=t.closest(".ckr");
+  if(r&&/ck-(h|u|n)/.test(t.className)&&t.checked)["ck-h","ck-u","ck-n"].forEach(function(c){var o=r.querySelector("."+c);if(o!==t)o.checked=false});
+  ckRefresh(w)}
+ var nn=$("ck_none"),anyU=document.querySelector("#tfields .ck-u:checked");if(nn&&nn.checked&&(anyU||!Array.prototype.every.call(document.querySelectorAll("#tfields .ck-all"),function(a){return a.checked})))nn.checked=false;if(anyU&&$("f_nfa")&&$("f_nfa").checked){$("f_nfa").checked=false;$("f_fsa").hidden=false}}
+function ckClick(e){var t=e.target;if(!t.dataset)return;
+ if(t.dataset.isadd){t.parentNode.querySelector(".isw").insertAdjacentHTML("beforeend",ckIssue())}
+ else if(t.dataset.isdel){var r=t.parentNode,b=r.parentNode;if(b.children.length>1)r.remove();else r.querySelectorAll("input,textarea").forEach(function(i){i.value=""})}}
+function ckGet(){var ws=document.querySelectorAll("#tfields .ckw");if(!ws.length)return null;var ck={s:{},x:{},v:{},is:{}};
+ if($("ck_none")&&$("ck_none").checked)ck.none=1;
+ ws.forEach(function(w){var sid=w.dataset.sec;
+  w.querySelectorAll(".ckr").forEach(function(r){var id=r.dataset.id;if(r.hidden)return;
+   if(r.classList.contains("ckact")){if(r.querySelector(".ck-x").checked)ck.x[id]=1;return}
+   var st=r.querySelector(".ck-h").checked?"h":r.querySelector(".ck-u").checked?"u":r.querySelector(".ck-n").checked?"n":"";if(st)ck.s[id]=st;
+   var v=r.querySelector(".ck-v");if(v&&v.value.trim()&&(st=="h"||st=="u"))ck.v[id]=v.value.trim();
+   var xd=r.querySelector(".ck-xd");if(xd&&xd.checked&&st=="u"){ck.x[id+"x"]=1;var v2=r.querySelector(".ck-v2");if(v2.value.trim())ck.v[id+"x"]=v2.value.trim()}});
+  var b=w.querySelector(".isb");if(!b.hidden){var a=[];b.querySelectorAll(".isr").forEach(function(r){var i=r.querySelector(".is-i").value.trim(),d=r.querySelector(".is-d").value.trim(),n=r.querySelector(".is-n").value.trim();if(i||d||n)a.push([i,d,n])});if(a.length)ck.is[sid]=a}});
+ return ck}
+function ckSet(ck){var ws=document.querySelectorAll("#tfields .ckw");if(!ws.length||!ck)return;ck=ck||{};
+ ws.forEach(function(w){var sid=w.dataset.sec,s=ck.s||{},x=ck.x||{},v=ck.v||{};
+  w.querySelectorAll(".ckr").forEach(function(r){var id=r.dataset.id;
+   if(r.classList.contains("ckact")){r.querySelector(".ck-x").checked=!!x[id];return}
+   r.querySelector(".ck-h").checked=s[id]=="h";r.querySelector(".ck-u").checked=s[id]=="u";r.querySelector(".ck-n").checked=s[id]=="n";
+   var vv=r.querySelector(".ck-v");if(vv){vv.value=v[id]||"";r.querySelector(".ck-xd").checked=!!x[id+"x"];r.querySelector(".ck-v2").value=v[id+"x"]||""}});
+  var wr=w.querySelector(".isw");wr.innerHTML=((ck.is||{})[sid]||[]).map(ckIssue).join("");ckRefresh(w)});
+ if($("ck_none"))$("ck_none").checked=!!ck.none}
+function mkTxt(s){var a=[["Mouse",s.mo],["Keyboard",s.kb]].filter(function(x){return x[1]&&x[1]!="n"}),W={h:"healthy",u:"not healthy"};
+ if(!a.length)return "";if(a.length==2&&a[0][1]==a[1][1])return "Mouse and keyboard "+W[a[0][1]]+".";
+ return a.map(function(x){return x[0]+" "+W[x[1]]+"."}).join(" ")}
+function ckLines(t,sid){var ck=t.ck||{},s=ck.s||{},x=ck.x||{},v=ck.v||{},o=[];
+ (CKL[sid]||[]).forEach(function(c){var id=c[0];
+  if(c[3]=="x"){if(x[id])o.push(c[2]);return}
+  if(id=="sc"&&t.dev=="laptop")return;if(id=="kb")return;if(id=="mo"){var m=mkTxt(s);if(m)o.push(m);return}
+  var st=s[id];if(!st)return;
+  if(st=="n")return;
+  if(c[3]=="d"){var f=v[id]?" ("+v[id]+" free)":"";
+   if(st=="h")o.push(c[4]+" drive: enough free space"+f+".");
+   else o.push(c[4]+" drive: low free space"+f+"."+(x[id+"x"]?" Recordings older than 3 years deleted."+(v[id+"x"]?" Free space now "+v[id+"x"]+".":""):""));return}
+  if(st=="h")o.push(c[2])});
+ return o}
+function secTxt(t,sid){return [t.tp=="pm"&&t.ck&&CKL[sid]?ckLines(t,sid).join("\n"):"",(t.f&&t.f[sid])||"",t.tp=="sa"&&sid=="s"?rpReplaced(t).join("\n"):""].filter(Boolean).join("\n")}
+function isl(t){var o=[],is=(t.ck&&t.ck.is)||{};["a","r","v"].forEach(function(k){(is[k]||[]).forEach(function(a){var i=a[0]||"",d=a[1]||"",n=a[2]||"",x=i;if(d)x+=(x?": ":"")+d;if(n){if(x&&!/[.!?]$/.test(x))x+=".";x+=(x?" ":"")+"Next steps: "+n}if(x){if(!/[.!?]$/.test(x))x+=".";o.push("- "+x)}})});return o}
+function fsaOf(t){var y=((t.f&&t.f.fsa)||"").trim();return isl(t).concat(y?[y]:[]).concat(ndL(t)).join("\n")}
+function xrs(t){return(t.xr||[]).filter(function(r){return r&&r.room})}
+function loc(t){var a=[t.name,t.type,t.room?t.ch:"",t.room].filter(Boolean).join(" ");return xrs(t).length?a+", "+xrs(t).map(function(r){return r.ch+" "+r.room}).join(", "):a}
+function locTxt(t){if(!xrs(t).length)return loc(t);var h=[t.name,t.type].filter(Boolean).join(" "),L=[];if(t.room)L.push(t.ch+" "+t.room);xrs(t).forEach(function(r){L.push(r.ch+" "+r.room)});return [h].concat(L).join("\n")}
+function xrRow(r){r=r||{};return "<div class='row lx' style='align-items:center'><select class='lxc'><option"+(r.ch=="Hearing Room"?"":" selected")+">Court</option><option"+(r.ch=="Hearing Room"?" selected":"")+">Hearing Room</option></select><input class='lxr' placeholder='Room' value='"+esc(r.room||"")+"'><button type='button' class='x' data-lxdel='1' aria-label='Remove room'>\u00d7</button></div>"}
+function xrSet(a){var on=!!(a&&a.length);$("lmulti").checked=on;$("lxw").hidden=!on;$("lxrows").innerHTML=on?a.map(xrRow).join(""):""}
+function xrGet(){if(!$("lmulti").checked)return [];return [].slice.call($("lxrows").querySelectorAll(".lx")).map(function(r){return{ch:r.querySelector(".lxc").value,room:r.querySelector(".lxr").value.trim()}}).filter(function(r){return r.room})}
+$("lmulti").onchange=function(){$("lxw").hidden=!this.checked;if(this.checked&&!$("lxrows").children.length)$("lxrows").innerHTML=xrRow()};
+$("lxadd").onclick=function(){$("lxrows").insertAdjacentHTML("beforeend",xrRow())};
+$("lxrows").onclick=function(e){if(e.target.dataset&&e.target.dataset.lxdel){var r=e.target.parentNode;if($("lxrows").children.length>1)r.remove();else r.querySelector(".lxr").value=""}};
+function when(t){return new Date(t.at).toLocaleString("en-GB",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"})}
+function bk(t){return (t.name+" "+t.type).trim()}
+function rpNorm(r){if(r.rep!==undefined)return r;var f=grm(r,"f"),n=grm(r,"n");return {t:r.t||"",mk:f[0],md:f[1],rep:true,fs:r.fs||"",ns:r.ns||"",nmk:n[0],nmd:n[1],note:""}}
+function rpN(t){return(t.rp||[]).map(rpNorm)}
+function rpPl(ty,n){ty=ty||"item";return n==1?ty:ty+"s"}
+function rpGroups(a){var o={},g=[];a.forEach(function(e){var k=(e.t||"").trim().toLowerCase();if(!o[k]){o[k]={type:(e.t||"").trim(),items:[]};g.push(o[k])}o[k].items.push(e)});return g}
+function rpReplaced(t){var a=rpN(t).filter(function(e){return e.rep&&(e.t||e.fs||e.ns)}),out=[];
+ rpGroups(a).forEach(function(g){var ty=g.type||"item";if(g.items.length>1)out.push("Replaced "+g.items.length+" "+rpPl(ty,g.items.length)+":");
+  g.items.forEach(function(e){out.push(["Faulty "+ty,(e.fs||"").trim()].filter(Boolean).join(", "));out.push(["Replacement "+ty,(e.ns||"").trim()].filter(Boolean).join(", "))})});return out}
+function rpNeeds(t){var a=rpN(t).filter(function(e){return!e.rep&&(e.t||e.mk||e.md||e.note)});
+ return rpGroups(a).map(function(g){var n=g.items.length,ms=[],ns=[];g.items.forEach(function(e){var m=[e.mk,e.md].filter(Boolean).join(" ");if(m&&ms.indexOf(m)<0)ms.push(m);if((e.note||"").trim())ns.push(e.note.trim())});
+  return n+" "+rpPl(g.type,n)+(n==1?" needs":" need")+" replacing"+(ms.length?" ("+ms.join(", ")+")":"")+(ns.length?": "+ns.join("; "):"")})}
+function rpTxt(t){if(t.tp!="pm")return "";var l=rpReplaced(t);return l.length?"\n\nREPLACEMENT\n"+l.join("\n"):""}
+function txt(t){var P=TP[t.tp],o=P.t+"\nLOCATION\n"+locTxt(t)+rpTxt(t);
+ P.s.forEach(function(s){o+="\n\n"+s[0]+"\n"+(s[1]=="*"?"PC: "+(t.f.pc||"")+(t.dev=="laptop"?"":"\nSCREEN: "+(t.f.sc||""))+"\nPREAMP: "+(t.f.pa||""):(s[1]=="n"&&t.nn?"None":secTxt(t,s[1])))});
+ return o+"\n\nFURTHER SERVICE ACTIONS\n"+(t.nfa&&!isl(t).length&&!rpNeeds(t).length?"No further action":fsaOf(t))}
+var NDI=[["pt","PC tower","d"],["lp","Laptop","p"],["mo","Mouse","d"],["kb","Keyboard","d"],["sp","Speakers","d"],["sc","Screen","d"],["cf","CD drive (fat)","d"],["cs","CD drive (slim)","d"],["ce","External CD drive","p"],["pa","Preamp","b"],["mi","Microphone","b"],["ms","Microphone stand","d"],["ca","Cabling","b"],["cc","Carry case","p"]];
+function ndBlock(){var n="";for(var i=1;i<=10;i++)n+="<option>"+i+"</option>";
+ return "<h3>WHAT\u2019S NEEDED</h3><label class='ndl'><input type='checkbox' id='nd_on'> <b>Items need replacing</b></label><div id='nd_w' hidden>"+NDI.map(function(x){return "<div class='ndi' data-g='"+x[2]+"'><label><input type='checkbox' class='nd-c' data-id='"+x[0]+"'> "+esc(x[1])+"</label><input class='nd-q' inputmode='numeric' placeholder='Qty' aria-label='"+esc(x[1])+" quantity' hidden></div>"}).join("")+"<p class='note'>Anything else (one per line)</p><textarea id='nd_o' rows='2'></textarea></div><label class='ndl'><input type='checkbox' id='nd_ea'> <b>Site engineer attendance</b></label><div id='nd_ew' hidden><p class='note'>Engineers</p><select id='nd_en' aria-label='Number of engineers'>"+n+"</select><p class='note'>Hours for the whole job. Tap one or type a number (for example 6.5).</p><div class='ndh'><button type='button' class='btn2' data-ndh='1'>1</button><button type='button' class='btn2' data-ndh='2'>2</button><button type='button' class='btn2' data-ndh='4'>4</button><button type='button' class='btn2' data-ndh='8'>8</button></div><input id='nd_eh' inputmode='decimal' autocomplete='off' placeholder='Hours' aria-label='Hours for the whole job'></div><p class='note'>This is copied at the bottom of Further service actions.</p>"}
+function ndApply(){var lap=$("dv_lap")&&$("dv_lap").checked,dk=$("dv_desk")&&$("dv_desk").checked;document.querySelectorAll("#nd_w .ndi").forEach(function(r){var g=r.dataset.g,h=(lap&&g=="d")||(dk&&g=="p");r.hidden=h;if(h){r.querySelector(".nd-c").checked=false;var q=r.querySelector(".nd-q");q.value="";q.hidden=true}})}
+function ndGet(){if(!$("nd_on"))return null;var it=[],on=$("nd_on").checked;
+ if(on)document.querySelectorAll("#nd_w .ndi").forEach(function(r){var c=r.querySelector(".nd-c");if(c.checked&&!r.hidden){var x=NDI.filter(function(y){return y[0]==c.dataset.id})[0];it.push({k:x[0],n:x[1],q:r.querySelector(".nd-q").value.trim()})}});
+ var o=on?$("nd_o").value.trim():"",ea=$("nd_ea").checked;if(!it.length&&!o&&!ea)return null;
+ var d={};if(it.length)d.it=it;if(o)d.o=o;if(ea){d.ea=1;d.en=$("nd_en").value;d.eh=$("nd_eh").value.trim()}return d}
+function ndSet(d){if(!$("nd_on"))return;d=d||{};var on=!!((d.it&&d.it.length)||d.o);
+ document.querySelectorAll("#nd_w .ndi").forEach(function(r){var c=r.querySelector(".nd-c"),q=r.querySelector(".nd-q"),m=(d.it||[]).filter(function(y){return y.k==c.dataset.id})[0];c.checked=!!m;q.hidden=!m;q.value=m?m.q||"":""});
+ $("nd_on").checked=on;$("nd_w").hidden=!on;$("nd_o").value=d.o||"";$("nd_ea").checked=!!d.ea;$("nd_ew").hidden=!d.ea;$("nd_en").value=d.en||"1";$("nd_eh").value=d.eh||"";ndApply()}
+function hrs(h){h=String(h||"").trim().replace(/\s*(hours?|hrs?|h)\.?$/i,"").replace(",",".");if(!h)return "";if(/^\d+(\.\d+)?$/.test(h))return (parseFloat(h)==1?"1 hour":h+" hours");return h}
+function ndL(t){var d=t.nd||{};var o=[],it=(d.it||[]).map(function(x){return x.n+(x.q&&x.q!="1"?" x "+x.q:"")});
+ (d.o||"").split("\n").forEach(function(s){s=s.trim();if(s)it.push(s)});rpNeeds(t).forEach(function(x){it.push(x)});
+ if(it.length){o.push("What\u2019s needed:");it.forEach(function(s){o.push("- "+s)})}
+ if(d.ea){var n=parseInt(d.en,10)||1,h=hrs(d.eh);o.push("Site engineer attendance required: "+n+" engineer"+(n==1?"":"s")+(h?", "+h:"")+".")}
+ return o}
+function ndChange(e){var t=e.target,id=t.id||"",cl=t.classList||{contains:function(){return false}};
+ if(id=="nd_on")$("nd_w").hidden=!t.checked;
+ if(id=="nd_ea")$("nd_ew").hidden=!t.checked;
+ if(cl.contains("nd-c")){var q=t.closest(".ndi").querySelector(".nd-q");q.hidden=!t.checked;if(!t.checked)q.value=""}
+ if(t.checked&&(id=="nd_on"||id=="nd_ea"||cl.contains("nd-c"))){if($("f_nfa")&&$("f_nfa").checked){$("f_nfa").checked=false;$("f_fsa").hidden=false}if($("ck_none")&&$("ck_none").checked)$("ck_none").checked=false}
+ if((id=="f_nfa"||id=="ck_none")&&t.checked&&$("nd_on")){$("nd_on").checked=false;$("nd_w").hidden=true;$("nd_ea").checked=false;$("nd_ew").hidden=true}
+ if(id=="dv_lap"||id=="dv_desk")ndApply()}
+function fillTpl(){var o=$("tcat").value=="PAVA"?["sa"]:["sa","pm","rs"];
+ $("ttpl").innerHTML=o.map(function(k){return '<option value="'+k+'">'+TP[k].n+'</option>'}).join("");fields()}
+function rpMode(){return $("ttpl").value=="rs"?"need":"both"}
+function rpTog(r){var c=r.querySelector(".rrep");if(!c)return;r.querySelector(".rrepbox").hidden=!c.checked;r.querySelector(".rnotebox").hidden=c.checked}
+function rpRow(){var b=rpMode()=="both";return "<div class='rprow'><input class='rt' list='rtlist' autocomplete='off' autocapitalize='words' placeholder='Type (e.g. DVD drive)' aria-label='Type of equipment'><div class='row'><input class='rmk' list='mklist' autocomplete='off' autocapitalize='words' placeholder='Make' aria-label='Make'><input class='rmd' list='mdlist' autocomplete='off' autocapitalize='characters' placeholder='Model' aria-label='Model'></div>"
+ +(b?"<label class='rrl'><input type='checkbox' class='rrep'> <b>Has been replaced</b></label><div class='rrepbox' hidden><input class='rfs' placeholder='Faulty unit serial' aria-label='Faulty unit serial'><input class='rns' placeholder='New unit serial' aria-label='New unit serial'><div class='row'><input class='rnmk' list='mklist' autocomplete='off' autocapitalize='words' placeholder='New make (if different)' aria-label='New unit make'><input class='rnmd' list='mdlist' autocomplete='off' autocapitalize='characters' placeholder='New model (if different)' aria-label='New unit model'></div></div>":"")
+ +"<div class='rnotebox'><textarea class='rnote' placeholder='"+(b?"What is needed":"What is needed (optional)")+"' aria-label='What is needed'></textarea></div><button type='button' class='btn2' data-rpdel='1'>Remove</button></div>"}
+function rpBlock(){var m=$("ttpl").value,h=m=="rs"?"Goes under What\u2019s needed in Further Service Actions.":m=="pm"?"Replaced units are written under Location. Anything not replaced goes under What\u2019s needed in Further Service Actions.":"Replaced units are written into Solution. Anything not replaced goes under What\u2019s needed in Further Service Actions.";return "<label class='rpchk' style='display:flex;gap:8px;align-items:center;margin:0 0 8px'><input type='checkbox' id='rpon' style='width:auto;margin:0'> <b>Replacement equipment</b></label><div id='rpw' hidden><div id='rprows'></div><button type='button' class='btn2' id='rpadd'>+ Add another</button><p class='note'>"+h+"</p></div>"}
+function rpGet(){if(!$("rpon")||!$("rpon").checked)return [];var b=rpMode()=="both";return [].slice.call(document.querySelectorAll("#rprows .rprow")).map(function(r){var g=function(c){var e=r.querySelector("."+c);return e?e.value.trim():""},rep=!!(b&&r.querySelector(".rrep").checked);return {t:g("rt"),mk:g("rmk"),md:g("rmd"),rep:rep,fs:rep?g("rfs"):"",ns:rep?g("rns"):"",nmk:rep?g("rnmk"):"",nmd:rep?g("rnmd"):"",note:rep?"":g("rnote")}}).filter(function(e){return e.t||e.mk||e.md||e.fs||e.ns||e.note})}
+function rpSet(a){if(!$("rpon"))return;a=(a||[]).map(rpNorm);$("rpon").checked=a.length>0;$("rpw").hidden=!a.length;$("rprows").innerHTML="";(a.length?a:[{}]).forEach(function(e){var d=document.createElement("div");d.innerHTML=rpRow();var r=d.firstChild;[["rt",e.t],["rmk",e.mk],["rmd",e.md],["rfs",e.fs],["rns",e.ns],["rnmk",e.nmk],["rnmd",e.nmd],["rnote",e.note]].forEach(function(x){var i=r.querySelector("."+x[0]);if(i)i.value=x[1]||""});var c=r.querySelector(".rrep");if(c){c.checked=!!e.rep;rpTog(r)}$("rprows").appendChild(r)})}
+function fields(){var h="";h+=rpBlock();if($("ttpl").value=="pm")h+=ckTop();
+ TP[$("ttpl").value].s.forEach(function(s){h+='<h3>'+s[0]+'</h3>';if($("ttpl").value=="pm"&&CKL[s[1]])h+=ckHtml(s[1])+'<p class="note">Add your own wording (optional)</p>';
+  h+=s[1]=="*"?srl():(s[1]=='n'?'<label style="display:flex;gap:8px;align-items:center;margin:0 0 8px"><input type="checkbox" id="f_nn" style="width:auto;margin:0"> None</label>':'')+'<textarea id="f_'+s[1]+'"></textarea>'});
+ h+='<h3>FURTHER SERVICE ACTIONS</h3><label style="display:flex;gap:8px;align-items:center;margin:0 0 8px"><input type="checkbox" id="f_nfa" style="width:auto;margin:0"> No further action</label>'+'<textarea id="f_fsa"></textarea>'+ndBlock();
+ $("tfields").innerHTML=h;drawMM();mmFill();if($("rpon"))rpSet([])}
+$("tcat").onchange=fillTpl;$("ttpl").onchange=fields;["lname","ltype","lch","lroom"].forEach(function(i){$(i).addEventListener("change",mmFill)});$("tfields").addEventListener("change",function(e){var m=/^f_(pc|sc|pa)$/.exec(e.target.id);if(m)mmBySerial(m[1]);
+ if(e.target.id=="rpon"){$("rpw").hidden=!e.target.checked}if(e.target.className=="rrep")rpTog(e.target.closest(".rprow"));
+ var c=e.target.className,row=e.target.closest?e.target.closest(".rprow"):null;if(row&&(c=="rfs"||c=="rns")){var A=row.querySelector(c=="rfs"?".rmk":".rnmk"),B=row.querySelector(c=="rfs"?".rmd":".rnmd");if(A&&B&&!A.value&&!B.value&&e.target.value.trim()){var k=e.target.value.trim().toUpperCase(),d=devs().filter(function(x){return x.sn.toUpperCase()==k})[0];if(d&&(d.mk||d.md)){A.value=d.mk;B.value=d.md}}}
+ if(/md$/.test(e.target.id||"")||c=="rmd"||c=="rnmd"){var P=e.target.parentNode,mkI=P.querySelector("input[list=mklist]");if(mkI&&!mkI.value&&e.target.value.trim()){var q=e.target.value.trim().toLowerCase(),hit=pairs().filter(function(x){return x[1].toLowerCase()==q})[0];if(hit)mkI.value=hit[0]}}});
+$("tfields").addEventListener("change",ckChange);$("tfields").addEventListener("change",dvChange);$("tfields").addEventListener("change",ndChange);$("tfields").addEventListener("click",function(e){var h=e.target.dataset&&e.target.dataset.ndh;if(h&&$("nd_eh"))$("nd_eh").value=h});$("tfields").addEventListener("click",ckClick);
+$("tfields").addEventListener("input",function(e){if(e.target.getAttribute&&e.target.getAttribute("list")=="mklist")drawMM(e.target.value)});
+$("tfields").addEventListener("click",function(e){if(e.target.id=="rpadd"){var d=document.createElement("div");d.innerHTML=rpRow();$("rprows").appendChild(d.firstChild)}
+ else if(e.target.dataset&&e.target.dataset.rpdel){var r=e.target.closest(".rprow");if($("rprows").children.length>1)r.remove();else{r.querySelectorAll("input:not([type=checkbox]),textarea").forEach(function(i){i.value=""});var c=r.querySelector(".rrep");if(c){c.checked=false;rpTog(r)}}}});
+function srl(){return "<div class='row' style='margin:0 0 8px'><label style='display:flex;gap:8px;align-items:center;margin:0'><input type='checkbox' id='dv_lap' style='width:22px;height:22px;margin:0;flex:none'> Laptop</label><label style='display:flex;gap:8px;align-items:center;margin:0'><input type='checkbox' id='dv_desk' style='width:22px;height:22px;margin:0;flex:none'> Desktop</label></div>"+[['pc','PC'],['sc','Screen'],['pa','Preamp']].map(function(x){return (x[0]=='sc'?"<div id='scw'>":"")+`<div class='row'><input id='f_${x[0]}' placeholder='${x[1]} serial'><button type='button' class='btn2' data-ph='${x[0]}' style='flex:none' aria-label='Photo of ${x[1]} serial'>📷</button></div><div class='row'><input id='f_${x[0]}mk' list='mklist' autocomplete='off' autocapitalize='words' placeholder='${x[1]} make' aria-label='${x[1]} make'><input id='f_${x[0]}md' list='mdlist' autocomplete='off' autocapitalize='characters' placeholder='${x[1]} model' aria-label='${x[1]} model'></div>`+(x[0]=='sc'?"</div>":"")}).join('')+`<div id='phbox'></div><p class='note'>Make and model go to the Equipment database only and are not copied. Tip: tap and hold in a serial field, then choose Scan Text.</p>`}
+var phf=null;
+$("tfields").addEventListener("click",function(e){var k=e.target.dataset.ph,s=e.target.dataset.sv;
+ if(k)$("phin").click();
+ if(s&&phf){if(navigator.canShare&&navigator.canShare({files:[phf]}))navigator.share({files:[phf]}).catch(function(){});else e.target.textContent="Sharing isn’t available here"}});
+$("phin").onchange=function(){var f=this.files[0],inp=this;if(!f||!$("phbox"))return;phf=f;
+ rd(f).then(function(u){if($("phbox"))$("phbox").innerHTML=`<img src='${u}' alt='Serial photo' style='max-width:140px;border-radius:8px;display:block;margin:0 0 8px'><button type='button' class='btn2' data-sv='1'>Save to Photos</button>`;inp.value=""},function(){inp.value=""})};
+$("tfields").onchange=function(e){if(e.target.id=="f_nfa")$("f_fsa").hidden=e.target.checked;if(e.target.id=="f_nn")$("f_n").hidden=e.target.checked};
+var EDIT=null;
+var MMSEED=[["Lilliput","FA1014/S"],["MOTU","M6"],["Focusrite","Scarlett 18i8"],["Focusrite","Scarlett 18i20"],["Dell","DW316"],["Asus","DRW-T4D5MT"]],KINDS=[["pc","PC"],["sc","Screen"],["pa","Preamp"]];
+function spl(x){x=(x||"").trim();var i=x.indexOf(" ");return i<0?[x,""]:[x.slice(0,i),x.slice(i+1).trim()]}
+function gmm(f,k){f=f||{};return(f[k+"mk"]!==undefined||f[k+"md"]!==undefined)?[(f[k+"mk"]||"").trim(),(f[k+"md"]||"").trim()]:spl(f[k+"m"])}
+function grm(r,w){return(r[w+"mk"]!==undefined||r[w+"md"]!==undefined)?[(r[w+"mk"]||"").trim(),(r[w+"md"]||"").trim()]:spl(r[w+"m"])}
+function mmText(t){var a=[];KINDS.forEach(function(k){a=a.concat(gmm(t.f,k[0]))});rpN(t).forEach(function(e){a.push(e.t,e.mk,e.md,e.nmk,e.nmd)});return a.join(" ").toLowerCase()}
+function pairs(){var o={},a=[];function add(mk,md){mk=(mk||"").trim();md=(md||"").trim();if(!mk&&!md)return;var k=(mk+"|"+md).toLowerCase();if(!o[k]){o[k]=1;a.push([mk,md])}}
+ MMSEED.forEach(function(x){add(x[0],x[1])});
+ tix.forEach(function(t){if(t.tp=="pm")KINDS.forEach(function(k){var g=gmm(t.f,k[0]);add(g[0],g[1])});rpN(t).forEach(function(e){add(e.mk,e.md);add(e.nmk,e.nmd)})});return a}
+function uniq(a){var o={},r=[];a.forEach(function(x){var k=x.toLowerCase();if(x&&!o[k]){o[k]=1;r.push(x)}});return r.sort(function(x,y){return x.toLowerCase()<y.toLowerCase()?-1:1})}
+function dlo(a){return a.map(function(x){return '<option value="'+esc(x)+'">'}).join("")}
+function rtList(){var a=["PC","Screen","Preamp","DVD drive"].concat(tix.reduce(function(b,t){return b.concat(rpN(t).map(function(e){return(e.t||"").trim()}))},[]));var o={},r=[];a.forEach(function(x){var k=x.toLowerCase();if(x&&!o[k]){o[k]=1;r.push(x)}});return r}
+function drawMM(mk){var P=pairs(),lo=(mk||"").trim().toLowerCase();$("mklist").innerHTML=dlo(uniq(P.map(function(x){return x[0]})));$("mdlist").innerHTML=dlo(uniq(P.filter(function(x){return!lo||x[0].toLowerCase()==lo}).map(function(x){return x[1]})));$("rtlist").innerHTML=dlo(rtList())}
+function devs(){var m={},tr=function(x){return(x||"").trim()};
+ function add(sn,mk,md,kind,t,ex){var key=sn.toUpperCase(),d=m[key]||(m[key]={sn:sn,mk:"",md:"",hist:[]});if(mk||md){d.mk=mk;d.md=md}d.kind=kind;d.last=t;d.hist.push(t);if(ex)ex(d)}
+ tix.filter(function(t){return t.tp=="pm"||(t.rp&&t.rp.length)}).sort(function(a,b){return a.at<b.at?-1:1}).forEach(function(t){
+  if(t.tp=="pm")KINDS.forEach(function(k){var sn=tr(t.f&&t.f[k[0]]);if(sn){var g=gmm(t.f,k[0]);add(sn,g[0],g[1],k[1],t,function(d){d.out=null})}});
+  rpN(t).forEach(function(e){if(!e.rep)return;var ty=tr(e.t)||"Equipment";
+   if(tr(e.fs))add(tr(e.fs),tr(e.mk),tr(e.md),ty,t,function(d){d.out={at:t.at,by:tr(e.ns)}});
+   if(tr(e.ns))add(tr(e.ns),tr(e.nmk)||tr(e.mk),tr(e.nmd)||tr(e.md),ty,t,function(d){d.out=null;d.repl=tr(e.fs)})})});
+ return Object.keys(m).map(function(k){return m[k]}).sort(function(a,b){return a.last.at<b.last.at?1:-1})}
+function mmFill(){if($("ttpl").value!="pm"||!$("f_pcmk"))return;var key=(($("lname").value.trim()+" "+$("ltype").value).trim()+"|"+$("lch").value+"|"+$("lroom").value.trim()).toLowerCase();if(!$("lname").value.trim())return;
+ var prev=tix.filter(function(t){return t.tp=="pm"&&t.id!=EDIT&&((bk(t)+"|"+t.ch+"|"+(t.room||"")).toLowerCase()==key)}).sort(function(a,b){return a.at<b.at?1:-1});
+ KINDS.forEach(function(k){var a=$("f_"+k[0]+"mk"),b=$("f_"+k[0]+"md");if(!a||!b||a.value||b.value)return;for(var i=0;i<prev.length;i++){var g=gmm(prev[i].f,k[0]);if(g[0]||g[1]){a.value=g[0];b.value=g[1];return}}})}
+function mmBySerial(id){var e=$("f_"+id),a=$("f_"+id+"mk"),b=$("f_"+id+"md");if(!e||!a||!b||a.value||b.value||!e.value.trim())return;var k=e.value.trim().toUpperCase(),d=devs().filter(function(x){return x.sn.toUpperCase()==k})[0];if(d&&(d.mk||d.md)){a.value=d.mk;b.value=d.md}}
+function tFresh(){return ![].slice.call(document.querySelectorAll("#tform textarea,#tform input[type=text],#tform input:not([type]),#tform input[type=time]")).some(function(e){return e.id!="tstart"&&e.id!="lname"&&e.id!="ltype"&&e.value}) }
+function editT(t){EDIT=t.id;tdSet(new Date(t.at));$("tix").dataset.v="new";document.querySelectorAll("#tix .seg button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.v==="new")});
+ $("tform").hidden=false;$("tcat").value=t.cat;fillTpl();$("ttpl").value=t.tp;fields();KINDS.forEach(function(k){["mk","md"].forEach(function(z){var e=$("f_"+k[0]+z);if(e)e.value=""})});
+ $("lname").value=t.name;$("ltype").value=t.type;$("lch").value=t.ch;$("lroom").value=t.room||"";xrSet(t.xr);$("lcall").value=t.call||"";$("tstart").value=t.st||"";$("tend").value=t.en||"";
+ Object.keys(t.f||{}).forEach(function(k){var e=$("f_"+k);if(e)e.value=t.f[k]});
+ KINDS.forEach(function(k){var g=gmm(t.f,k[0]),a=$("f_"+k[0]+"mk"),b=$("f_"+k[0]+"md");if(a){a.value=g[0];b.value=g[1]}});
+ rpSet(t.rp);ckSet(t.ck);dvSet(t.dev);ndSet(t.nd);$("f_nfa").checked=!!t.nfa;$("f_fsa").hidden=!!t.nfa;if($("f_nn")){$("f_nn").checked=!!t.nn;$("f_n").hidden=!!t.nn}
+ $("tedit").textContent="Editing the ticket from "+when(t)+". Make your changes and tap Save changes.";$("tedit").hidden=false;$("tsave").textContent="Save changes";$("tform").scrollIntoView()}
+$("tnew").onclick=function(){EDIT=null;tdSet();$("tedit").hidden=true;$("tsave").textContent="Save ticket";var lt=tix.slice().sort(function(a,b){return a.at<b.at?1:-1})[0],sm=lt&&new Date(lt.at).toDateString()==new Date().toDateString();$("tcat").value="Court";$("tform").hidden=false;fillTpl();$("lname").value=sm?lt.name:"";$("ltype").value=sm?lt.type:"";$("lch").value=sm?lt.ch:"Court";$("lroom").value=sm?lt.room:"";xrSet(sm?lt.xr:null);$("lcall").value="";$("tend").value="";$("tstart").value=new Date().toTimeString().slice(0,5);$("tform").scrollIntoView()};
+$("tcancel").onclick=function(){$("tnew").onclick()};
+$("tsave").onclick=function(){var f={},nm=$("lname").value.trim();
+ if(!nm){$("lname").focus();return}
+ document.querySelectorAll("#tfields [id^=f_]").forEach(function(e){if(e.type!="checkbox")f[e.id.slice(2)]=e.value.trim()});
+ var dv=$("dv_lap")?($("dv_lap").checked?"laptop":$("dv_desk").checked?"desktop":""):"";if(dv=="laptop"){f.sc="";f.scmk="";f.scmd=""}
+ var nt={id:Date.now(),at:new Date().toISOString(),cat:$("tcat").value,tp:$("ttpl").value,name:nm,type:$("ltype").value,ch:$("lch").value,room:$("lroom").value.trim(),st:$("tstart").value,en:$("tend").value,call:$("lcall").value.trim(),f:f,nfa:$("f_nfa").checked,nn:!!$("f_nn")&&$("f_nn").checked,done:0},ed=EDIT;var rp=rpGet();if(rp.length)nt.rp=rp;var ck=ckGet();if(ck)nt.ck=ck;var xr=xrGet();if(xr.length)nt.xr=xr;if(dv)nt.dev=dv;var nd=ndGet();if(nd){nt.nd=nd;nt.nfa=false}if(rpNeeds(nt).length)nt.nfa=false;
+ if(ed){var o=tix.filter(function(x){return x.id==ed})[0];if(o){nt.id=o.id;nt.at=o.at;nt.done=(o.done&&o.nfa==nt.nfa&&fsaOf(o)==fsaOf(nt))?o.done:0;tix[tix.indexOf(o)]=nt}else tix.push(nt)}else tix.push(nt);
+ save("tk-tix",tix);$("tnew").onclick();if(ed){$("tix").dataset.v="search";document.querySelectorAll("#tix .seg button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.v==="search")})}drawTix();toast(ed?"Changes saved":"Ticket saved")};
+function pdf(t,b){var o=b.textContent;function msg(m){b.textContent=m;setTimeout(function(){b.textContent=o},2500)}
+ if(!window.jspdf){msg("PDF tool not loaded");return}
+ if(!window.claude||!claude.use){msg("Save unavailable here");return}
+ claude.use("downloads").then(function(d){
+  if(!d){msg("Save unavailable here");return}
+  var doc=new window.jspdf.jsPDF({unit:"mm",format:"a4"}),L=txt(t).split("\n"),y=20,w=doc.internal.pageSize.getWidth()-40,H=doc.internal.pageSize.getHeight()-20;
+  logoPng().then(function(png){
+  if(png)doc.addImage(png,"PNG",20,12,16,16);
+  doc.setFont("helvetica","bold");doc.setFontSize(8);doc.setTextColor(60,90,200);doc.text("ENGINEER\u2019S",png?39:20,png?18:16);
+  doc.setFontSize(17);doc.setTextColor(11,11,13);doc.text("TOOLKIT",png?39:20,png?25.5:24);
+  doc.setDrawColor(224,36,43);doc.setLineWidth(.7);doc.line(20,31,doc.internal.pageSize.getWidth()-20,31);doc.setTextColor(0,0,0);y=42;
+  L.forEach(function(s){var hd=s&&s===s.toUpperCase()&&/[A-Z]/.test(s)&&s.indexOf(":")<0;
+   doc.setFont("helvetica",hd?"bold":"normal");doc.setFontSize(hd?12:11);
+   doc.splitTextToSize(s||" ",w).forEach(function(l){if(y>H){doc.addPage();y=20}doc.text(l,20,y);y+=hd?6:5.5})});
+  var nm=(loc(t)+" - "+TP[t.tp].n+" - "+t.at.slice(0,10)).replace(/[^\w .-]/g,"")+".pdf";
+  d.save({filename:nm,data:doc.output("blob")}).catch(function(){})})})}
+var LOGO='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="256" height="256"><rect x="1" y="1" width="62" height="62" rx="15" fill="#0b0b0d" stroke="#3a3e48" stroke-width="1.5"/><path d="M10 25h6.5l10-8v30l-10-8H10z" fill="#fff"/><path d="M34 27q4 5 0 10" fill="none" stroke="#5b8cff" stroke-width="2.8" stroke-linecap="round"/><rect x="42" y="11" width="11" height="20" rx="5.5" fill="#2f6bff"/><path d="M42 20.5h11M42 25h11" stroke="#0b0b0d" stroke-width="1.3" opacity=".55"/><path d="M39 27q0 12.5 8.5 12.5T56 27" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M47.5 39.5V45" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M11 51.5Q24 58 34 51.5T47.5 45" fill="none" stroke="#ff3b43" stroke-width="3" stroke-linecap="round"/><circle cx="11" cy="51.5" r="2.6" fill="#ff3b43"/></svg>';
+function logoPng(){return new Promise(function(res){try{var im=new Image();im.onload=function(){try{var c=document.createElement("canvas");c.width=c.height=256;c.getContext("2d").drawImage(im,0,0,256,256);res(c.toDataURL("image/png"))}catch(e){res(null)}};im.onerror=function(){res(null)};im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(LOGO)}catch(e){res(null)}})}
+function cp(s,b){var o=b.textContent;function ok(){b.textContent="Copied";setTimeout(function(){b.textContent=o},1500)}
+ function fb(){var a=document.createElement("textarea");a.value=s;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok()}catch(e){}a.remove()}
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(s).then(ok,fb);else fb()}
+function stat(k){var a=tix.filter(function(t){return bk(t)==k&&t.tp=="sa"}).sort(function(x,y){return x.at<y.at?1:-1}),l=a[0];
+ if(!l)return '<div class="res"><b>Site status</b><br>No site attendance tickets yet.</div>';
+ var fa=fsaOf(l).replace(/\s+/g," ").trim(),ok=l.nfa||!fa||l.done,
+ st=ok?'<b>System healthy</b>'+(!l.nfa&&fa&&l.done?' <span class="note">(further actions completed)</span>':''):'Further service actions: '+esc(fa);
+ return '<div class="res"><b>Site status</b><br>Last site attendance: '+esc(tkDay(l))+(l.st?', '+l.st+(l.en?'–'+l.en:''):'')+' ('+esc(loc(l))+')<br>'+st+'</div>'}
+function item(t){var op=!(t.nfa&&!isl(t).length)&&fsaOf(t)&&!t.done&&!tix.some(function(u){return u.nfa&&!isl(u).length&&u.at>t.at&&loc(u)==loc(t)});
+ return '<details style="border-top:1px solid var(--line);padding:6px 0"><summary>'+esc(tkDay(t))+' · '+TP[t.tp].n+' · '+esc(loc(t))+(t.st?' · '+t.st+(t.en?'–'+t.en:''):'')+(t.call?' · Call '+esc(t.call):'')+(t.test?' <span class="note"><b>TEST</b></span>':'')+' <span class="'+(op?'due':'hok')+'">'+(op?'Unhealthy':'Healthy')+'</span>'+'</summary><p class="note" style="margin:6px 0">Date: '+esc(tkDay(t))+(t.st?' · Time on site: '+t.st+(t.en?' to '+t.en:''):'')+'</p><pre>'+esc(txt(t))+'</pre><button class="btn2" data-a="cp" data-i="'+t.id+'">Copy ticket</button><button class="btn2" data-a="sh" data-i="'+t.id+'">Share</button><button class="btn2" data-a="pdf" data-i="'+t.id+'">Save as PDF</button>'+(op?'<button class="btn2" data-a="dn" data-i="'+t.id+'">Actions done</button>':'')+'<button class="btn2" data-a="ed" data-i="'+t.id+'">Edit</button><button class="btn2" data-a="rm" data-i="'+t.id+'">Delete</button></details>'}
+function drawTix(){var q=$("tq").value.toLowerCase().trim(),cats=[],types=[],names=[],c="";
+ tix.forEach(function(t){if(cats.indexOf(t.cat)<0)cats.push(t.cat);if(t.type&&types.indexOf(t.type)<0)types.push(t.type);if(names.indexOf(t.name)<0)names.push(t.name)});
+ if(cats.indexOf(cf)<0)cf="";if(types.indexOf(tf)<0)tf="";
+ $("lnames").innerHTML=names.map(function(n){return '<option value="'+esc(n)+'">'}).join("");
+ if(tix.length){c='<button class="chip" data-cf="" aria-pressed="'+(cf==="")+'">All</button>';
+  cats.forEach(function(x){c+='<button class="chip" data-cf="'+x+'" aria-pressed="'+(cf===x)+'">'+x+'</button>'});
+  if(types.length)c+='<select id="ttf" style="width:auto;margin:0"><option value="">All types</option>'+types.map(function(x){return '<option'+(x==tf?' selected':'')+'>'+x+'</option>'}).join("")+'</select>'}
+ $("tchips").innerHTML=c;
+ var L=tix.filter(function(t){return(!cf||t.cat==cf)&&(!tf||t.type==tf)&&(!$("fp").value||t.tp==$("fp").value)&&(!$("fh").value||(t.room&&t.ch==$("fh").value))&&(!$("fr").value.trim()||(t.room||"").toLowerCase()==$("fr").value.trim().toLowerCase())&&(!q||txt(t).toLowerCase().indexOf(q)>=0||loc(t).toLowerCase().indexOf(q)>=0||(t.call||"").toLowerCase().indexOf(q)>=0||mmText(t).indexOf(q)>=0)}).sort(function(a,b){return a.at<b.at?1:-1}),G={},O=[],h="";
+ L.forEach(function(t){var k=bk(t);if(!G[k]){G[k]=[];O.push(k)}G[k].push(t)});
+ O.forEach(function(k){h+='<details class="card"'+(q||O.length==1?' open':'')+'><summary><b>'+esc(k)+'</b> <span class="sub">'+G[k].length+(G[k].length>1?' tickets':' ticket')+'</span></summary>'+stat(k)+G[k].map(item).join("")+'</details>'});
+ $("tlist").innerHTML=h||'<div class="empty">'+(tix.length?'No tickets match.':'No tickets yet. Tap New ticket.')+'</div>'}
+$("tchips").onclick=function(e){if(e.target.classList.contains("chip")){cf=e.target.dataset.cf;drawTix()}};
+$("tchips").onchange=function(e){if(e.target.id=="ttf"){tf=e.target.value;drawTix()}};
+$("back").onclick=function(){gp=null;tab("home")};document.querySelectorAll(".tile").forEach(function(b){b.onclick=function(){if(b.dataset.t){if(b.dataset.t=="gde")gp=null;tab(b.dataset.t)}}});document.querySelector("#tix .seg").onclick=function(e){var v=e.target.dataset.v;if(!v)return;$("tix").dataset.v=v;this.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.v===v)});if(v=="search")drawTix()};
+$("tq").oninput=drawTix;["fp","fh","fr"].forEach(function(i){$(i).oninput=drawTix;$(i).onchange=drawTix});
+$("tlist").onclick=function(e){var b=e.target,a=b.dataset.a;if(!a)return;
+ var t=tix.filter(function(x){return x.id==b.dataset.i})[0];if(!t)return;
+ if(a=="cp")cp(txt(t),b);
+ else if(a=="sh"){if(navigator.share)navigator.share({text:txt(t)}).catch(function(){});else cp(txt(t),b)}
+ else if(a=="pdf")pdf(t,b);
+ else if(a=="ed")editT(t);
+ else if(a=="dn"){t.done=1;save("tk-tix",tix);drawTix()}
+ else if(a=="rm"){if(!b.dataset.s){b.dataset.s=1;b.textContent="Tap again to delete";return}tix=tix.filter(function(x){return x.id!=t.id});save("tk-tix",tix);drawTix()}};
+
+/* tabs */
+function tab(n){TABS.forEach(function(t){$(t).hidden=t!==n});document.body.dataset.s=n;$("bar").hidden=n=="home";$("btitle").textContent=TITLES[n]||"";if(n=="gde")drawG();if(n=="home"||n=="bkp")bkInfo();if(n=="bkp")ttInfo();if(n=="db")drawDb();if(n=="sct")drawSct();if(n=="tlog")drawTl();if(n=="tix"&&!EDIT)tdSet();if(n=="tix"&&!EDIT&&tFresh())$("tnew").onclick();
+ document.querySelectorAll("nav button").forEach(function(b){b.setAttribute("aria-selected",b.dataset.t===n)});
+ try{history.replaceState(null,"","#"+n)}catch(e){} window.scrollTo(0,0)}
+document.querySelectorAll("nav button").forEach(function(b){b.onclick=function(){tab(b.dataset.t)}});
+
+/* jobs */
+function drawJobs(){
+ var h="";
+ jobs.slice().sort(function(a,b){return (a.done-b.done)||((a.due||"9")>(b.due||"9")?1:-1)}).forEach(function(j){
+  h+='<div class="item'+(j.done?' done':'')+'"><input type="checkbox" data-d="'+j.id+'"'+(j.done?' checked':'')+' aria-label="Done"><div class="t"><b>'+esc(j.task)+'</b><div class="sub">'+esc(j.site||"")+'</div>'+(j.due?'<div class="due">Due '+esc(j.due.split("-").reverse().join("/"))+'</div>':'')+'</div><button class="x" data-x="'+j.id+'" aria-label="Delete job">×</button></div>';
+ });
+ $("jlist").innerHTML=h||'<div class="empty">No jobs yet. Add one above.</div>';
+}
+$("jadd").onclick=function(){var t=$("jtask").value.trim();if(!t)return;
+ jobs.push({id:Date.now(),site:$("jsite").value.trim(),task:t,due:$("jdue").value,done:0});
+ save("tk-jobs",jobs);$("jtask").value="";$("jdue").value="";drawJobs()};
+$("jlist").onclick=function(e){var d=e.target.dataset;
+ if(d.x){jobs=jobs.filter(function(j){return j.id!=d.x})}
+ else if(d.d){jobs.forEach(function(j){if(j.id==d.d)j.done=e.target.checked?1:0})}
+ else return;save("tk-jobs",jobs);drawJobs()};
+
+/* notes */
+function drawNotes(){
+ var h="";
+ notes.slice().reverse().forEach(function(n){
+  h+='<div class="card"><div class="row"><b>'+esc(n.title||"Untitled")+'</b><button class="x" style="flex:none" data-x="'+n.id+'" aria-label="Delete note">×</button></div><div class="sub">'+esc(n.body)+'</div></div>'});
+ $("nlist").innerHTML=h||'<div class="empty">No notes yet.</div>';
+}
+$("nadd").onclick=function(){var b=$("nbody").value.trim(),t=$("ntitle").value.trim();if(!b&&!t)return;
+ notes.push({id:Date.now(),title:t,body:b});save("tk-notes",notes);$("ntitle").value="";$("nbody").value="";drawNotes()};
+$("nlist").onclick=function(e){var x=e.target.dataset.x;if(!x)return;
+ notes=notes.filter(function(n){return n.id!=x});save("tk-notes",notes);drawNotes()};
+
+/* reference */
+function sv(vb,b){return `<svg viewBox='${vb}' style='width:100%;max-width:400px;height:auto;display:block;margin:8px 0' role='img' fill='none' stroke='currentColor' stroke-width='1.5' font-family='-apple-system,sans-serif' font-size='11'>${b}</svg>`}
+function tx(x,y,s,a,c){return `<text x='${x}' y='${y}' fill='${c||'currentColor'}' stroke='none' text-anchor='${a||'start'}'>${s}</text>`}
+var xlrSvg=sv('0 0 360 150',`<rect x='8' y='14' width='86' height='122' rx='8'/><rect x='266' y='14' width='86' height='122' rx='8'/><line x1='94' y1='50' x2='266' y2='50'/><line x1='94' y1='82' x2='266' y2='82' style='stroke:var(--acc)'/><line x1='94' y1='114' x2='266' y2='114' style='stroke:var(--warn)'/>`+tx(51,30,'XLR male','middle')+tx(309,30,'XLR female','middle')+tx(180,44,'Pin 1: screen / ground','middle')+tx(180,76,'Pin 2: hot (+)','middle')+tx(180,108,'Pin 3: cold (−)','middle')+tx(20,54,'1')+tx(20,86,'2')+tx(20,118,'3')+tx(340,54,'1','end')+tx(340,86,'2','end')+tx(340,118,'3','end'));
+var jackSvg=sv('0 0 360 120',`<rect x='8' y='28' width='100' height='44' rx='6'/><rect x='108' y='40' width='96' height='20'/><rect x='210' y='40' width='20' height='20' style='stroke:var(--warn)'/><path d='M236 40h14q10 0 10 10t-10 10h-14z' style='stroke:var(--acc)'/>`+tx(156,86,'Sleeve','middle')+tx(156,100,'ground','middle')+tx(220,86,'Ring','middle')+tx(220,100,'cold (−)','middle')+tx(250,30,'Tip: hot (+)','middle')+tx(8,116,'TS plug has no ring: tip = signal, sleeve = ground'));
+function rj(){var C={o:'#f28c28',g:'#2e9e4f',b:'#2b6fd6',n:'#7a4a21'},B='wo,o,wg,b,wb,g,wn,n'.split(','),A='wg,g,wo,b,wb,o,wn,n'.split(','),h='';
+ [[B,'T568B',10],[A,'T568A',80]].forEach(function(r){h+=tx(8,r[2]+24,r[1]);
+  r[0].forEach(function(w,i){var x=60+i*36,c=C[w.slice(-1)];h+=`<rect x='${x}' y='${r[2]}' width='28' height='40' fill='${c}' stroke='none'/>`+(w[0]=='w'?`<rect x='${x}' y='${r[2]+6}' width='28' height='7' fill='#fff' stroke='none'/><rect x='${x}' y='${r[2]+20}' width='28' height='7' fill='#fff' stroke='none'/>`:'')+tx(x+14,r[2]+54,i+1,'middle')})});
+ return sv('0 0 360 140',h)}
+var ntiSvg=sv('0 0 360 160',`<rect x='8' y='8' width='110' height='44' rx='6' stroke-dasharray='4 3'/><line x1='8' y1='8' x2='118' y2='52' opacity='.4'/><line x1='8' y1='52' x2='118' y2='8' opacity='.4'/><rect x='8' y='96' width='110' height='52' rx='6' style='stroke:var(--acc)'/><path d='M118 30H150V76' stroke-dasharray='4 3'/><path d='M118 122H150V76'/><path d='M150 76H350'/>`+[178,240,302].map(function(x){return `<path d='M${x+16} 76V98'/><rect x='${x}' y='98' width='32' height='34' rx='4'/>`+tx(x+16,119,'Spkr','middle')}).join('')+tx(63,34,'100 V amp','middle')+tx(63,125,'NTI MR-PRO','middle')+tx(63,139,'+ protective adapter','middle')+tx(160,22,'amp lead removed')+tx(190,66,'speaker line (amp disconnected)'));
+var gaugeSvg=sv('0 0 360 74',`<rect x='6' y='6' width='108' height='62' rx='4' fill='var(--warn)' fill-opacity='.22' stroke='none'/><rect x='114' y='6' width='132' height='62' fill='var(--ok)' fill-opacity='.25' stroke='none'/><rect x='246' y='6' width='108' height='62' rx='4' fill='var(--warn)' fill-opacity='.22' stroke='none'/>`+tx(60,26,'Low Z, high W','middle')+tx(60,42,'extra load, taps','middle')+tx(60,56,'too high, short','middle')+tx(180,30,'Near expected','middle')+tx(180,46,'allow for tolerance','middle')+tx(300,26,'High Z, low W','middle')+tx(300,42,'missing speaker,','middle')+tx(300,56,'open line, taps low','middle'));
+var flukeSvg=sv('0 0 360 190',`<rect x='120' y='6' width='120' height='142' rx='10'/><rect x='134' y='18' width='92' height='32' rx='3'/><circle cx='180' cy='90' r='22'/><line x1='180' y1='90' x2='180' y2='74'/><circle cx='146' cy='132' r='7' stroke-dasharray='3 2'/><circle cx='180' cy='132' r='7'/><circle cx='214' cy='132' r='7' style='stroke:var(--warn)'/>`+tx(180,38,'Fluke 115','middle')+tx(250,94,'Rotary switch')+tx(146,166,'A','middle')+tx(146,180,'leave empty','middle')+tx(180,166,'COM','middle')+tx(180,180,'black lead','middle')+tx(214,166,'V/Ω','middle')+tx(214,180,'red lead','middle'));
+function tb(h,r){return `<div class='scroll'><table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${r.map(x=>`<tr>${x.map(y=>`<td>${y}</td>`).join('')}</tr>`).join('')}</table></div>`}
+function li(a,o){o=o||'ul';return `<${o}>${a.map(x=>`<li>${x}</li>`).join('')}</${o}>`}
+function ch(a){return `<div class='chain'>${a.map(x=>`<span>${x}</span>`).join('<i>→</i>')}</div>`}
+var R=[
+{t:`Connector diagrams (XLR, jack, RJ45)`,k:`diagram picture visual image xlr trs jack rj45 t568 pinout wiring`,h:xlrSvg+jackSvg+rj()+`<p class='note'>Wire both ends the same way for a straight-through lead. Check the pin numbers printed on the connector.</p>`},
+{t:`NTI Minirator MR-PRO: speaker line impedance (1 kHz)`,k:`nti minirator mr-pro impedance 100v 70v line speaker 1khz 0db pava test guide how to`,h:ntiSvg+`<h3>Steps</h3><ol><li><b>Isolate:</b> switch the amp off and disconnect it from the speaker line. Never connect the Minirator to a live line or an amp output.</li><li><b>Protect:</b> fit the 70V/100V protective adapter if you have one.</li><li><b>Set up:</b> choose the impedance test on the MR-PRO, sine at 1 kHz, 0 dB. Select the system voltage (70 V or 100 V) if you want power in watts as well.</li><li><b>Connect</b> the speaker line to the Minirator output.</li><li><b>Read</b> impedance (Ω), phase (°) and power (W). Let it settle first.</li><li><b>Record</b> the readings on the ticket.</li></ol><h3>Reading the result</h3>`+gaugeSvg+`<p>Expected line impedance ≈ V² ÷ total tap watts. On a 100 V line that is 10 000 ÷ W (120 W of taps ≈ 83 Ω). On a 70 V line it is 4 900 ÷ W.</p><p>Phase: positive means an inductive load, negative means capacitive. Compare with a known-good reading for the same line.</p><p class='note'>NTi quote the MR-PRO accuracy as ±10% or ±2 Ω, so allow for that plus transformer tolerance. Pass limits come from your site spec. Menu names can differ by firmware, so follow the screen.</p>`},
+{t:`Fluke 115: leads, jacks and safe use`,k:`fluke 115 multimeter leads jacks safety setup how to use`,h:flukeSvg+`<ul><li>Red lead in V/Ω, black in COM. For voltage and resistance, never leave a lead in the A jack.</li><li>OL on the display means open circuit or over range.</li><li>It is rated CAT III 600 V and reads true-RMS.</li></ul><p class='note'>Diagram simplified. Match the labels printed on your meter.</p>`},
+{t:`Fluke 115: continuity and resistance`,k:`fluke 115 continuity resistance ohms beep open short cable test how to read`,h:`<p class='warn'><b>Dead circuit only.</b> Isolate and disconnect first.</p><ul><li>Red lead in V/Ω, black in COM.</li><li>Turn the rotary switch to the Ω position, then press the function button until the continuity symbol shows.</li><li>Touch the leads together first. It should beep and read near 0 Ω. That is your lead resistance.</li><li>Put the leads across the conductor. A beep means a good path.</li></ul><div class='scroll'><table><tr><th>Reading</th><th>Meaning</th></tr><tr><td>Beep, under about 20 Ω</td><td>Good path</td></tr><tr><td>No beep, over about 250 Ω</td><td>Open or poor path</td></tr><tr><td>OL</td><td>Open circuit or over range</td></tr><tr><td>Near 0 Ω between two conductors</td><td>Short</td></tr></table></div><p class='note'>Fluke states the beeper is on below 20 Ω and off above 250 Ω. In between it isn’t guaranteed, so read the Ω value. Resistance covers 0.1 Ω to 40 MΩ.</p>`},
+{t:`Fluke 115: AC and DC voltage`,k:`fluke 115 voltage ac dc volts mains phantom reading how to read`,h:`<p class='warn'>Fluke’s manuals warn that voltages above 30 V AC rms or 60 V DC are a shock hazard. Only measure live circuits if you are trained and your site procedure allows it.</p><ul><li>Red in V/Ω, black in COM. Never leave a lead in the A jack.</li><li>Choose V AC (true-RMS, accurate from 45 to 500 Hz) or V DC.</li><li>Place the leads across the circuit (in parallel) and let the reading settle.</li></ul><div class='scroll'><table><tr><th>Check</th><th>Expect</th></tr><tr><td>UK mains</td><td>About 230 V AC (216 to 253 V)</td></tr><tr><td>Phantom, pin 2 or 3 to pin 1</td><td>About 48 V DC (44 to 52 V)</td></tr><tr><td>Idle, disconnected speaker line</td><td>About 0 V</td></tr><tr><td>Equipment DC supply</td><td>Its rated voltage</td></tr></table></div>`},
+{t:`Fluke 115: earth continuity and leakage checks`,k:`fluke 115 earth leakage continuity fault pava insulation how to`,h:`<p class='warn'>Isolate first and follow your company’s test procedure.</p><ul><li><b>Earth continuity:</b> use continuity or Ω from the earth point to the equipment case or screen. Good is near 0 Ω once you take off the lead resistance.</li><li><b>Leakage to earth (amp off, line disconnected):</b> read Ω from each line conductor to earth. A healthy line reads OL or a very high value. A low reading is a leakage path to earth.</li><li><b>Voltage to earth:</b> with the line idle, read V AC and V DC from each conductor to earth. Expect close to 0 V.</li></ul><p class='note'>The 115 measures current up to 10 A, with 1 mA resolution on its 6 A range, but it isn’t a leakage tester. Milliamp leakage usually needs a clamp leakage meter. A proper insulation resistance test needs an insulation tester. Send me your procedure and I’ll match this card to it.</p>`},
+{t:`DAR: typical FTR court PC`,k:`dar ftr gold court recording pc lilliput touchscreen focusrite d drive e drive setup`,h:ch([`Court mics`,`DSP (Biamp or other)`,`Focusrite USB`,`Recording PC`,`D: recordings`,`E: disc burning`])+li([`The Lilliput touchscreen (FA1014/S, a camera monitor with 3G-SDI, HDMI and VGA inputs) is the screen on the recording PC.`,`Restricted Windows user accounts, plus a separate administrator account.`,`FTR settings live in each Windows user’s AppData.`,`The Windows date and time name the recording and archive folders. A wrong clock means wrong folders.`])},
+{t:`DAR: FTR Gold programs and versions`,k:`ftr gold reporter player manager replicator remote touch version 5.7 5.4`,h:tb([`Program`,`What it does`,`Version`],[[`Reporter`,`Records court audio`,`5.7.1.0`],[`Player`,`Plays back recordings`,`5.7.1.0 / 7.7.0.0`],[`Manager`,`Recording management and disc archiving`,`5.7.1.0`],[`Replicator`,`Replicates recordings`,`5.7.0.0`],[`Remote Touch`,`Remote recording controls and timer`,`–`]])+`<p class='note'>Older installs run FTR 5.4. Don’t restart Reporter during a recording.</p>`},
+{t:`DAR: Lilliput FA1014/S monitor`,k:`lilliput fa1014 fa1014/s monitor touchscreen screen camera 3g sdi hdmi vga`,h:tb([`Item`,`Detail`],[[`Model`,`Lilliput FA1014/S`],[`Type`,`Camera monitor`],[`Inputs`,`3G-SDI, HDMI, VGA`],[`Used as`,`The touchscreen on the court recording PC`]])},
+{t:`DAR: audio interfaces (Focusrite, MOTU)`,k:`focusrite scarlett 2i2 18i8 18i20 motu m6 usb interface not detected 48v control 2`,h:tb([`Model`,`Notes`],[[`Scarlett 2i2`,`USB, mic and line inputs, 48 V phantom, direct monitoring`],[`Scarlett 18i8`,`Multichannel I/O, mic preamps, 48 V, USB`],[`Scarlett 18i20`,`Multichannel recording, many mic inputs, analogue distribution`],[`MOTU M6`,`Multichannel USB, mic and line inputs, monitoring`]])+`<h3>If it is not detected</h3>`+li([`Check mmsys.cpl for playback and recording devices.`,`Check Device Manager (devmgmt.msc).`,`Check Focusrite Control 2, the indicators, the USB lead and power.`,`Check the 48V and monitor settings after a reboot. That restored a 2i2 once.`],'ol')},
+{t:`DSP: Biamp, Symetrix and Ecler`,k:`dsp biamp tesira forte nexia symetrix jupiter solus composer ecler mimo1212sg eclernet`,h:tb([`Unit`,`Used for`],[[`Biamp Tesira Forte`,`Input processing, mic mixing, routing, EQ, distribution, USB audio, amp output routing`],[`Biamp Nexia`,`Mixing, mic processing, routing, distribution, amp feeds`],[`Symetrix Jupiter / Solus`,`Audio processing and routing. Set up in Symetrix Composer`],[`Ecler MIMO1212SG`,`Matrix processor, firmware 2.03 R3. Set up in EclerNet 6.08 R4`]])+`<p class='note'>Historical note: a Tesira Forte showed in Windows as a four-channel device, but FTR Gold 5.7 only offered two channels in its mixer.</p>`},
+{t:`Court audio kit and signal path`,k:`judge pro49q at8615a2 witness mic switch base tec splitter australian monitor atlas volterra signal path no audio`,h:ch([`Judge Pro49Q`,`AT switch base`,`XLR`,`Australian Monitor splitter`,`Amplifier`,`Tesira`])+`<p class='note'>Signal path from one install, where a faulty XLR killed the audio.</p>`+tb([`Item`,`Use`],[[`Audio-Technica Judge Pro49Q`,`Judge microphone`],[`Audio-Technica AT8615A2`,`Witness microphone`],[`AT switch base`,`Base and switching in the judge mic path`],[`TEC-1 / TEC-X`,`Control panels for compatible DSP`],[`Australian Monitor splitter`,`Signal distribution`],[`Atlas TSD-TXHL`,`Interface/transformer in a TOA and Biamp path`],[`Volterra A-600.2`,`Power amplifier`]])},
+{t:`DAR: Tesira channel map (one install)`,k:`tesira channel map reassignment judge clerk witness front rear document`,h:tb([`Signal`,`Old`,`New`],[[`Judge`,`2`,`1`],[`Clerk`,`4`,`3`],[`Witness`,`5`,`2`],[`Front Left`,`6`,`4`],[`Front Middle`,`7`,`5`],[`Front Right`,`8`,`6`],[`Rear Right`,`11`,`9`],[`Rear Middle`,`12`,`8`],[`Right Left`,`1`,`10`],[`Right Right`,`3`,`11`],[`Document`,`12`,`12`]])+`<p class='note'>Installation-specific. Not a standard.</p>`},
+{t:`PAVA: equipment guide`,k:`pava equipment asl vipedia v2000 toa vm-2240 vx-3000ds bosch plena baldwin boxall vigil eclipse gem carecall listen lr-4200 refuge ir`,h:tb([`Unit`,`What it does`],[[`ASL VIPEDIA-12`,`Controller: routing, system control, amp management, fault monitoring, speaker zones`],[`ASL V2000`,`Amplifier: zone distribution, monitoring, changeover where set up`],[`TOA VM-2240`,`Voice alarm controller and amp: zone selection, remote mic, speaker line monitoring. Works with P-2240, RM-200MS, CIE TU-16A, TPG5`],[`TOA VX-3000DS`,`PAVA power supply: battery connection and power monitoring`],[`Bosch Plena`,`PA amplifier system, 100 V on compatible models`],[`Baldwin Boxall VIGIL Eclipse 4`,`Refuge communication, monitored circuits, emergency calls, remote indication`],[`GEM Fire CareCall CLED32S`,`Refuge calls, call points, remote indicators, reset, battery backed`],[`Listen LR-4200-IR`,`Infrared assistive listening receiver`]])+`<p class='note'>PAVA can run from mains and standby batteries. Consider both when diagnosing a power fault.</p>`},
+{t:`PAVA: installation records and fault logs`,k:`toa vm-2240 readings zone resistance el+ el- vigil eclipse 4 900w vipedia fault log router`,h:`<h3>TOA VM-2240 (historical readings)</h3>`+tb([`Zone`,`Resistance`,`EL+`,`EL−`,`Load`],[[`1`,`59 Ω`,`434.3 kΩ`,`430 kΩ`,`170 W`],[`2`,`66 Ω`,`2.04 MΩ`,`1.35 MΩ`,`152 W`],[`3`,`74 Ω`,`1.194 MΩ`,`1.209 MΩ`,`135 W`]])+`<p class='note'>From one install. Not equipment specifications.</p><h3>VIGIL Eclipse 4 install</h3>`+li([`Four monitored zones, 100 V circuits.`,`4 × 75 W (BV075Q) and 4 × 150 W (BV150Q) channels.`,`Eight channels, 900 W in total.`])+`<h3>ASL VIPEDIA-12 fault log</h3><p>Faults → Fault Logs → Router. It holds up to 500 timestamped events.</p>`},
+{t:`Common software and versions`,k:`software ftr focusrite control biamp symetrix composer eclernet asl pava configuration transfer tool event viewer device manager`,h:tb([`Software`,`Version`,`Use`],[[`FTR Gold Reporter / Manager`,`5.7.1.0`,`Record and manage court audio`],[`FTR Gold Player`,`5.7.1.0 / 7.7.0.0`,`Playback`],[`FTR Replicator`,`5.7.0.0`,`Replication`],[`Focusrite Control 2`,`Various`,`Focusrite interfaces`],[`Biamp Tesira / Nexia`,`Various`,`DSP set-up and routing`],[`Symetrix Composer`,`Various`,`Symetrix DSP`],[`EclerNet`,`6.08 R4`,`Ecler matrix`],[`ASL PAVA Configuration Tool`,`3.3.0.0P`,`ASL PAVA systems`],[`ASL Transfer Tool`,`Not recorded`,`ASL transfer and configuration`]])},
+{t:`Known faults and fixes`,k:`fault fix ftr manager white screen reporter recording options no audio xlr date time scarlett not detected`,h:tb([`Fault`,`Fix that worked`],[[`FTR Manager white screen under admin`,`Reset the AppData folders of the affected restricted user. Rename them rather than delete`],[`Reporter stuck at startup`,`Close the Recording Options window that is blocking it`],[`Judge mic, no audio`,`Replace the faulty XLR in the Pro49Q path`],[`Wrong date on FTR folders`,`Correct the Windows clock, make a test recording, test archiving`],[`Scarlett 2i2 not detected`,`Check 48V and monitor settings after a reboot`]])+`<p class='note'>Only fixes that worked for you are listed.</p>`},
+{t:`Windows: Run commands`,k:`windows run commands appdata localappdata eventvwr perfmon services taskmgr mmsys devmgmt ncpa diskmgmt timedate msinfo32 winver`,h:`<p>Press Win + R, type the command, press Enter. For administrator, press Ctrl + Shift + Enter instead.</p>`+tb([`Command`,`Opens`],[[`%appdata%`,`Roaming AppData. FTR settings`],[`%localappdata%`,`Local AppData`],[`%programdata%`,`Shared application data`],[`appwiz.cpl`,`Programs and Features`],[`optionalfeatures`,`Windows features, .NET`],[`eventvwr.msc`,`Event Viewer`],[`perfmon /rel`,`Reliability Monitor`],[`services.msc`,`Services`],[`taskmgr`,`Task Manager`],[`resmon`,`Resource Monitor`],[`msconfig`,`System Configuration`],[`winver`,`Windows version`],[`msinfo32`,`System information`],[`mmsys.cpl`,`Sound devices`],[`devmgmt.msc`,`Device Manager`],[`dxdiag`,`DirectX diagnostics`],[`ncpa.cpl`,`Network connections`],[`diskmgmt.msc`,`Disk Management`],[`timedate.cpl`,`Date and Time`],[`sysdm.cpl`,`System Properties`],[`compmgmt.msc`,`Computer Management`],[`cmd`,`Command Prompt`],[`powershell`,`PowerShell`]])},
+{t:`Windows: Command Prompt`,k:`command prompt cmd ipconfig ping tracert nslookup arp netstat chkdsk sfc dism network disk repair`,h:`<h3>Network</h3>`+tb([`Command`,`Does`],[[`ipconfig /all`,`IP address, gateway, DNS`],[`ipconfig /release`,`Release the DHCP address`],[`ipconfig /renew`,`Get a new DHCP address`],[`ipconfig /flushdns`,`Clear the DNS cache`],[`ping [IP]`,`Test a device`],[`ping -t [IP]`,`Keep pinging until Ctrl + C`],[`tracert [IP]`,`Route to a device`],[`nslookup [name]`,`Check DNS`],[`arp -a`,`Devices and MAC addresses`],[`netstat -ano`,`Connections and process IDs`],[`hostname`,`Computer name`],[`whoami`,`Current user`]])+`<h3>Disk and Windows repair</h3>`+tb([`Command`,`Does`],[[`chkdsk D:`,`Check the D: drive`],[`chkdsk D: /f`,`Check and repair`],[`sfc /scannow`,`Repair protected system files`],[`DISM /Online /Cleanup-Image /CheckHealth`,`Is the image damaged?`],[`DISM /Online /Cleanup-Image /ScanHealth`,`Detailed image scan`],[`DISM /Online /Cleanup-Image /RestoreHealth`,`Repair the image`]])+`<p class='warn'>Never run disk repair while recordings are being made, and don’t run repairs that could affect recordings without authorisation. Some commands need administrator access.</p>`},
+{t:`Windows: shortcuts and running as administrator`,k:`windows keyboard shortcuts run as administrator ctrl shift enter win key alt tab snip`,h:`<h3>Run as administrator</h3>`+li([`Win + R, type the program, press Ctrl + Shift + Enter, then Yes.`,`Windows key, type the name, press Ctrl + Shift + Enter, then Yes.`,`Right-click the program and choose Run as administrator.`],'ol')+`<p class='note'>Locked-down court PCs may need an authorised administrator account. These don’t bypass security policy.</p>`+tb([`Shortcut`,`Does`],[[`Win + R`,`Run`],[`Win + E`,`File Explorer`],[`Win + I`,`Settings`],[`Win + X`,`Power User menu`],[`Win + D`,`Show desktop`],[`Win + L`,`Lock`],[`Alt + Tab`,`Switch apps`],[`Alt + F4`,`Close window`],[`Win + Shift + S`,`Screen snip`],[`Win + V`,`Clipboard history`],[`Ctrl + Shift + Esc`,`Task Manager`],[`Ctrl + Shift + N`,`New folder`],[`F2`,`Rename`],[`F5`,`Refresh`],[`Shift + Delete`,`Delete permanently`]])},
+{t:`DAR: troubleshooting workflows`,k:`workflow troubleshoot ftr manager white screen crash remote touch rpc 0x800706ba focusrite dsp ping drive recording`,h:`<h3>FTR Manager white screen</h3>`+li([`Close FTR Manager.`,`Win + R, type %appdata%.`,`Find the FTR folder for the affected Windows user.`,`Rename it, don’t delete it.`,`Repeat under %localappdata% if needed.`,`Reopen FTR Manager so it rebuilds its settings.`],'ol')+`<p class='note'>Make sure you are in the right user profile.</p><h3>FTR crashes or odd behaviour</h3>`+li([`Ctrl + Shift + Esc and check Reporter, Player or Manager is running.`,`Open eventvwr.msc and check Windows Logs, Application and System.`,`Open perfmon /rel and look for crashes around that time.`],'ol')+`<h3>Remote Touch or recording communication</h3>`+li([`Check Reporter is running, plus the timer and input meters.`,`Check Remote Touch communication.`,`Look for RPC errors such as 0x800706BA, and check Event Viewer.`,`Don’t restart Reporter during a recording. With none active, restart Remote Touch first, and Reporter only when safe.`],'ol')+`<h3>Can’t reach a DSP</h3>`+li([`ipconfig /all to check the PC’s IP and subnet.`,`ping [DSP IP], or ping -t for a continuous test.`,`arp -a to see if the device appears.`],'ol')+`<h3>Recording drive missing</h3>`+li([`Win + E and check the D: drive.`,`diskmgmt.msc for status, partition and free space.`,`No disk repair during recording or archiving.`],'ol')},
+{t:"XLR 3-pin (balanced mic / line)",k:"xlr balanced mic microphone pinout solder",h:
+'<div class="pins"><b>Pin 1</b><span>Screen / ground</span><b>Pin 2</b><span>Hot (+)</span><b>Pin 3</b><span>Cold (−)</span></div>'+
+'<h3>Soldering</h3><ul><li>Slide the boot and strain-relief on the cable first.</li><li>Pin numbers are printed on the connector. Check them on the solder cups.</li><li>Tin the wire ends and the cups, then hold the wire in the cup and heat until the solder flows.</li><li>Match pin 2 and pin 3 colours at both ends of the cable.</li><li>Clamp the cable jacket in the strain relief, not the solder joints.</li><li>Test pin-to-pin before using.</li></ul>'},
+{t:"XLR to jack and unbalanced adaptors",k:"xlr trs ts jack 6.35 3.5 unbalanced adaptor",h:
+'<div class="scroll"><table><tr><th>Jack</th><th>Tip</th><th>Ring</th><th>Sleeve</th></tr><tr><td>TRS balanced</td><td>Hot (+) = XLR 2</td><td>Cold (−) = XLR 3</td><td>Ground = XLR 1</td></tr><tr><td>TS unbalanced</td><td>Signal</td><td>–</td><td>Ground</td></tr></table></div>'+
+'<p class="note">Balanced out to unbalanced in: signal to tip. Join XLR 3 to the sleeve (with pin 1) unless the equipment’s manual says otherwise.</p>'},
+{t:"Speakon NL2 / NL4",k:"speakon speaker nl4 nl2 low impedance",h:
+'<div class="scroll"><table><tr><th>Connector</th><th>Pins</th></tr><tr><td>NL2</td><td>1+ and 1−</td></tr><tr><td>NL4</td><td>1+, 1− (main). 2+, 2− (second channel or bi-amp)</td></tr></table></div>'+
+'<p class="note">Most single-cabinet leads use 1+ and 1−. Check the cabinet’s label if it is a bi-amp or 4-wire unit.</p>'},
+{t:"RCA / phono, 3.5 mm",k:"rca phono 3.5 mini jack",h:
+'<p>RCA: centre pin is signal, outer shell is ground. 3.5 mm stereo: tip left, ring right, sleeve ground.</p>'},
+{t:"RJ45: T568A and T568B",k:"rj45 ethernet cat5 cat6 network dante t568",h:
+'<div class="scroll"><table><tr><th>Pin</th><th>T568B</th><th>T568A</th></tr><tr><td>1</td><td>Orange/white</td><td>Green/white</td></tr><tr><td>2</td><td>Orange</td><td>Green</td></tr><tr><td>3</td><td>Green/white</td><td>Orange/white</td></tr><tr><td>4</td><td>Blue</td><td>Blue</td></tr><tr><td>5</td><td>Blue/white</td><td>Blue/white</td></tr><tr><td>6</td><td>Green</td><td>Orange</td></tr><tr><td>7</td><td>Brown/white</td><td>Brown/white</td></tr><tr><td>8</td><td>Brown</td><td>Brown</td></tr></table></div>'+
+'<p class="note">Use the same standard at both ends for a straight-through lead. Pin 1 is on the left with the clip facing away and the contacts facing you.</p>'},
+{t:"XLR 5-pin (DMX) and 5-pin DIN (MIDI)",k:"dmx midi din xlr5 5-pin",h:
+'<p><b>DMX XLR-5:</b> 1 ground, 2 data −, 3 data +, 4 and 5 spare.</p><p><b>MIDI DIN-5:</b> 2 screen, 4 current source, 5 data.</p>'},
+{t:"Multimeter: open and short circuit readings",k:"multimeter open short circuit continuity ohms readings fault cable test",h:
+'<p class="warn"><b>Test dead.</b> Isolate and disconnect the cable before any ohms check.</p>'+
+'<div class="scroll"><table><tr><th>Check</th><th>Healthy</th><th>Fault</th></tr>'+
+'<tr><td>Same pin, end to end</td><td>Near 0 Ω, beeps</td><td>OL = open or broken</td></tr>'+
+'<tr><td>Between two conductors</td><td>OL (open)</td><td>Near 0 Ω = short</td></tr>'+
+'<tr><td>Conductor to screen</td><td>OL</td><td>Low Ω = short to screen</td></tr>'+
+'<tr><td>4 Ω speaker</td><td>About 3 to 3.5 Ω</td><td>OL or near 0</td></tr>'+
+'<tr><td>8 Ω speaker</td><td>About 5 to 7 Ω</td><td>OL or near 0</td></tr>'+
+'<tr><td>16 Ω speaker</td><td>About 12 to 14 Ω</td><td>OL or near 0</td></tr>'+
+'<tr><td>100 V line, speakers connected</td><td>A steady value from the parallel transformers</td><td>Near 0 = short, OL = open</td></tr></table></div>'+
+'<p class="note">Speaker DC resistance reads lower than the rated impedance. Transformer and mic values vary, so compare with a known-good one or the site records. These are typical figures, not a spec.</p>'},
+{t:"Phantom power voltages",k:"phantom 48v p48 mic voltage",h:
+'<p>P48 should read about 48 V (44 to 52 V) from pin 2 to pin 1 and from pin 3 to pin 1. Both pins should be within a volt or two of each other. A big difference means a faulty resistor or a cable fault.</p>'},
+{t:"Soldering tips",k:"solder soldering joint tinning iron",h:
+'<ul><li>Clean, tin the tip, and heat the joint, not the solder.</li><li>A good joint is shiny and smooth, with the solder flowing onto the pin and wire.</li><li>Do not move the wire for a few seconds while it cools.</li><li>Keep strands from poking out. Short loose strands can short to the neighbour.</li><li>Heat-shrink the screen wire where it exposes.</li></ul>'}
+];
+function drawRef(){var q=$("q").value.toLowerCase().trim(),h="";
+ R.forEach(function(r){if(q&&(r.t+" "+r.k).toLowerCase().indexOf(q)<0)return;
+  h+='<details class="card" '+(q?'open':'')+'><summary><b>'+r.t+'</b></summary>'+r.h+'</details>'});
+ $("rlist").innerHTML=h||'<div class="empty">Nothing found. Try another word.</div>'}
+$("q").oninput=drawRef;
+
+/* calculators */
+function n(i){var v=parseFloat($(i).value);return isFinite(v)?v:null}
+function f(x){return +x.toPrecision(4)}
+function ohm(){var V=n("ov"),I=n("oi"),R=n("or"),P=n("op"),c=[V,I,R,P].filter(function(x){return x!==null}).length,o=$("ores");
+ if(c<2){o.textContent="V = I × R · P = V × I";return}
+ if(V!==null&&I!==null){R=V/I;P=V*I}else if(V!==null&&R!==null){I=V/R;P=V*V/R}
+ else if(V!==null&&P!==null){I=P/V;R=V*V/P}else if(I!==null&&R!==null){V=I*R;P=I*I*R}
+ else if(I!==null&&P!==null){V=P/I;R=P/(I*I)}else{V=Math.sqrt(P*R);I=Math.sqrt(P/R)}
+ o.innerHTML="V = "+f(V)+" V<br>I = "+f(I)+" A<br>R = "+f(R)+" Ω<br>P = "+f(P)+" W"}
+["ov","oi","or","op"].forEach(function(i){$(i).oninput=ohm});
+function line(){var v=+$("lv").value,w=n("lw");if(!w){$("lres").textContent="Add up all the speaker taps on the line.";return}
+ $("lres").innerHTML="Line impedance: "+f(v*v/w)+" Ω<br>Line current: "+f(w/v)+" A<br>Amp size with 20% headroom: "+Math.ceil(w*1.2)+" W"}
+$("lv").onchange=line;$("lw").oninput=line;
+function amp(){var V=n("av"),Z=n("az"),P=n("aw"),A=n("ar"),o=$("ares");
+ if(P===null&&V!==null&&Z!==null)P=V*V/Z;
+ if(P===null||A===null){o.textContent="Enter the amp rating and two values.";return}
+ var pc=P/A*100,s=pc>100?"Overloaded":pc>80?"Close to the limit":"OK";
+ o.innerHTML="Load: "+f(P)+" W<br>Amp: "+f(A)+" W<br>Used: "+Math.round(pc)+"%<br><b>"+s+"</b>"}
+["av","az","aw","ar"].forEach(function(i){$(i).oninput=amp});
+
+/* survey photos */
+var svy=load('tk-svy2'),SV={v:'list',s:null,f:null,q:'',c:'',t:'',a:'',b:''},urls=[];
+function ea(s){return esc(s).replace(/'/g,'&#39;')}
+function sget(){return svy.filter(function(x){return x.id==SV.s})[0]}
+function fget(S){return S&&S.fs.filter(function(x){return x.id==SV.f})[0]}
+function ft(S,F){return loc({name:S.name,type:F.type,ch:F.ch,room:F.room})}
+function st2(S){return (S.name+' '+S.type).trim()}
+function cl(s){return s.replace(/[^\w .()-]/g,'').trim()||'Survey'}
+function pl(n,w){return n+' '+w+(n==1?'':'s')}
+function opts(a,v,e){return a.map(function(x){return `<option value='${x}'${x==v?' selected':''}>${x||e}</option>`}).join('')}
+function idb(){return new Promise(function(res,rej){var r=indexedDB.open('tk-svy',1);r.onupgradeneeded=function(){r.result.createObjectStore('p',{keyPath:'id'}).createIndex('fid','fid')};r.onsuccess=function(){res(r.result)};r.onerror=function(){rej(r.error)}})}
+function ptx(m,fn){return idb().then(function(d){return new Promise(function(res,rej){var t=d.transaction('p',m),q=fn(t.objectStore('p'));t.oncomplete=function(){res(q&&q.result)};t.onerror=function(){rej(t.error)}})})}
+function pByF(id){return ptx('readonly',function(s){return s.index('fid').getAll(id)})}
+function pPut(o){return ptx('readwrite',function(s){s.put(o)})}
+function pDel(id){return ptx('readwrite',function(s){s.delete(id)})}
+function rd(file){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){res(r.result)};r.onerror=function(){rej(r.error)};r.readAsDataURL(file)})}
+function rs(file){return new Promise(function(res,rej){var u=URL.createObjectURL(file),i=new Image();function fb(){URL.revokeObjectURL(u);rd(file).then(function(d){res({d:d,t:d})},rej)}
+ i.onload=function(){try{var mk=function(m,q){var k=Math.min(1,m/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(i.width*k));c.height=Math.max(1,Math.round(i.height*k));c.getContext('2d').drawImage(i,0,0,c.width,c.height);return c.toDataURL('image/jpeg',q)},o={d:mk(1600,.82),t:mk(320,.7)};URL.revokeObjectURL(u);res(o)}catch(e){fb()}};i.onerror=fb;i.src=u})}
+function norm(p){if(p.d)return Promise.resolve({id:p.id,t:p.t||p.d,d:p.d});if(p.blob)return rd(p.blob).then(function(d){return d.length>200?{id:p.id,t:d,d:d}:{id:p.id,t:'',d:''}},function(){return{id:p.id,t:'',d:''}});return Promise.resolve({id:p.id,t:'',d:''})}
+function addP(inp){var fs=[].slice.call(inp.files),S=sget(),F=fget(S);inp.value='';if(!F||!fs.length)return;toast('Saving…');
+ fs.reduce(function(p,f){return p.then(function(){return rs(f)}).then(function(o){var q=(F.q||0)+1;return pPut({id:Date.now()+'-'+q,fid:F.id,n:q,d:o.d,t:o.t}).then(function(){F.q=q;F.n=(F.n||0)+1})})},Promise.resolve()).then(function(){save('tk-svy2',svy);drawSvy();toast('Photo saved')}).catch(function(){toast('Couldn’t save the photo')})}
+$('sph').onchange=function(){addP(this)};$('spc').onchange=function(){addP(this)};
+function zipS(S,fs){if(!window.JSZip||!window.claude||!claude.use){toast('Download unavailable here');return}
+ toast('Building zip…');var z=new JSZip(),rt=z.folder(cl(st2(S)));
+ fs.reduce(function(p,F){return p.then(function(){return pByF(F.id)}).then(function(L){L.sort(function(a,b){return a.n-b.n});var t=cl(ft(S,F)),d=rt.folder(t);L.forEach(function(x,i){var mm=x.d&&x.d.match(/^data:image\/(\w+)/),ex=mm?(mm[1]=='jpeg'?'jpg':mm[1]):'jpg';d.file(t+' '+('00'+(i+1)).slice(-3)+'.'+ex,x.d?x.d.split(',')[1]:x.blob,{base64:!!x.d})})})},Promise.resolve())
+ .then(function(){return z.generateAsync({type:'blob'})}).then(function(b){return claude.use('downloads').then(function(dl){return dl&&dl.save({filename:cl(st2(S))+' '+S.at.slice(0,10)+'.zip',data:b})})}).catch(function(){toast('Couldn’t build the zip')})}
+function drawSList(){var q=SV.q.toLowerCase().trim(),h='';
+ svy.slice().sort(function(a,b){return a.at<b.at?1:-1}).forEach(function(S){
+  if(SV.c&&(S.cat||'Court')!=SV.c)return;var dm=function(d){d=d.slice(0,10);return(!SV.a||d>=SV.a)&&(!SV.b||d<=SV.b)};
+  var ms=S.fs.filter(function(F){return(!SV.t||F.type==SV.t)&&(!q||ft(S,F).toLowerCase().indexOf(q)>=0)&&dm(F.at)});
+  var sm=(!SV.t||S.type==SV.t)&&(!q||st2(S).toLowerCase().indexOf(q)>=0)&&dm(S.at);
+  if(!sm&&!ms.length)return;
+  h+=`<div class='card'><div class='fl' style='border:0;padding:0'><div><b>${esc(st2(S))}</b><span class='note'>${S.cat&&S.cat!='Court'?S.cat+' · ':''}${new Date(S.at).toLocaleDateString('en-GB')} · ${pl(S.fs.length,'folder')} · ${pl(S.fs.reduce(function(a,f){return a+(f.n||0)},0),'photo')}</span></div><button class='btn2' data-a='open' data-i='${S.id}'>Open or add photos</button></div>`+(q||SV.t?ms.map(function(F){return `<div class='fl'><span>${esc(ft(S,F))}</span><button class='btn2' data-a='openf' data-i='${S.id}' data-f='${F.id}'>Open</button></div>`}).join(''):'')+`</div>`});
+ $('slist').innerHTML=h||`<div class='empty'>${svy.length?'Nothing matches.':'No survey folders yet.'}</div>`}
+function drawSvy(){var w=$('svw'),S=sget(),F=fget(S),h='';urls.forEach(function(u){URL.revokeObjectURL(u)});urls=[];
+ if(SV.v=='new'){h=`<div class='card'><h2>New survey folder</h2><input id='svn' list='lnames' placeholder='Name (e.g. Southend)' autocapitalize='words'><select id='svc'>${opts(['Court','Council','PAVA'],'Court','')}</select><select id='svt'>${opts(TYPES,'','Type (none)')}</select><div class='rowb'><button class='btn' data-a='mk'>Create folder</button><button class='btn2' data-a='home'>Cancel</button></div></div>`}
+ else if(SV.v=='newf'&&S){var L=S.fs[S.fs.length-1]||{},rm=/^\d+$/.test(L.room||'')?String(+L.room+1):'';h=`<div class='card'><h2>New subfolder</h2><p class='note'>${esc(st2(S))}</p><select id='sft'${S.cat=='Council'?' disabled':''}>${opts(TYPES,S.cat=='Council'?'':(L.type!==undefined?L.type:S.type),'Type (none)')}</select><select id='sfc'>${opts(['Court','Hearing Room'],L.ch||'Court','')}</select><input id='sfr' value='${ea(rm)}' placeholder='Room number or letter'><div class='rowb'><button class='btn' data-a='mkf'>Create subfolder</button><button class='btn2' data-a='open' data-i='${S.id}'>Cancel</button></div></div>`}
+ else if(SV.v=='survey'&&S){h=`<div class='card'><h2>${esc(st2(S))}</h2><p class='note'>${new Date(S.at).toLocaleDateString('en-GB')}</p><div class='rowb'><button class='btn' data-a='newf'>New subfolder</button><button class='btn2' data-a='zipall'>Download all (zip)</button><button class='btn2' data-a='home'>Save and exit</button></div></div>`+(S.fs.map(function(f){return `<div class='fl'><div><b>${esc(ft(S,f))}</b><span class='note'>${pl(f.n||0,'photo')}</span></div><button class='btn2' data-a='openf' data-f='${f.id}'>View / add photos</button></div>`}).join('')||`<div class='empty'>No subfolders yet.</div>`)+`<div class='rowb'><button class='btn2' data-a='rms'>Delete survey</button></div>`}
+ else if(SV.v=='folder'&&S&&F){h=`<div class='card'><h2>${esc(ft(S,F))}</h2><p class='note'>${esc(st2(S))} · ${pl(F.n||0,'photo')}</p><div class='rowb'><button class='btn' data-a='cam'>Take photo</button><button class='btn2' data-a='lib'>From Photos</button></div><p class='note'>Tap a photo to see it full size.</p><div class='thumbs' id='th'></div><div class='rowb'><button class='btn' data-a='sexit'>Save and exit</button><button class='btn2' data-a='snew'>Save and new subfolder</button><button class='btn2' data-a='open' data-i='${S.id}'>Back</button><button class='btn2' data-a='zipf'>Download folder</button></div></div>`}
+ else{h=`<button class='btn' data-a='new' style='width:100%;margin-bottom:12px'>New survey folder</button><input id='sq' placeholder='Search folders, names, rooms' value='${ea(SV.q)}'><div class='row'><select id='scf'>${opts(['','Court','Council','PAVA'],SV.c,'All categories')}</select><select id='stf'${SV.c=='Council'?' disabled':''}>${opts(TYPES,SV.c=='Council'?'':SV.t,'All types')}</select></div><div class='row'><label class='note'>From<input id='sfrom' type='date' value='${SV.a}'></label><label class='note'>To<input id='sto' type='date' value='${SV.b}'></label></div><div id='slist'></div>`}
+ w.innerHTML=h;
+ if(SV.v=='list')drawSList();
+ if(SV.v=='folder'&&F){var fid=F.id;pByF(fid).then(function(L){L.sort(function(a,b){return a.n-b.n});return Promise.all(L.map(norm))}).then(function(A){if(SV.f!=fid||SV.v!='folder'||!$('th'))return;PH=A.filter(function(x){return x.d});
+  $('th').innerHTML=A.map(function(p){var x=`<button data-a='dp' data-i='${p.id}' aria-label='Delete photo'>×</button>`;return p.t?`<div class='th'><img src='${p.t}' alt='' data-a='view' data-i='${p.id}'>${x}</div>`:`<div class='th'><div class='note' style='aspect-ratio:1;display:flex;align-items:center;justify-content:center;text-align:center;border:1px dashed var(--line);border-radius:6px;padding:4px'>Can’t show this photo</div>${x}</div>`}).join('')||`<div class='empty'>No photos yet.</div>`;
+  $('th').querySelectorAll('img').forEach(function(im){im.onerror=function(){var d=document.createElement('div');d.className='note';d.style.cssText='aspect-ratio:1;display:flex;align-items:center;justify-content:center;text-align:center;border:1px dashed var(--line);border-radius:6px;padding:4px';d.textContent='Can’t show this photo';im.replaceWith(d)}})})}}
+$('svw').onclick=function(e){var b=e.target.closest('[data-a]');if(!b)return;var a=b.dataset.a,S=sget(),F=fget(S),d=b.dataset;
+ if(a=='new')SV.v='new';
+ else if(a=='home'){SV.v='list';SV.s=null;SV.f=null}
+ else if(a=='mk'){var nm=$('svn').value.trim();if(!nm){$('svn').focus();return}S={id:Date.now(),at:new Date().toISOString(),name:nm,cat:$('svc').value,type:$('svc').value=='Council'?'':$('svt').value,fs:[]};svy.push(S);save('tk-svy2',svy);SV.s=S.id;SV.v='newf'}
+ else if(a=='open'){if(d.i)SV.s=d.i;SV.v='survey'}
+ else if(a=='openf'){if(d.i)SV.s=d.i;SV.f=d.f;SV.v='folder'}
+ else if(a=='newf'||a=='snew')SV.v='newf';
+ else if(a=='mkf'){F={id:Date.now(),at:new Date().toISOString(),type:$('sft').value,ch:$('sfc').value,room:$('sfr').value.trim(),n:0,q:0};S.fs.push(F);save('tk-svy2',svy);SV.f=F.id;SV.v='folder'}
+ else if(a=='view'){var vi=PH.findIndex(function(p){return p.id==d.i});if(vi>=0)vshow(vi);return}
+ else if(a=='cam'){$('spc').click();return}
+ else if(a=='lib'){$('sph').click();return}
+ else if(a=='sexit'){toast('Saved');SV.v='list';SV.s=null;SV.f=null}
+ else if(a=='dp'){pDel(d.i).then(function(){F.n=Math.max(0,(F.n||1)-1);save('tk-svy2',svy);drawSvy()});return}
+ else if(a=='zipall'){zipS(S,S.fs);return}
+ else if(a=='zipf'){zipS(S,[F]);return}
+ else if(a=='rms'){if(!d.s){b.dataset.s=1;b.textContent='Tap again to delete';return}
+  Promise.all(S.fs.map(function(f){return pByF(f.id).then(function(L){return Promise.all(L.map(function(p){return pDel(p.id)}))})})).then(function(){svy=svy.filter(function(x){return x.id!=S.id});save('tk-svy2',svy);SV.v='list';SV.s=null;drawSvy()});return}
+ drawSvy()};
+var PH=[],VI=0;
+function vshow(i){if(!PH.length)return;VI=(i+PH.length)%PH.length;$('vimg').src=PH[VI].d;$('vc').textContent=(VI+1)+' of '+PH.length;$('vw').hidden=false}
+$('vx').onclick=function(){$('vw').hidden=true};$('vp').onclick=function(){vshow(VI-1)};$('vn').onclick=function(){vshow(VI+1)};
+$('svw').oninput=function(e){var i=e.target.id;if(i=='sq')SV.q=e.target.value;else if(i=='stf')SV.t=e.target.value;else if(i=='sfrom')SV.a=e.target.value;else if(i=='sto')SV.b=e.target.value;else if(i=='scf'){SV.c=e.target.value;var tf=$('stf');if(SV.c=='Council'){SV.t='';tf.value=''}tf.disabled=SV.c=='Council'}else if(i=='svc'){var tv=$('svt');tv.disabled=e.target.value=='Council';if(tv.disabled)tv.value='';return}else return;drawSList()};
+
+/* backup and restore */
+function dstr(iso){try{return new Date(iso).toLocaleString('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})}catch(e){return String(iso)}}
+function lb(){try{return localStorage.getItem('tk-lastbackup')||''}catch(e){return ''}}
+function bkInfo(){var np=svy.reduce(function(a,s){return a+s.fs.reduce(function(b,f){return b+(f.n||0)},0)},0),has=tix.length||svy.length||np||Object.keys(TL.days).length,l=lb(),days=l?Math.floor((Date.now()-new Date(l))/864e5):0,
+ h=esc(pl(tix.length,'ticket')+' \u00b7 '+pl(svy.length,'survey')+' \u00b7 '+pl(np,'photo')+(Object.keys(TL.days).length?' \u00b7 '+pl(Object.keys(TL.days).length,'time log day'):''))+' on this phone.<br>';
+ h+=l?'Last backup: '+esc(dstr(l))+(days>=7?' <span class="warn">(over a week ago)</span>':''):(has?'<span class="warn">No backup yet.</span>':'No backup yet.');
+ $('bkinfo').innerHTML=h;var t=$('bkt');if(t)t.innerHTML=l?(days>=7?'<span class="warn">Backup over a week old</span>':'Last backup '+esc(dstr(l))):(has?'<span class="warn">No backup yet</span>':'Save a copy of your data')}
+function showMsg(m){$('bkmsg').innerHTML='<div class="res">'+esc(m)+'</div>'}
+function allPh(){return ptx('readonly',function(s){return s.getAll()}).then(function(a){return a||[]})}
+function allKeys(){return ptx('readonly',function(s){return s.getAllKeys()}).then(function(a){return a||[]})}
+function okP(p){return p&&p.id!=null&&p.fid!=null&&typeof p.d=='string'&&p.d.indexOf('data:')==0}
+function putMany(L,clear){if(!L.length&&!clear)return Promise.resolve();return idb().then(function(d){return new Promise(function(res,rej){var t=d.transaction('p','readwrite'),s=t.objectStore('p');if(clear)s.clear();L.forEach(function(p){s.put({id:p.id,fid:p.fid,n:p.n||0,d:p.d,t:p.t||p.d})});t.oncomplete=res;t.onerror=function(){rej(t.error)};t.onabort=function(){rej(t.error)}})})}
+function recount(){return allPh().then(function(L){var m={};L.forEach(function(p){var o=m[p.fid]||(m[p.fid]={n:0,q:0});o.n++;o.q=Math.max(o.q,p.n||0)});svy.forEach(function(S){(S.fs||[]).forEach(function(F){var o=m[F.id]||{n:0,q:0};F.n=o.n;F.q=Math.max(o.q,F.q||0)})})})}
+function saveFile(name,blob){return new Promise(function(res,rej){
+ function fb(){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},4000);res({status:'saved'})}
+ if(window.claude&&claude.use){claude.use('downloads').then(function(d){if(!d)return fb();d.save({filename:name,data:blob}).then(res,rej)},fb)}else fb()})}
+function doBackup(){var inc=$('bkph').checked,b=$('bkgo');b.disabled=true;toast('Preparing backup\u2026');
+ (inc?allPh():Promise.resolve([])).then(function(L){L.sort(function(a,c){return String(a.id)<String(c.id)?-1:1});
+  return Promise.all(L.map(function(p){return norm(p).then(function(x){return x.d?{id:p.id,fid:p.fid,n:p.n,d:x.d,t:x.t}:null})}))}).then(function(A){
+  var ok=A.filter(Boolean),skip=A.length-ok.length,
+  parts=['{"app":"engineers-toolkit","version":1,"at":'+JSON.stringify(new Date().toISOString())+',"photosIncluded":'+(inc?'true':'false')+',"tickets":'+JSON.stringify(tix)+',"surveys":'+JSON.stringify(svy)+',"jobs":'+JSON.stringify(jobs)+',"notes":'+JSON.stringify(notes)+',"sites":'+JSON.stringify(sites)+',"time":'+JSON.stringify(TL)+',"photos":['];
+  ok.forEach(function(p,i){parts.push((i?',':'')+JSON.stringify(p))});parts.push(']}');
+  var blob=new Blob(parts,{type:'application/json'}),nm='Toolkit backup '+new Date().toISOString().slice(0,10)+'.json';
+  return saveFile(nm,blob).then(function(){try{localStorage.setItem('tk-lastbackup',new Date().toISOString())}catch(e){}bkInfo();
+   showMsg('Backup saved: '+pl(tix.length,'ticket')+', '+pl(svy.length,'survey')+(inc?', '+pl(ok.length,'photo'):', no photos')+(skip?'. '+pl(skip,'unreadable photo')+' left out':'')+'.')},
+   function(e){showMsg(e&&e.code=='declined'?'Backup cancelled.':'The backup could not be saved here. Try again, or open the app from your Home Screen icon.')})}).catch(function(){showMsg('The backup failed. Try again.')}).then(function(){b.disabled=false})}
+$('bkgo').onclick=doBackup;
+var BK=null;
+$('bkrs').onclick=function(){$('bkfile').click()};
+$('bkfile').onchange=function(){var f=this.files[0],inp=this;if(!f)return;
+ f.text().then(function(t){var b=null;try{b=JSON.parse(t)}catch(e){}inp.value='';
+  if(!b||b.app!=='engineers-toolkit'||!Array.isArray(b.tickets)||!Array.isArray(b.surveys)){BK=null;showMsg('That file is not a backup from this app.');return}
+  if(b.version>1){BK=null;showMsg('This backup is from a newer version of the app. Update the app first.');return}
+  b.photos=Array.isArray(b.photos)?b.photos:[];BK=b;
+  $('bkmsg').innerHTML='<div class="card" style="margin:8px 0 0"><b>Backup from '+esc(dstr(b.at))+'</b><p class="note">'+esc(pl(b.tickets.length,'ticket')+', '+pl(b.surveys.length,'survey')+', '+(b.photosIncluded?pl(b.photos.length,'photo'):'no photos'))+'</p><div class="rowb"><button class="btn" id="bkm">Add to what is here</button><button class="btn2" id="bkr">Replace everything</button><button class="btn2" id="bkc">Cancel</button></div><p class="note">Adding keeps your current tickets and adds anything missing, so it is the safe choice. Replace makes this phone match the backup exactly'+(b.photosIncluded?'.':' (photos already on this phone stay, because this backup has none).')+'</p></div>'},
+  function(){inp.value='';showMsg('Could not read that file.')})};
+$('bkmsg').onclick=function(e){var id=e.target.id;
+ if(id=='bkc'){BK=null;$('bkmsg').innerHTML=''}
+ else if(id=='bkm')restore(false);
+ else if(id=='bkr'){if(!e.target.dataset.s){e.target.dataset.s=1;e.target.textContent='Tap again to replace';return}restore(true)}};
+function mergeById(cur,add){var ids={},n=0;cur.forEach(function(x){ids[x.id]=1});add.forEach(function(x){if(x&&x.id!=null&&!ids[x.id]){cur.push(x);ids[x.id]=1;n++}});return n}
+function restore(rep){var b=BK;if(!b)return;toast('Restoring\u2026');var c={t:0,s:0,p:0},list=b.photos.filter(okP);
+ allKeys().then(function(keys){var have={};keys.forEach(function(k){have[k]=1});c.p=list.filter(function(p){return !have[p.id]}).length;
+  return putMany(list,rep&&b.photosIncluded)}).then(function(){
+  if(rep){tix=b.tickets;svy=b.surveys;jobs=Array.isArray(b.jobs)?b.jobs:[];notes=Array.isArray(b.notes)?b.notes:[];if(Array.isArray(b.sites))sites=b.sites;if(b.time&&b.time.days)TL=tlNorm(b.time);c.t=tix.length;c.s=svy.length}
+  else{c.t=mergeById(tix,b.tickets);b.surveys.forEach(function(S){var E=svy.filter(function(x){return x.id==S.id})[0];if(!E){S.fs=S.fs||[];svy.push(S);c.s++}else{E.fs=E.fs||[];mergeById(E.fs,S.fs||[])}});mergeById(jobs,b.jobs||[]);mergeById(notes,b.notes||[]);mergeById(sites,b.sites||[]);tlMerge(b.time)}
+  return recount()}).then(function(){save('tk-tix',tix);save('tk-svy2',svy);save('tk-jobs',jobs);save('tk-notes',notes);save('tk-sites',sites);tlSave();SV.v='list';SV.s=null;SV.f=null;BK=null;drawTix();drawSvy();drawJobs();drawNotes();drawSct();drawTl();bkInfo();
+  showMsg(rep?'Restored. This phone now matches the backup: '+pl(c.t,'ticket')+' and '+pl(c.s,'survey')+'.':'Restored. Added '+pl(c.t,'ticket')+', '+pl(c.s,'survey')+' and '+pl(c.p,'photo')+'.')}).catch(function(){showMsg('The restore failed and nothing was changed. Try again.')})}
+
+/* test tickets: the same 15 made-up tickets in every version. New features get added to some of them. */
+function ttBuild(){
+ var now=new Date(),n=0;
+ function mk(o){n++;var d=new Date(now);d.setDate(d.getDate()-o.d);var e=((o.en&&o.en>=o.st)?o.en:(o.st||o.en||'12:00')).split(':');d.setHours(+e[0],+e[1],0,0);
+  var t={id:7000000000000+n,test:1,at:d.toISOString(),cat:o.cat,tp:o.tp,name:o.name,type:o.type||'',ch:o.ch===undefined?'Court':o.ch,room:o.room||'',st:o.st||'',en:o.en||'',call:o.call||'',f:o.f,nfa:!!o.nfa,nn:!!o.nn,done:0};
+  ['rp','ck','xr','dev','nd'].forEach(function(k){if(o[k])t[k]=o[k]});return t}
+ var okck=function(extra){var c={s:{td:'h',pc:'h',cd:'h',dd:'h',sc:'h',pa:'h',mc:'h',rp:'h',lm:'h',fr:'h'},x:{ic:1,rb:1},v:{cd:'112 GB',dd:'640 GB'},is:{}};if(extra)Object.keys(extra).forEach(function(k){c[k]=extra[k]});return c};
+ return [
+ // ---- Court (5)
+ mk({cat:'Court',tp:'sa',name:'Southend',type:'Magistrates',room:'1',d:1,st:'09:00',en:'10:15',call:'T-1001',nfa:1,
+  f:{d:'Clerk reports no sound in the headphones during the morning list.',s:'Preamp channel 3 gain had been turned right down. Reset it to the normal level and tested with a live mic check. Recording confirmed.',fsa:''}}),
+ mk({cat:'Court',tp:'pm',name:'Southend',type:'Magistrates',room:'2',d:1,st:'10:30',en:'12:00',call:'T-1002',nfa:1,dev:'desktop',
+  f:{pc:'PC-SM2-4417',pcmk:'Dell',pcmd:'OptiPlex 3080',sc:'SCR-SM2-2201',scmk:'Lilliput',scmd:'FA1014/S',pa:'PRE-SM2-7733',pamk:'Focusrite',pamd:'Scarlett 18i8',n:'Clerk asked for the screen to be angled away from the dock.',fsa:''},ck:okck()}),
+ mk({cat:'Court',tp:'sa',name:'Chelmsford',type:'Crown',room:'3',d:4,st:'13:00',en:'15:30',call:'T-1003',nfa:0,xr:[{ch:'Court',room:'4'}],
+  f:{d:'Recording drops out for a few seconds every hour in Courts 3 and 4.',s:'Found a loose connector on the room socket in Court 3 and a worn XLR lead on the bench microphone. Replaced the lead and re-seated the socket.',fsa:'Monitor both courts over the next fortnight and report any further dropouts.'},
+  rp:[{t:'Microphone cable',mk:'Van Damme',md:'XLR 5 m',rep:true,fs:'CBL-0415',ns:'CBL-0902',nmk:'',nmd:'',note:''}]}),
+ mk({cat:'Court',tp:'pm',name:'East London Employment',type:'Tribunals',room:'15',d:9,st:'10:00',en:'12:30',call:'T-1004',nfa:0,nn:1,dev:'laptop',
+  f:{pc:'LT-ELE15-5521',pcmk:'Dell',pcmd:'Latitude 5420',pa:'PRE-ELE15-3310',pamk:'Focusrite',pamd:'Scarlett 18i20',n:'',fsa:''},
+  ck:{s:{td:'h',pc:'u',cd:'u',dd:'h',pa:'h',mc:'h',rp:'h',lm:'h',fr:'h'},x:{cdx:1},v:{cd:'14 GB',cdx:'96 GB',dd:'820 GB'},is:{a:[['Laptop battery swollen','The battery is swelling and lifting the case.','Order a replacement battery and book a return visit.']]}},
+  nd:{it:[{k:'lp',n:'Laptop',q:'1'}],ea:1,en:'2',eh:'3'}}),
+ mk({cat:'Court',tp:'rs',name:'Central',type:'Family',room:'8',d:14,st:'14:00',en:'14:40',call:'T-1005',nfa:1,
+  f:{d:'Remote Touch is not responding on the clerk\u2019s screen.',s:'Connected remotely, restarted the FTR Remote service and the touch screen driver. Remote Touch confirmed working.',fsa:''}}),
+ // ---- Council (5)
+ mk({cat:'Council',tp:'sa',name:'Southwark Council Chamber',ch:'',d:2,st:'18:00',en:'01:30',call:'T-2001',nfa:1,
+  f:{d:'Delegate units cutting out when more than four are open.',s:'The power supply on the discussion unit chain was overloaded. Split the chain across two outputs and retested with all units open during the late session, finishing after midnight.',fsa:''}}),
+ mk({cat:'Council',tp:'sa',name:'Croydon Town Hall Committee Room 2',ch:'',d:6,st:'11:00',en:'12:00',call:'T-2002',nfa:0,
+  f:{d:'Hearing loop buzzing in the committee room.',s:'The loop amplifier earth was lifted at the patch panel. Buzz gone.',fsa:'Check the loop strength reading at the next visit.'}}),
+ mk({cat:'Council',tp:'pm',name:'Maidstone Borough Council Chamber',ch:'',d:11,st:'09:30',en:'11:30',call:'T-2003',nfa:1,nn:1,dev:'desktop',
+  f:{pc:'PC-MB-1201',pcmk:'Dell',pcmd:'OptiPlex 7090',sc:'SCR-MB-3320',scmk:'Lilliput',scmd:'FA1014/S',pa:'PRE-MB-4408',pamk:'Focusrite',pamd:'Scarlett 18i20',fsa:''},ck:okck()}),
+ mk({cat:'Council',tp:'pm',name:'Brighton and Hove Town Hall',ch:'',d:16,st:'13:30',en:'15:30',call:'T-2004',nfa:0,dev:'desktop',
+  f:{pc:'PC-BH-2208',pcmk:'Dell',pcmd:'OptiPlex 3080',sc:'SCR-BH-2290',scmk:'Lilliput',scmd:'FA1014/S',pa:'PRE-BH-9012',pamk:'Focusrite',pamd:'Scarlett 18i8',n:'Screen replaced under warranty.',fsa:''},ck:okck(),
+  rp:[{t:'Screen',mk:'Lilliput',md:'FA1014/S',rep:true,fs:'SCR-BH-1177',ns:'SCR-BH-2290',nmk:'Lilliput',nmd:'FA1014/S',note:''},{t:'Mouse',mk:'Logitech',md:'M90',rep:false,fs:'',ns:'',nmk:'',nmd:'',note:'Scroll wheel worn'}]}),
+ mk({cat:'Council',tp:'rs',name:'Chelmsford City Council',ch:'',d:20,st:'16:30',en:'17:10',call:'T-2005',nfa:1,
+  f:{d:'Recordings are not archiving.',s:'The archive path had changed after a Windows update. Reset the archive location in FTR Manager and ran a test archive. Working.',fsa:''}}),
+ // ---- PAVA (5, Site Attendance only)
+ mk({cat:'PAVA',tp:'sa',name:'Basildon',type:'Magistrates',room:'',d:3,st:'08:30',en:'11:00',call:'T-3001',nfa:1,
+  f:{d:'PAVA speaker line 3 in the corridor reading low impedance on the weekly test.',s:'Measured the line with the NTI Minirator at 1 kHz and 0 dB. 120 W of taps on 100 V should read about 83 ohms; measured 62 ohms. One speaker tap was set to 30 W instead of 10 W. Reset the tap and re-measured at 81 ohms.',fsa:''}}),
+ mk({cat:'PAVA',tp:'sa',name:'Westminster',type:'Magistrates',room:'',d:7,st:'07:30',en:'10:30',call:'T-3002',nfa:0,
+  f:{d:'Earth fault light on the amplifier rack.',s:'Isolated each line in turn and checked line to earth with the Fluke 115. The fault was on the first-floor line, a damaged cable at a ceiling speaker. Taped as a temporary repair.',fsa:'Replace the damaged ceiling speaker cable and retest the line.'},
+  nd:{o:'Speaker cable (100 m reel)',ea:1,en:'2',eh:'4'}}),
+ mk({cat:'PAVA',tp:'sa',name:'Poplar',type:'Coroners',room:'1',d:12,st:'00:10',en:'01:30',call:'T-3003',nfa:1,
+  f:{d:'Out-of-hours alarm test: PAVA not taking over the speakers on the fire alarm signal.',s:'Checked the alarm contact closure at the TOA VM-2240 interface. The contact was wired to the wrong terminal. Moved it to the correct input and the system now breaks in on alarm.',fsa:''}}),
+ mk({cat:'PAVA',tp:'sa',name:'Canterbury Combined',type:'',room:'',d:18,st:'10:00',en:'12:45',call:'T-3004',nfa:0,
+  f:{d:'Distorted announcements in the public waiting area.',s:'The amplifier is close to its limit: 400 W of taps on a 300 W amplifier. Reduced the speaker taps in the waiting area and lowered the amplifier gain. Distortion gone.',fsa:'Quote for an additional amplifier.'},
+  rp:[{t:'Amplifier',mk:'TOA',md:'VM-2240',rep:false,fs:'',ns:'',nmk:'',nmd:'',note:'Near capacity, needs a second amplifier'}]}),
+ mk({cat:'PAVA',tp:'sa',name:'Kingston',type:'Crown',room:'2',d:25,st:'13:00',en:'15:00',call:'T-3005',nfa:1,
+  f:{d:'VIGIL Eclipse 4 showing an amplifier fault on the VIPEDIA log.',s:'Checked the VIPEDIA fault log. The fault was a failed fan alarm on amplifier 2. Cleaned the fans and cleared the fault. The alarm has not returned after a test.',fsa:''}})
+ ]}
+function ttCount(){return tix.filter(function(t){return t.test}).length}
+function ttInfo(){var n=ttCount();$('ttinfo').textContent=n?pl(n,'test ticket')+' on this phone.':'No test tickets on this phone.'}
+$('ttgo').onclick=function(){tix=tix.filter(function(t){return !t.test}).concat(ttBuild());save('tk-tix',tix);drawTix();ttInfo();toast('15 test tickets loaded')};
+$('ttdel').onclick=function(){var b=this;if(!ttCount()){toast('No test tickets to delete');return}
+ if(!b.dataset.s){b.dataset.s=1;b.textContent='Tap again to delete';setTimeout(function(){delete b.dataset.s;b.textContent='Delete test tickets'},3000);return}
+ delete b.dataset.s;b.textContent='Delete test tickets';tix=tix.filter(function(t){return !t.test});save('tk-tix',tix);drawTix();ttInfo();toast('Test tickets deleted')};
+
+/* time log */
+var TLK={start:'Left home',arr:'Arrived at site',next:'Finished job, travelling to next job',last:'Finished last job, heading home',home:'Arrived home'};
+var TLB={start:'Start work day',arr:'Arrived at site',next:'Next job',last:'Last job of the day',home:'Arrived home'};
+var TLO=0,TLSEQ=0;
+function tlPad(n){return (n<10?'0':'')+n}
+function tlKey(d){return d.getFullYear()+'-'+tlPad(d.getMonth()+1)+'-'+tlPad(d.getDate())}
+function tlPk(k){var p=String(k).split('-');return new Date(+p[0],+p[1]-1,+p[2])}
+function tlPt(s){var m=/^(\d+)-(\d+)-(\d+)T(\d+):(\d+)/.exec(s||'');return m?new Date(+m[1],+m[2]-1,+m[3],+m[4],+m[5]):new Date(NaN)}
+function tlNow(){var d=new Date();return tlKey(d)+'T'+tlPad(d.getHours())+':'+tlPad(d.getMinutes())}
+function tlHm(s){if(!/^\d\d:\d\d$/.test(s||''))return null;return +s.slice(0,2)*60+ +s.slice(3)}
+function tlMm(n){n=((Math.round(n)%1440)+1440)%1440;return tlPad(Math.floor(n/60))+':'+tlPad(n%60)}
+function tlD(m,e){return m==null?(e==null?'\u2013':e):(m/60).toFixed(2)}
+function tlLong(k){return tlPk(k).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}
+function tlShort(k){return tlPk(k).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})}
+function tkDay(t){return new Date(t.at).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'})}
+function tdSet(d){var e=$('tdate');if(e)e.textContent='Date: '+tlLong(tlKey(d||new Date()))}
+function tlCmp(a,b){return a.t<b.t?-1:a.t>b.t?1:0}
+function tlSave(){save('tk-time',TL)}
+function tlNorm(o){o=o&&typeof o=='object'?o:{};var days={};Object.keys(o.days||{}).forEach(function(k){var D=o.days[k];if(D&&Array.isArray(D.ev)){D.ev=D.ev.filter(function(e){return e&&TLK[e.k]&&/^\d+-\d+-\d+T\d+:\d+/.test(e.t||'')});D.ev.forEach(function(e){if(e.i==null)e.i=Date.now()+(++TLSEQ)});D.ev.sort(tlCmp);days[k]=D}});var c=o.cfg||{};return {days:days,cfg:{ms:Math.min(31,Math.max(1,parseInt(c.ms,10)||1)),ws:(c.ws==null||isNaN(+c.ws))?1:+c.ws}}}
+TL=tlNorm(TL);
+function tlMerge(b){if(!b||!b.days)return;b=tlNorm(b);Object.keys(b.days).forEach(function(k){var D=TL.days[k];if(!D){TL.days[k]=b.days[k];return}var seen={};D.ev.forEach(function(e){seen[e.k+e.t]=1});b.days[k].ev.forEach(function(e){if(!seen[e.k+e.t]){D.ev.push(e);seen[e.k+e.t]=1}});D.ev.sort(tlCmp)})}
+function tlOpen(){var ks=Object.keys(TL.days).sort().reverse();for(var i=0;i<ks.length;i++){var e=TL.days[ks[i]].ev;if(e.length&&e[e.length-1].k!='home'&&(Date.now()-tlPt(e[e.length-1].t))/36e5<18)return ks[i]}return tlKey(new Date())}
+function tlState(){var k=tlOpen(),e=(TL.days[k]||{ev:[]}).ev,x=e.length?e[e.length-1]:null;return {k:k,l:x?x.k:'',t:x?x.t:''}}
+function tlDayOf(t){var d=new Date(t.at),a=tlHm(t.st),z=tlHm(t.en),m=d.getHours()*60+d.getMinutes();if(a!=null&&(a<360||(z!=null&&z<a&&m<a)))d.setDate(d.getDate()-1);return tlKey(d)}
+function tlAdd(kd){var n=tlNow(),k=kd=='start'?n.slice(0,10):tlState().k,D=TL.days[k]||(TL.days[k]={ev:[]});D.ev.push({i:Date.now()+(++TLSEQ),k:kd,t:n});D.ev.sort(tlCmp);tlSave();toast(TLB[kd]+' '+n.slice(11));drawTl()}
+function tlWhen(r){if(r.home)return 'Home';var a=r.a!=null?r.a:r.arr;if(a==null)return '';return a<720?'Morning':a<960?'Lunchtime':'Evening'}
+function tlCalc(k){
+ var D=TL.days[k]||{ev:[]},ev=D.ev.slice().sort(tlCmp),legs=[],ts=null,hl=null,hh=null,warn=[],base=tlPk(k);
+ ev.forEach(function(e){var t=tlPt(e.t);
+  if(e.k=='start'||e.k=='next')ts=t;
+  else if(e.k=='arr'){legs.push({a:t,m:ts?Math.round((t-ts)/6e4):null});ts=null}
+  else if(e.k=='last')hl=t;
+  else if(e.k=='home'){hh={a:t,m:hl?Math.round((t-hl)/6e4):null};hl=null}});
+ var g={},order=[];
+ tix.forEach(function(t){if(tlDayOf(t)!=k)return;var b=bk(t),r=g[b];if(!r){r=g[b]={site:b,calls:[],a:null,z:null,at:t.at};order.push(r)}
+  if(t.call&&r.calls.indexOf(t.call)<0)r.calls.push(t.call);
+  var a=tlHm(t.st);if(a!=null){if(a<360)a+=1440;if(r.a==null||a<r.a)r.a=a;var z=tlHm(t.en);if(z!=null){if(z<a)z+=1440;if(r.z==null||z>r.z)r.z=z}}
+  if(t.at<r.at)r.at=t.at});
+ order.sort(function(x,y){if(x.a!=null&&y.a!=null)return x.a-y.a;if(x.a!=null)return -1;if(y.a!=null)return 1;return x.at<y.at?-1:1});
+ var rows=order.map(function(r){if(r.a!=null&&r.z==null)warn.push('No end time on the tickets for '+r.site+'.');return {site:r.site,calls:r.calls,a:r.a,z:r.z,tr:null,wk:(r.a!=null&&r.z!=null)?r.z-r.a:null}});
+ legs.forEach(function(l,i){if(rows[i])rows[i].tr=l.m;else rows.push({site:'Job '+(i+1)+' (no ticket yet)',calls:[],a:null,z:null,tr:l.m,wk:null,arr:Math.round((l.a-base)/6e4)})});
+ if(legs.length&&legs.length!=order.length)warn.push(legs.length+' arrival'+(legs.length==1?'':'s')+' tapped but '+order.length+' site'+(order.length==1?'':'s')+' on tickets. Check the taps or the tickets.');
+ if(hh){var H=Math.round((hh.a-base)/6e4);
+  if(hh.m==null)warn.push('Trip home not timed. Tap Last job of the day before Arrived home.');
+  if(H>=1050){var lr=rows[rows.length-1];if(lr){if(hh.m!=null)lr.tr=(lr.tr||0)+hh.m}else if(hh.m!=null)rows.push({site:'Travel home',calls:[],a:null,z:null,tr:hh.m,wk:null,arr:H})}
+  else rows.push({home:true,site:'Home',sub:'Admin / standby / training',calls:[],a:H,z:1050,tr:hh.m,wk:1050-H})}
+ var lastE=ev.length?ev[ev.length-1]:null;
+ if(lastE&&lastE.k!='home'&&k!=tlOpen())warn.push('No Arrived home tap for this day.');
+ return {rows:rows,warn:warn,n:ev.length}}
+function tlTbl(c){
+ if(!c.rows.length)return '<p class="note">No jobs or taps logged for this day.</p>'+tlWarn(c);
+ var h='<div class="tlw"><table class="tlt"><thead><tr><th>Site</th><th>Travel</th><th>Work</th><th>Total</th></tr></thead><tbody>';
+ c.rows.forEach(function(r){var tt=(r.tr==null&&r.wk==null)?null:(r.tr||0)+(r.wk||0),a=r.a!=null?r.a:r.arr,tm=a!=null?tlMm(a)+(a>=1440?' (+1 day)':'')+(r.z!=null?'\u2013'+tlMm(r.z)+(r.z>=1440?' (+1 day)':''):''):'';
+  h+='<tr><td>'+(r.home?'':'<span class="tlg">'+esc(tlWhen(r))+'</span><br>')+'<b>'+esc(r.site)+'</b>'+(r.sub?'<br><span class="note">'+esc(r.sub)+'</span>':'')+(r.calls.length?'<br><span class="note">Call '+esc(r.calls.join(', '))+'</span>':'')+(tm?'<br><span class="note">'+tm+'</span>':'')+'</td><td>'+tlD(r.tr)+'</td><td>'+tlD(r.wk)+'</td><td><b>'+tlD(tt)+'</b></td></tr>'});
+ return h+'</tbody></table></div><p class="note" style="margin:4px 0 0">Hours in decimals.</p>'+tlWarn(c)}
+function tlWarn(c){return c.warn.map(function(w){return '<p class="warn" style="margin:6px 0 0">'+esc(w)+'</p>'}).join('')}
+function tlOv(k,c){var base=tlPk(k),D=TL.days[k],it=[];
+ (D?D.ev:[]).forEach(function(e){it.push({m:Math.round((tlPt(e.t)-base)/6e4),l:TLK[e.k]})});
+ c.rows.forEach(function(r){if(r.home)return;if(r.a!=null)it.push({m:r.a,l:'Work start: '+r.site});if(r.z!=null)it.push({m:r.z,l:'Work end: '+r.site})});
+ if(!it.length)return '';
+ it.sort(function(x,y){return x.m-y.m});
+ return '<h4 style="margin:12px 0 4px;font-size:13px;color:var(--mute)">Day overview</h4><ul class="tlov">'+it.map(function(x){return '<li><b>'+tlMm(x.m)+'</b>'+(x.m>=1440?' <span class="note">(+1 day)</span>':'')+' '+esc(x.l)+'</li>'}).join('')+'</ul>'}
+function tlPer(off){var n=new Date(),y=n.getFullYear(),m=n.getMonth(),ms=TL.cfg.ms;
+ function ps(yy,mm){var dim=new Date(yy,mm+1,0).getDate();return new Date(yy,mm,Math.min(ms,dim))}
+ if(new Date(y,m,n.getDate())<ps(y,m))m--;m+=off;return {s:ps(y,m),e:ps(y,m+1)}}
+function tlEach(P,fn){for(var d=new Date(P.s);d<P.e;d.setDate(d.getDate()+1)){var k=tlKey(d),c=tlCalc(k);if(c.rows.length||c.n)fn(k,c,new Date(d))}}
+function tlEvEdit(k){var D=TL.days[k];if(!D)return '';
+ var h='<h4 style="margin:12px 0 4px;font-size:13px;color:var(--mute)">Taps for this day</h4>';
+ D.ev.forEach(function(e){h+='<div class="row tle"><span class="tlk">'+esc(TLK[e.k])+'</span><input type="datetime-local" class="tl-t" value="'+esc(e.t)+'" data-d="'+k+'" data-i="'+e.i+'"><button class="btn2 tl-del" data-d="'+k+'" data-i="'+e.i+'" aria-label="Delete this tap">\u00d7</button></div>'});
+ h+='<div class="row tle tladd"><select class="tl-k">'+Object.keys(TLK).map(function(x){return '<option value="'+x+'">'+esc(TLB[x])+'</option>'}).join('')+'</select><input type="datetime-local" class="tl-n" value="'+k+'T12:00"><button class="btn2 tl-add" data-d="'+k+'">Add tap</button></div>';
+ return h+'<button class="btn2 tl-clr" data-d="'+k+'" style="margin-top:8px">Clear this day\u2019s taps</button>'}
+function drawTl(){
+ var S=tlState(),k=S.k,c=tlCalc(k),isT=k==tlKey(new Date()),h='<div class="card"><h2 style="margin:0 0 4px">'+(isT?'Today':'Open day')+'</h2><p class="note" style="margin:0 0 8px">'+esc(tlLong(k))+'</p>',tt=S.t?S.t.slice(11):'',nx;
+ var msg={'':'Not started. Tap when you leave home.',home:'Day finished. Arrived home at '+tt+'.',start:'Travelling since '+tt+' (left home).',next:'Travelling to the next job since '+tt+'.',arr:'On site since '+tt+'. Work time comes from your tickets.',last:'Heading home since '+tt+'.'}[S.l];
+ h+='<p style="margin:0 0 8px"><b>'+esc(msg)+'</b></p>';
+ nx={'':['start'],home:['start'],start:['arr'],next:['arr'],arr:['next','last'],last:['home']}[S.l]||['start'];
+ nx.forEach(function(x,i){h+='<button class="'+(i?'btn2':'btn')+' tlb" data-tk="'+x+'">'+esc(TLB[x])+'</button>'});
+ if(S.l)h+='<button class="btn2" id="tl_undo" style="width:100%;margin-top:6px">Undo last tap</button>';
+ h+=tlOv(k,c)+'<div style="margin-top:12px">'+tlTbl(c)+'</div></div>';
+ $('tl_today').innerHTML=h;
+ var P=tlPer(TLO),ms=TL.cfg.ms,e1=new Date(P.e);e1.setDate(e1.getDate()-1);
+ $('tl_lab').textContent=ms==1?P.s.toLocaleDateString('en-GB',{month:'long',year:'numeric'}):P.s.toLocaleDateString('en-GB',{day:'numeric',month:'short'})+' \u2013 '+e1.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+ var open={};[].slice.call(document.querySelectorAll('#tl_days details[open]')).forEach(function(d){open[d.dataset.d]=1});
+ var out='',wk=null,cnt=0;
+ tlEach(P,function(dk,cc,d){cnt++;var w=new Date(d);w.setDate(w.getDate()-((d.getDay()-TL.cfg.ws+7)%7));var wkk=tlKey(w);
+  if(wkk!=wk){wk=wkk;out+='<h3 class="tlwk">Week commencing '+esc(tlShort(wkk))+'</h3>'}
+  var jobs=cc.rows.filter(function(r){return !r.home&&!r.arr}).length;
+  out+='<details class="card tld" data-d="'+dk+'"'+(open[dk]?' open':'')+'><summary><b>'+esc(tlShort(dk))+'</b> \u00b7 '+(jobs==1?'1 job':jobs+' jobs')+'</summary>'+tlOv(dk,cc)+tlTbl(cc)+tlEvEdit(dk)+'</details>'});
+ $('tl_days').innerHTML=cnt?out:'<p class="note">Nothing logged in this period yet.</p>';
+ $('tl_ms').value=TL.cfg.ms;$('tl_ws').value=String(TL.cfg.ws)}
+$('tlog').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+ if(b.dataset.tk){tlAdd(b.dataset.tk)}
+ else if(b.id=='tl_undo'){var S=tlState(),D=TL.days[S.k];if(D&&D.ev.length){D.ev.pop();if(!D.ev.length)delete TL.days[S.k];tlSave();toast('Last tap removed');drawTl()}}
+ else if(b.id=='tl_prev'){TLO--;drawTl()}
+ else if(b.id=='tl_next'){TLO++;drawTl()}
+ else if(b.id=='tl_copy'){var L=['Date\tWhen\tSite\tCall no.\tStart\tEnd\tTravel (h)\tWork (h)\tTotal (h)'];
+  tlEach(tlPer(TLO),function(dk,c){c.rows.forEach(function(r){var tt=(r.tr==null&&r.wk==null)?null:(r.tr||0)+(r.wk||0),a=r.a!=null?r.a:r.arr;
+   L.push([dk,tlWhen(r),r.site+(r.sub?' - '+r.sub:''),r.calls.join(' '),a!=null?tlMm(a):'',r.z!=null?tlMm(r.z):'',tlD(r.tr,''),tlD(r.wk,''),tlD(tt,'')].join('\t'))})});
+  cp(L.join('\n'),b)}
+ else if(b.classList.contains('tl-del')){var D1=TL.days[b.dataset.d];if(D1){D1.ev=D1.ev.filter(function(x){return String(x.i)!==b.dataset.i});if(!D1.ev.length)delete TL.days[b.dataset.d];tlSave();drawTl()}}
+ else if(b.classList.contains('tl-add')){var w=b.closest('.tladd'),kd=w.querySelector('.tl-k').value,v=w.querySelector('.tl-n').value;
+  if(!/^\d+-\d+-\d+T\d+:\d+/.test(v)){toast('Pick a date and time');return}
+  var D2=TL.days[b.dataset.d];if(D2){D2.ev.push({i:Date.now()+(++TLSEQ),k:kd,t:v.slice(0,16)});D2.ev.sort(tlCmp);tlSave();drawTl()}}
+ else if(b.classList.contains('tl-clr')){if(!b.dataset.s){b.dataset.s=1;b.textContent='Tap again to clear';return}delete TL.days[b.dataset.d];tlSave();drawTl()}});
+$('tlog').addEventListener('change',function(e){var t=e.target;
+ if(t.classList.contains('tl-t')){var D=TL.days[t.dataset.d];if(!D||!/^\d+-\d+-\d+T\d+:\d+/.test(t.value))return;D.ev.forEach(function(x){if(String(x.i)===t.dataset.i)x.t=t.value.slice(0,16)});D.ev.sort(tlCmp);tlSave();drawTl()}
+ else if(t.id=='tl_ms'){TL.cfg.ms=Math.min(31,Math.max(1,parseInt(t.value,10)||1));tlSave();TLO=0;drawTl()}
+ else if(t.id=='tl_ws'){TL.cfg.ws=+t.value;tlSave();drawTl()}});
+
+/* site contacts */
+var sites=load("tk-sites"),SE=null,SM="con";
+$("sc_type").innerHTML=TYPES.map(function(t){return '<option value="'+t+'">'+(t||'Type (none)')+'</option>'}).join("");
+function sLoc(x){return [x.name,x.type,x.room?x.ch:"",x.room].filter(Boolean).join(" ")}
+function scRow(c){c=c||{};return "<div class='row' style='align-items:center'><input class='sc-c' placeholder='Code' autocomplete='off' value='"+esc(c.c||"")+"'><input class='sc-n' placeholder='What it is for (optional)' value='"+esc(c.n||"")+"'><button type='button' class='x' data-scdel='1' aria-label='Remove code'>\u00d7</button></div>"}
+function conList(x){x=x||{};return x.cons&&x.cons.length?x.cons:((x.cn||x.cp||x.ce)?[{n:x.cn||"",p:x.cp||"",e:x.ce||""}]:[])}
+function conRow(c){c=c||{};return "<div class='rprow'><input class='sc-cn' placeholder='Contact name' autocapitalize='words' autocomplete='off' value='"+esc(c.n||"")+"'><input class='sc-cp' type='tel' placeholder='Contact number' autocomplete='off' value='"+esc(c.p||"")+"'><input class='sc-ce' type='email' placeholder='Contact email' autocapitalize='none' autocomplete='off' value='"+esc(c.e||"")+"'><button type='button' class='btn2' data-condel='1'>Remove contact</button></div>"}
+function sHasCon(x){return conList(x).length>0||!!x.nt}
+function sHasCode(x){return (x.codes||[]).length>0}
+function sOpen(x,mode){SM=mode||"con";SE=x?x.id:null;
+ $("sc_title").textContent=SM=="code"?(x?"Edit access codes":"Add access code"):(x?"Edit site contact":"Add new site contact");
+ $("sc_cw").hidden=SM=="code";$("sc_nw").hidden=SM=="code";$("sc_kw").hidden=SM!="code";
+ $("sc_name").value=x?x.name:"";$("sc_type").value=x?x.type||"":"";$("sc_ch").value=x&&x.ch?x.ch:"Court";$("sc_room").value=x&&x.room||"";
+ $("sc_cons").innerHTML=(conList(x).length&&SM=="con"?conList(x):[{}]).map(conRow).join("");$("sc_nt").value=x&&SM=="con"?x.nt||"":"";
+ $("sc_codes").innerHTML=((x&&SM=="code"&&x.codes&&x.codes.length)?x.codes:[{}]).map(scRow).join("");$("sc_form").hidden=false;$("sc_form").scrollIntoView()}
+function sTxt(x,part){var o="SITE\n"+sLoc(x),c=conList(x).map(function(k){return [k.n,k.p,k.e].filter(Boolean).join(", ")}).filter(Boolean).join("\n");
+ if(part!="code"){if(c)o+="\n\nCONTACTS\n"+c}
+ if(part!="con"&&(x.codes||[]).length)o+="\n\nACCESS CODES\n"+x.codes.map(function(k){return k.c+(k.n?" ("+k.n+")":"")}).join("\n");
+ if(part!="code"&&x.nt)o+="\n\nNOTES\n"+x.nt;return o}
+function sCard(x,part){var cl=conList(x),h;
+ if(part=="code")h='<details class="card"><summary><b>'+esc(sLoc(x))+'</b> \u00b7 '+pl(x.codes.length,'code')+'</summary><div class="pins">'+x.codes.map(function(k){return '<b>'+esc(k.c)+'</b><span>'+esc(k.n||"")+'</span>'}).join("")+'</div>';
+ else{h='<details class="card"><summary><b>'+esc(sLoc(x))+'</b>'+(cl[0]&&cl[0].n?' \u00b7 '+esc(cl[0].n)+(cl.length>1?' +'+(cl.length-1):''):'')+'</summary>';
+  if(cl.length)h+='<h3>Contacts</h3>'+cl.map(function(k){return '<div style="margin:0 0 8px">'+[k.n?'<b>'+esc(k.n)+'</b>':"",k.p?'<a href="tel:'+esc(k.p.replace(/\s+/g,""))+'">'+esc(k.p)+'</a>':"",k.e?esc(k.e):""].filter(Boolean).join('<br>')+'</div>'}).join("");
+  if(x.nt)h+='<h3>Notes</h3><pre>'+esc(x.nt)+'</pre>'}
+ return h+'<div class="rowb"><button class="btn2" data-a="scp" data-p="'+part+'" data-i="'+x.id+'">Copy details</button><button class="btn2" data-a="sed" data-p="'+part+'" data-i="'+x.id+'">Edit</button><button class="btn2" data-a="srm" data-p="'+part+'" data-i="'+x.id+'">Delete</button></div></details>'}
+function drawSct(){var q=$("sc_q").value.toLowerCase().trim(),L=sites.filter(function(x){return !q||(sTxt(x)+" "+(x.cp||"")).toLowerCase().indexOf(q)>=0}).sort(function(a,b){return sLoc(a).toLowerCase()<sLoc(b).toLowerCase()?-1:1}),
+ C=L.filter(sHasCon),K=L.filter(sHasCode);
+ $("sc_list").innerHTML=C.length?C.map(function(x){return sCard(x,"con")}).join(""):'<p class="empty">'+(q?'No contacts match.':'No site contacts yet. Tap Add new site contact.')+'</p>';
+ $("sc_klist").innerHTML=K.length?K.map(function(x){return sCard(x,"code")}).join(""):'<p class="empty">'+(q?'No access codes match.':'No access codes yet. Tap Add access code.')+'</p>'}
+$("sc_add").onclick=function(){sOpen(null,"con")};
+$("sc_kadd").onclick=function(){sOpen(null,"code")};
+$("sc_cancel").onclick=function(){$("sc_form").hidden=true;SE=null};
+$("sc_conadd").onclick=function(){$("sc_cons").insertAdjacentHTML("beforeend",conRow())};
+$("sc_cons").onclick=function(e){if(e.target.dataset&&e.target.dataset.condel){var r=e.target.parentNode;if($("sc_cons").children.length>1)r.remove();else r.querySelectorAll("input").forEach(function(i){i.value=""})}};
+$("sc_cadd").onclick=function(){$("sc_codes").insertAdjacentHTML("beforeend",scRow())};
+$("sc_codes").onclick=function(e){if(e.target.dataset&&e.target.dataset.scdel){var r=e.target.parentNode;if($("sc_codes").children.length>1)r.remove();else r.querySelectorAll("input").forEach(function(i){i.value=""})}};
+$("sc_q").oninput=drawSct;
+$("sc_save").onclick=function(){var nm=$("sc_name").value.trim();if(!nm){$("sc_name").focus();return}
+ var L={name:nm,type:$("sc_type").value,ch:$("sc_ch").value,room:$("sc_room").value.trim()},
+ codes=[].slice.call($("sc_codes").querySelectorAll(".row")).map(function(r){return{c:r.querySelector(".sc-c").value.trim(),n:r.querySelector(".sc-n").value.trim()}}).filter(function(k){return k.c||k.n}),
+ cons=[].slice.call($("sc_cons").querySelectorAll(".rprow")).map(function(r){return{n:r.querySelector(".sc-cn").value.trim(),p:r.querySelector(".sc-cp").value.trim(),e:r.querySelector(".sc-ce").value.trim()}}).filter(function(k){return k.n||k.p||k.e}),
+ nt=$("sc_nt").value.trim(),T=null;
+ if(SE)T=sites.filter(function(x){return x.id==SE})[0]||null;
+ else T=sites.filter(function(x){return sLoc(x).toLowerCase()==sLoc(L).toLowerCase()})[0]||null;
+ if(!T){T={id:Date.now(),cons:[],codes:[],nt:""};sites.push(T);SE=null}
+ if(SE||!T.name){T.name=L.name;T.type=L.type;T.ch=L.ch;T.room=L.room}
+ if(SM=="code")T.codes=SE?codes:(T.codes||[]).concat(codes);
+ else{var old=conList(T);T.cons=SE?cons:old.concat(cons);T.nt=SE?nt:[T.nt,nt].filter(Boolean).join("\n");delete T.cn;delete T.cp;delete T.ce}
+ save("tk-sites",sites);$("sc_form").hidden=true;SE=null;drawSct();toast(SM=="code"?"Access code saved":"Contact saved")};
+function sListClick(e){var b=e.target,a=b.dataset&&b.dataset.a,x=sites.filter(function(y){return y.id==(b.dataset&&b.dataset.i)})[0],p=b.dataset&&b.dataset.p;if(!x||!/^(scp|sed|srm)$/.test(a||""))return;
+ if(a=="scp")cp(sTxt(x,p),b);else if(a=="sed")sOpen(x,p);
+ else{if(!b.dataset.s){b.dataset.s=1;b.textContent="Tap again to delete";return}
+  if(p=="code")x.codes=[];else{x.cons=[];x.nt="";delete x.cn;delete x.cp;delete x.ce}
+  if(!sHasCon(x)&&!sHasCode(x))sites=sites.filter(function(y){return y.id!=x.id});
+  save("tk-sites",sites);drawSct()}}
+$("sc_list").onclick=sListClick;$("sc_klist").onclick=sListClick;
+
+/* user guide */
+function drawDb(){var q=$("dq").value.toLowerCase().trim(),A=devs(),ks=[],h="",lo=function(x){return(x||"").toLowerCase()};
+ A.forEach(function(d){if(!ks.some(function(x){return lo(x)==lo(d.kind)}))ks.push(d.kind)});
+ var base=["PC","Screen","Preamp"].filter(function(x){return ks.indexOf(x)>=0}),oth=ks.filter(function(x){return base.indexOf(x)<0}).sort();ks=base.concat(oth);
+ var ck=$("dk").value,cm=$("dmk").value,cd=$("dmd").value;
+ $("dk").innerHTML='<option value="">All types</option>'+ks.map(function(x){return '<option'+(x==ck?' selected':'')+'>'+esc(x)+'</option>'}).join("");ck=$("dk").value;
+ var mks=uniq(A.map(function(d){return d.mk}));if(mks.map(lo).indexOf(lo(cm))<0)cm="";
+ $("dmk").innerHTML='<option value="">All makes</option>'+mks.map(function(x){return '<option'+(lo(x)==lo(cm)?' selected':'')+'>'+esc(x)+'</option>'}).join("");
+ var mds=uniq(A.filter(function(d){return!cm||lo(d.mk)==lo(cm)}).map(function(d){return d.md}));if(mds.map(lo).indexOf(lo(cd))<0)cd="";
+ $("dmd").innerHTML='<option value="">All models</option>'+mds.map(function(x){return '<option'+(lo(x)==lo(cd)?' selected':'')+'>'+esc(x)+'</option>'}).join("");
+ var L2=A.filter(function(d){return(!ck||d.kind==ck)&&(!cm||lo(d.mk)==lo(cm))&&(!cd||lo(d.md)==lo(cd))&&(!q||(d.sn+" "+d.mk+" "+d.md+" "+d.kind+" "+loc(d.last)+" "+(d.out?"replaced":"")+" "+(d.repl||"")).toLowerCase().indexOf(q)>=0)});
+ $("dcount").textContent=A.length?(L2.length+" of "+pl(A.length,"device")):"";
+ L2.forEach(function(d){var l=d.last,dt=function(x){return new Date(x).toLocaleDateString("en-GB")},mm=[d.mk,d.md].filter(Boolean).join(" ");h+='<details class="card dev"><summary><b>'+esc(d.sn)+'</b> · '+esc(d.kind)+'<span class="sub">'+(mm?esc(mm):'<span class="warn">Make and model not entered</span>')+' · '+esc(loc(l))+'</span>'
+  +(d.out?'<span class="sub"><span class="warn">Replaced '+dt(d.out.at)+(d.out.by?' by '+esc(d.out.by):'')+'</span></span>':'')+(d.repl?'<span class="sub">Replacement for '+esc(d.repl)+'</span>':'')+'</summary>'
+  +'<p class="note">Make: '+esc(d.mk||"–")+' · Model: '+esc(d.md||"–")+'<br>Last '+(d.last.tp=="pm"?"serviced":"logged")+' '+dt(l.at)+' · seen on '+pl(d.hist.length,"ticket")+'</p>'
+  +d.hist.slice().reverse().map(function(t){return '<div>• '+dt(t.at)+' · '+esc(loc(t))+' · '+TP[t.tp].n+'</div>'}).join("")+'</details>'});
+ $("dlist").innerHTML=h||'<div class="empty">'+(A.length?'No devices match.':'No devices yet. Serial numbers from Preventative Maintenance tickets, and equipment you log as replaced, appear here.')+'</div>'}
+$("dq").oninput=drawDb;$("dk").onchange=drawDb;$("dmk").onchange=drawDb;$("dmd").onchange=drawDb;
+var gp=null,PRE={tlog:'timelog',sct:'sites',db:'database',tix:'tickets',ref:'lookup',calc:'calc',svy:'survey',bkp:'backup'};
+var G=[
+{id:'start',t:`Getting started`,s:[
+ {t:`Using the home screen`,k:`home tiles sections menu back colours help question mark`,h:`<ul><li>The home screen has one big button for each section. Tap one to open it.</li><li>Tap <b>‹ Home</b> at the top to come back.</li><li>Each section has its own colour so you can tell where you are: blue for tickets, black and white for Look up, amber for the calculator, red for survey photos, violet for the equipment database, teal for this guide, pink for the time log and grey for backup and restore.</li><li>The <b>?</b> at the top right of every page opens the part of this guide for the page you are on.</li></ul>`},
+ {t:`Adding it to your Home Screen`,k:`install add home screen icon safari share app`,h:`<ol><li>Open the link in <b>Safari</b>.</li><li>Tap <b>Share</b>, then <b>Add to Home Screen</b>.</li><li>From then on, open the app from its icon.</li></ol><p class='note'>Safari and the Home Screen icon keep separate copies of your tickets and photos. Stick to the icon so everything stays in one place.</p>`},
+ {t:`Where your data is kept`,k:`data storage backup phone privacy lost cleared export save`,h:`<ul><li>Tickets and survey photos are stored on your phone, inside the app. Nothing is uploaded anywhere.</li><li>Use <b>Backup and restore</b> on the home screen to save a copy of everything to a file. See <b>Backup and restore</b> in this guide.</li><li>If you clear Safari\u2019s website data, delete the app or change phone, the saved tickets and photos go with it.</li></ul>`}
+]},
+{id:'database',t:`Equipment database`,s:[
+ {t:`How the database fills`,k:`database equipment serial make model devices pm preventative maintenance`,h:`<ul><li>Every serial number you enter on a <b>Preventative Maintenance</b> ticket, and every faulty or replacement unit you log under Replacement equipment, is added to the <b>Equipment database</b> on the home screen. Nothing else to type.</li><li>Each serial has a <b>Make</b> box and a <b>Model</b> box under it. Type the device once, for example Make \u201cMOTU\u201d and Model \u201cM6\u201d. Next time, tap a box and pick from the list, or start typing and choose a suggestion. Pick the make first and the model list narrows to that make.</li><li>The list builds itself from what you type. A few makes and models are pre-filled to start: Lilliput FA1014/S, MOTU M6, Focusrite Scarlett 18i8 and 18i20, Dell DW316 and Asus DRW-T4D5MT.</li><li>Make and model are <b>not</b> copied into the ticket. The copied text stays exactly as your template.</li></ul>`},
+ {t:`Time savers`,k:`prefill autofill remember room serial model`,h:`<ul><li>When you start a PM ticket for a room that has had one before, the Make and Model boxes fill in from last time. Change them only if the kit was swapped.</li><li>If you type a serial the database already knows, its make and model fill in for you.</li><li>You can add a make and model to an older ticket with <b>Edit</b>.</li></ul>`},
+ {t:`Searching the database`,k:`search find serial make model site room filter pc screen preamp last serviced history`,h:`<ul><li>Open <b>Equipment database</b> from the home screen. The box searches serial, make, model, site and room. Use the <b>Make</b> and <b>Model</b> menus to narrow to one make or one model on its own.</li><li>Use the menu to show only PCs, Screens or Preamps.</li><li>Tap a device to see where it was last, when it was last serviced, and every PM ticket it appears on.</li><li>The ticket Search tab also finds tickets by make and model.</li></ul>`}]},
+{id:'sites',t:`Site information`,s:[
+ {t:`Adding a site`,k:`site contact name number email access code door parking keys add new`,h:`<ol><li>Tap <b>Site information</b> on the home screen. The search box is at the top, then <b>Site contacts</b>, then <b>Access codes</b>.</li><li>For a contact, tap <b>+ Add new site contact</b>. Enter the name, type, Court or Hearing Room and room, the same way as on a service ticket, then each person's name, number and email. Tap <b>+ Add contact</b> for another person. Use Other notes for parking or key arrangements, then tap <b>Save site</b>.</li><li>For a code, tap <b>+ Add access code</b>. Enter the same location, then each code. The box beside it is optional: say what the code is for, such as a courtroom, the corridor or all doors. Tap <b>+ Add code</b> for more.</li><li>Adding a contact or code for a location you already have adds it to that location.</li></ol>`},
+ {t:`Finding, copying and editing`,k:`search find copy edit delete site contact code`,h:`<ul><li>Search covers the site name, contacts, numbers, emails and codes, and filters both sections.</li><li>Tap a site to open it. <b>Copy details</b> copies that section only: the contacts, or the codes.</li><li><b>Edit</b> changes it. <b>Delete</b> needs a second tap and removes only that section.</li><li>Sites are included in Backup and restore.</li></ul>`}
+]},
+{id:'timelog',t:`Time log`,s:[
+ {t:`What the Time log does`,k:`time log timesheet travel work hours day month decimal`,h:`<ul><li>It records your travel and work for each day, so you can fill in your timesheet.</li><li>Travel comes from the buttons you tap. Work comes from the start and end times on your tickets.</li><li>Hours are shown as decimals. For example 1.50 is one and a half hours.</li></ul>`},
+ {t:`The day buttons`,k:`buttons start work day arrived at site next job last job arrived home tap undo leave home`,h:`<ol><li>Tap <b>Start work day</b> when you leave home.</li><li>Tap <b>Arrived at site</b> when you get there.</li><li>When the job is done, tap <b>Next job</b> if you are driving to another site, or <b>Last job of the day</b> if you are heading home.</li><li>Tap <b>Arrived home</b> when you get in.</li></ol><p class='note'>Each tap stamps the time from your phone. <b>Undo last tap</b> removes the most recent one.</p>`},
+ {t:`How travel and work are worked out`,k:`travel work total morning lunchtime evening home row admin standby training 5:30 site rows call numbers midnight`,h:`<ul><li>Each site gets one row per day. Its start is the earliest start time and its end is the latest end time across that site\u2019s tickets.</li><li><b>Work</b> is end minus start. <b>Travel</b> is the time from leaving home, or from finishing the last job, until you tapped Arrived at site. <b>Total</b> is travel plus work.</li><li>Rows are labelled Morning (before 12:00), Lunchtime (12:00 to 16:00) and Evening (16:00 onwards). A job that runs past midnight counts for the day it started.</li><li>The <b>Day overview</b> under the buttons lists your taps and the work start and end in order. Times after midnight are marked (+1 day). A day that starts on Monday and ends with you getting home on Tuesday morning stays one day, filed under Monday.</li><li>If you get home <b>after 5:30 pm</b>, the trip home is added to the travel of the last job.</li><li>If you get home <b>before 5:30 pm</b>, a Home row is added: Admin / standby / training, from the time you got home until 5:30 pm, with the trip home as its travel.</li></ul>`},
+ {t:`Start and end times on tickets`,k:`working hours start end tickets time on site start of work end of work`,h:`<ul><li>Every ticket has <b>Start of work</b> and <b>End of work</b>. Fill both in, because the Time log reads them.</li><li>They are not copied with the ticket and are not in the PDF.</li><li>A ticket with no end time shows a warning in the Time log and has no work hours.</li></ul>`},
+ {t:`Fixing a missed tap`,k:`missed forgot tap edit change time delete add clear correct wrong`,h:`<ol><li>Open the day in the month list under the buttons.</li><li>Under <b>Taps for this day</b>, change a time, tap <b>\u00d7</b> to delete a tap, or pick a tap type and time and tap <b>Add tap</b>.</li><li>The table updates straight away.</li></ol>`},
+ {t:`Months, weeks and copying`,k:`month week settings start day 26 copy excel sheets paste timesheet export`,h:`<ul><li>The month list shows each day with work or taps, grouped by week. Use the arrows to move between months.</li><li>Open <b>Timesheet settings</b> to set the day your timesheet month starts (for example 26) and which day your week starts.</li><li><b>Copy month as text</b> copies the month so you can paste it into Excel or a spreadsheet.</li></ul>`}
+]},
+{id:'backup',t:`Backup and restore`,s:[
+ {t:`Test tickets`,k:`test tickets sample demo practice delete load fifteen`,h:`<ul><li>At the bottom of <b>Backup and restore</b>, tap <b>Load test tickets</b> to add 15 made-up tickets: 5 Court, 5 Council and 5 PAVA.</li><li>They use real court and council names with made-up faults, serial numbers and times, so you can try the search, site status, equipment database and time log.</li><li>Each one is marked <b>TEST</b>. Loading them again replaces the old set.</li><li>Tap <b>Delete test tickets</b>, then tap again to confirm, to remove them all. Your own tickets are not touched.</li></ul>`},
+ {t:`Making a backup`,k:`backup back up save copy file json files icloud photos`,h:`<ol><li>On the home screen, tap <b>Backup and restore</b>.</li><li>Leave <b>Include survey photos</b> ticked to save the photos too. Untick it for a smaller file.</li><li>Tap <b>Back up now</b>.</li><li>Your phone asks where to save the file. Choose <b>Save to Files</b>, and pick iCloud Drive if you can so a copy lives off the phone.</li></ol><p class='note'>The file is named like \u201cToolkit backup 2026-12-18.json\u201d. It holds your tickets, surveys and, if ticked, photos. A backup with photos can be large.</p>`},
+ {t:`Restoring a backup`,k:`restore backup recover new phone replace add merge`,h:`<ol><li>Tap <b>Backup and restore</b> on the home screen, then <b>Restore from backup</b>, and choose the backup file.</li><li>The app shows what is in it. Tap <b>Add to what is here</b> to keep your current tickets and add anything missing. This is the safe choice, and you can do it more than once without making duplicates.</li><li>Or tap <b>Replace everything</b>, then tap again to confirm, to make this phone match the backup exactly.</li></ol><p class='note'>If the backup has no photos, Replace leaves the photos already on this phone alone.</p>`},
+ {t:`How often to back up`,k:`how often backup reminder week`,h:`<ul><li>Back up at the end of each working day, or after a survey.</li><li>The Backup and restore button on the home screen shows when you last backed up, and turns red when it was over a week ago.</li><li>Before you change phone, clear Safari data or delete the app, make a backup and check the file is saved in Files.</li></ul>`}
+]},
+{id:'tickets',t:`Service tickets`,s:[
+ {t:`Making a ticket`,k:`new ticket create add category template location time call number save court council pava`,h:`<ol><li>Open <b>Service tickets</b>. You start on the <b>New ticket</b> tab.</li><li>Pick the <b>category</b> (Court, Council or PAVA) and the <b>template</b>. PAVA only has Site Attendance.</li><li>Fill in the <b>location</b>: name, type, Court or Hearing Room, and room. Names you have used before appear as you type.</li><li>Check the <b>time on site</b>. The start time fills in for you. Add the end time when you finish.</li><li>Add a <b>call number</b> if you have one.</li><li>Fill in the template headings.</li><li>Under <b>Further service actions</b>, type the actions or tick <b>No further action</b>.</li><li>Tap <b>Save ticket</b>. A \u201cTicket saved\u201d message appears and the form clears.</li></ol><p class='note'>If your last ticket was saved today, a new ticket keeps its location. On a different day the form starts blank.</p>`},
+ {t:`Location examples`,k:`location name type court hearing room room number example`,h:tb(['Name','Type','Court / Hearing Room','Room','Shows as'],[['Southend','Magistrates','Court','1','Southend Magistrates Court 1'],['Central','Family','Court','8','Central Family Court 8'],['East London Employment','Tribunals','Court','15','East London Employment Tribunals Court 15'],['Central','Family','Hearing Room','8','Central Family Hearing Room 8']])+`<p class='note'>Leave Type on \u201cnone\u201d and the room blank when they do not apply, such as for PAVA.</p>`},
+ {t:`The three templates`,k:`templates site attendance preventative maintenance remote support headings pm`,h:tb(['Template','Used for','Headings'],[['Site Attendance','Court, Council and PAVA','Location, Description, Solution, Further service actions'],['Preventative Maintenance','Court and Council','Location, Serial number/asset tag (PC, Screen, Preamp), DAR and accessories, Recording, Archiving, Notes, Further service actions'],['Remote Support','Court and Council','Location, Description, Solution, Further service actions']])+`<p class='note'>On Preventative Maintenance, tick <b>None</b> under Notes to print \u201cNone\u201d.</p>`},
+ {t:`Serial numbers and the camera button`,k:`serial number asset tag camera photo scan text pc screen preamp save to photos`,h:`<ul><li>Tap the <b>\ud83d\udcf7</b> next to a serial field to take a photo or choose one. A small preview appears under the fields.</li><li>Tap <b>Save to Photos</b> and choose <b>Save Image</b> to keep a copy in your iPhone\u2019s Photos.</li><li>The app does not read the number from the photo. Tap and hold in the serial field and choose <b>Scan Text</b> to point the camera at the label and fill it in.</li><li>The photo is not stored in the ticket.</li></ul>`},
+ {t:`Copying a ticket to your work app`,k:`copy paste share notes backup pdf work service app`,h:`<ol><li>Go to the <b>Search</b> tab and tap the ticket to open it.</li><li>Tap <b>Copy ticket</b>. The button says \u201cCopied\u201d.</li><li>Paste it into your work service app.</li></ol><ul><li><b>Share</b> opens the iPhone share sheet. Choose <b>Notes</b> to keep a backup copy.</li><li><b>Save as PDF</b> makes an A4 PDF of the ticket.</li></ul><p class='note'>The copy uses your template headings and order. The date, time on site and call number are not copied.</p>`},
+ {t:`Finding old tickets`,k:`search find filter old tickets site status system healthy further actions`,h:`<ul><li>Open the <b>Search</b> tab. The box searches site names, rooms, serial numbers, findings and call numbers.</li><li>Use the drop-downs for template, Court or Hearing Room and room. The category buttons and type menu appear once you have saved tickets.</li><li>Tickets are grouped by building with the newest first. Each building has a <b>Site status</b> panel. It uses only the latest <b>Site Attendance</b> ticket for that building, so Preventative Maintenance and Remote Support tickets never change it.</li><li>If that ticket says <b>No further action</b>, the panel shows <b>System healthy</b>. Otherwise it shows that ticket\u2019s further service actions, until you tap <b>Actions done</b> on it or save a newer Site Attendance ticket.</li><li>Each ticket\u2019s title line shows <b>Unhealthy</b> in red while it has further service actions that are not done, and <b>Healthy</b> in green otherwise. Tap <b>Actions done</b> inside the ticket to turn it back to Healthy.</li><li>Times and call numbers show on each ticket\u2019s title line, so you can see them while you scroll.</li></ul>`},
+ {t:`Replacement equipment`,k:`replace replacement replacing needs replacing replaced faulty swap swapped dvd drive cd burner serial new unit changed type make model`,h:`<ol><li>Tick <b>Replacement equipment</b> on any ticket. The section stays closed until you do.</li><li>For each item enter the <b>Type</b> (for example DVD drive), the <b>Make</b> and the <b>Model</b>.</li><li>On Site Attendance and Preventative Maintenance, tick <b>Has been replaced</b> if you swapped it, then enter the faulty serial and the new serial. If you did not replace it, say what is needed instead.</li><li>On Remote Support there is no replaced tick, because nothing can be swapped remotely. Just enter what is needed.</li><li>Tap <b>+ Add another</b> for more items.</li></ol><p class='note'>In the copied ticket, replaced items read <b>Faulty [type], [serial]</b> then <b>Replacement [type], [serial]</b>. On Site Attendance they sit in SOLUTION. On Preventative Maintenance they sit under LOCATION, in a REPLACEMENT section. Items not replaced are listed under What\u2019s needed in FURTHER SERVICE ACTIONS, below anything you typed, for example \u201c1 DVD drive needs replacing\u201d, and this overrides No further action. Replaced units also go into the Equipment database, with the faulty one marked as replaced.</p>`},
+ {t:`Items needed and engineer attendance`,k:`needed replace items tick what’s needed site engineer attendance engineers hours time further service actions order parts`,h:`<ol><li>At the bottom of any ticket, under Further service actions, tick <b>Items need replacing</b> and tick each item that needs replacing. Tick the number box that appears to say how many (for example Microphone x 2).</li><li>Use <b>Anything else</b> for items that are not on the list.</li><li>Tick <b>Site engineer attendance</b>, choose how many engineers (1 to 10) and the hours for the whole job. Tap 1, 2, 4 or 8, or type your own, such as 6.5.</li></ol><p class='note'>All of this is copied at the bottom of Further service actions, under anything you typed there: a <b>What’s needed</b> list, then the engineer attendance line. On a Preventative Maintenance ticket, Laptop and Desktop change which items you see. Ticking No further action or No issues found clears this section.</p>`},
+ {t:`Editing a ticket`,k:`edit change fix correct amend update mistake typo ticket`,h:`<ol><li>Search for the ticket and open it.</li><li>Tap <b>Edit</b>. The ticket opens in the form with everything filled in.</li><li>Change what you need, including the location, times, call number and serials.</li><li>Tap <b>Save changes</b>. Tap <b>Cancel</b> to leave it as it was.</li></ol><p class='note'>The date the ticket was created stays the same, so it keeps its place in the list. If you change the further service actions, the ticket counts as open again.</p>`},
+ {t:`Multiple courts on one ticket`,k:`multiple courts rooms several court hearing room location extra`,h:`<ol><li>Fill in the name, type, Court or Hearing Room and room as normal for the first room.</li><li>Tick <b>Multiple courts</b>.</li><li>For each extra room, choose Court or Hearing Room and type the number. Tap <b>+ Add another room</b> for more.</li></ol><p class='note'>The copied ticket shows the name and type first, then each room on its own line underneath.</p>`},
+ {t:`PM checklist`,k:`pm preventative maintenance checklist healthy not healthy all healthy no issues found not applicable issues further service actions`,h:`<ol><li>On a Preventative Maintenance ticket, tick <b>No issues found</b> at the top for a fully healthy ticket. It ticks every check as healthy, plus No further action.</li><li>Or go section by section. Tick <b>All healthy</b> for a section, or tick <b>Healthy</b>, <b>Not healthy</b> or <b>N/A</b> on each check.</li><li>Tick <b>Not healthy</b> and an Issues box opens. Fill in the issue, a description and the next steps, and tap <b>+ Add new issue</b> for more.</li><li>Every issue is added to Further service actions as its own bullet point. You can still type your own wording there.</li><li>For C and D drive, type the free space. If it is low, tick Not healthy, type what you found, then tick Recordings older than 3 years deleted and type the space now.</li></ol><p class='note'>On a PM ticket, tick <b>Laptop</b> or <b>Desktop</b> at the top of the serial numbers. Laptop removes the screen serial and the screen check.</p><p class='note'>Anything you leave unticked stays out of the copied ticket. Healthy puts the normal wording in. Not healthy puts nothing in that spot, only the issue. N/A leaves that check out of the ticket.</p>`},
+ {t:`Deleting a ticket`,k:`delete remove ticket edit`,h:`<p>Open the ticket and tap <b>Delete</b>. The button changes to \u201cTap again to delete\u201d. Tap it again to confirm. Deleting cannot be undone.</p><p class='note'>To fix a mistake instead, use <b>Edit</b> on the ticket.</p>`}
+]},
+{id:'lookup',t:`Look up`,s:[
+ {t:`Searching and opening cards`,k:`look up search cards open find`,h:`<ul><li>Type a word in the search box, such as <b>tesira</b>, <b>xlr</b>, <b>appdata</b> or <b>100V</b>.</li><li>Tap a card to open it. Tap its title again to close it.</li><li>While you search, the matching cards open on their own.</li></ul>`},
+ {t:`What is in Look up`,k:`contents list cards wiring diagrams nti fluke dar pava windows commands`,h:tb(['Group','Cards'],[['Wiring and diagrams','XLR, jack, RJ45, Speakon, RCA and 3.5 mm, DMX and MIDI, soldering tips'],['Test equipment','NTI Minirator MR-PRO impedance test, Fluke 115 leads, continuity and resistance, AC and DC voltage, earth checks, typical open and short readings, phantom power'],['DAR and court audio','Typical FTR court PC, FTR Gold programs, Focusrite and MOTU interfaces, Biamp, Symetrix and Ecler, court microphones and signal path, Tesira channel map, troubleshooting workflows'],['PAVA','Equipment guide, TOA and VIGIL installation records, ASL fault log'],['Software and Windows','Common software and versions, known faults and fixes, Run commands, Command Prompt, shortcuts']])},
+ {t:`Using the test guides safely`,k:`safety test dead isolate readings spec limits typical`,h:`<ul><li>Test dead unless a card says otherwise. Isolate and disconnect first.</li><li>Readings in the guides are typical figures, not specifications. Compare them with your site records or a known-good unit.</li><li>Records marked \u201chistorical\u201d or \u201cone install\u201d came from a single site. They are examples, not standards.</li></ul>`}
+]},
+{id:'calc',t:`Calculator`,s:[
+ {t:`Ohm\u2019s law`,k:`ohm volts amps ohms watts calculate`,h:`<p>Fill in any two of volts, amps, ohms and watts. The other two appear underneath.</p>`},
+ {t:`Amp overload check`,k:`amp overload rating load watts impedance percent headroom`,h:`<ol><li>Enter the <b>amp rating</b> in watts.</li><li>Enter the <b>load</b> in watts, or enter the line volts and the impedance and it works the load out.</li></ol><p>You get the load, the amp rating and the percentage used. Up to 80% reads <b>OK</b>, 80 to 100% reads <b>Close to the limit</b> and over 100% reads <b>Overloaded</b>.</p>`},
+ {t:`100 V and 70 V line load`,k:`100v 70v line speaker taps watts impedance current`,h:`<ol><li>Choose a 100 V or 70 V line.</li><li>Add up every speaker tap on the line and enter the total watts.</li></ol><p>It shows the line impedance, the line current and a suggested amp size with 20% headroom. The table underneath gives the impedance for common taps on a 100 V line.</p>`},
+ {t:`Audio levels`,k:`dbu dbv audio levels mic line talking level 100v 70v`,h:`<p>A reference table of common levels (0 dBu, +4 dBu, \u221210 dBV and 0 dBV), with notes on mic level, line level and 100 V line level, and the normal talking level at a court microphone.</p>`}
+]},
+{id:'survey',t:`Survey photos`,s:[
+ {t:`Starting a survey`,k:`new survey folder subfolder name type room court hearing`,h:`<ol><li>Open <b>Survey photos</b> and tap <b>New survey folder</b>.</li><li>Pick <b>Court</b>, <b>Council</b> or <b>PAVA</b>, enter the <b>name</b> and the <b>type</b> (greyed out for Council), then tap <b>Create folder</b>.</li><li>Create the first <b>subfolder</b>: choose the type, Court or Hearing Room, and the room number. If the last room was a number, the next one is filled in for you.</li><li>Tap <b>Create subfolder</b>. A subfolder is named like \u201cSouthend Magistrates Court 3\u201d.</li></ol>`},
+ {t:`Taking and adding photos`,k:`take photo camera library add multiple delete`,h:`<ul><li><b>Take photo</b> opens the camera. <b>From Photos</b> lets you choose several photos at once.</li><li>Photos save straight away and are shrunk to save space.</li><li>Tap the <b>\u00d7</b> on a photo to delete it.</li></ul>`},
+ {t:`Viewing photos`,k:`view photo full size thumbnail arrows`,h:`<p>Tap a photo to see it full size. Use the arrows to move through the folder and the <b>\u00d7</b> at the top to close it.</p>`},
+ {t:`Saving, leaving and coming back`,k:`save exit new subfolder reopen open add later folders list`,h:`<ul><li><b>Save and exit</b> takes you back to the list of surveys.</li><li><b>Save and new subfolder</b> moves on to the next room.</li><li>To add more later, tap <b>Open or add photos</b> on the survey, then <b>View / add photos</b> on a subfolder.</li></ul>`},
+ {t:`Downloading a survey`,k:`download zip all folder photos names files drive`,h:`<ul><li><b>Download all (zip)</b> on the survey makes one zip with a folder for the survey and a subfolder for each room.</li><li><b>Download folder</b> does the same for one subfolder.</li><li>Photos are named like \u201cSouthend Magistrates Court 3 001.jpg\u201d.</li><li>Your phone asks you to confirm the save.</li></ul><p class='note'>Photos stay inside the app, not in your Photos library. Download the zip after each survey so you have a copy.</p>`},
+ {t:`Searching and deleting`,k:`search survey folders date range filter delete remove`,h:`<ul><li>The survey list searches names, types and rooms. Use the first drop-down to show only Court, Council or PAVA surveys, and the second to narrow by court type. The type drop-down greys out for Council, because council sites have no court type.</li><li>You can also filter by a from and to date.</li><li>To delete a whole survey, open it and tap <b>Delete survey</b>, then tap again to confirm. Its photos are deleted too.</li></ul>`}
+]},
+{id:'trouble',t:`Troubleshooting`,s:[
+ {t:`Share, PDF or zip will not save`,k:`share pdf zip download save not working permission blocked claude`,h:`<ul><li>Saving a PDF, zip or backup needs the app\u2019s file-saving permission. Accept the prompt if one appears.</li><li>Share and downloads can be blocked while the app is opened inside the claude.ai link. If that happens, use <b>Copy ticket</b> instead.</li><li>The PDF and zip tools load from the internet the first time, so you need a signal.</li></ul>`},
+ {t:`\u201cCan\u2019t show this photo\u201d`,k:`photo cannot show question mark broken thumbnail`,h:`<p>The app could not read the stored photo. Delete it with the <b>\u00d7</b> and take it again.</p>`},
+ {t:`My tickets or photos are missing`,k:`missing gone lost data safari home screen cleared storage`,h:`<ul><li>Check you opened the app from the same place as before. The Home Screen icon and Safari keep separate copies.</li><li>If Safari\u2019s website data was cleared, the saved tickets and photos are gone.</li><li>If you have a backup file, tap <b>Backup and restore</b> on the home screen, then <b>Restore from backup</b>.</li></ul>`},
+ {t:`The app needs a signal`,k:`offline signal internet wifi no signal basement`,h:`<p>For now the app needs a connection to open. An offline version needs the app to be hosted on its own address, which is planned.</p>`}
+]}
+];
+function gtext(h){return h.replace(/<[^>]+>/g,' ')}
+function drawG(openId){var q=$('gq').value.toLowerCase().trim(),h='';
+ $('gidx').innerHTML=G.map(function(g){return '<button class="chip" data-g="'+g.id+'">'+g.t+'</button>'}).join('');
+ $('gback').hidden=!gp;if(gp)$('gback').textContent='\u2039 Back to '+TITLES[gp];
+ if(q){G.forEach(function(g){g.s.forEach(function(x){if((g.t+' '+x.t+' '+x.k+' '+gtext(x.h)).toLowerCase().indexOf(q)>=0)h+='<details class="card" open><summary><b>'+x.t+'</b> <span class="note">'+g.t+'</span></summary>'+x.h+'</details>'})});
+  h=h||'<div class="empty">Nothing found. Try another word.</div>'}
+ else G.forEach(function(g){h+='<details class="card" id="g_'+g.id+'"'+(g.id==openId?' open':'')+'><summary><b>'+g.t+'</b></summary>'+g.s.map(function(x){return '<details class="gs"><summary>'+x.t+'</summary>'+x.h+'</details>'}).join('')+'</details>'});
+ $('glist').innerHTML=h}
+$('gq').oninput=function(){drawG()};
+$('gidx').onclick=function(e){var g=e.target.dataset.g;if(!g)return;$('gq').value='';drawG(g);var el=$('g_'+g);if(el)el.scrollIntoView()};
+$('gback').onclick=function(){var t=gp;gp=null;tab(t||'home')};
+$('help').onclick=function(){var s=document.body.dataset.s;
+ if(s=='gde'){$('gq').value='';drawG();window.scrollTo(0,0);return}
+ gp=s=='home'?null:s;tab('gde');$('gq').value='';var id=PRE[s]||'start';drawG(id);var el=$('g_'+id);if(el)el.scrollIntoView()};
+
+drawTix();drawJobs();drawNotes();drawRef();drawSvy();bkInfo();drawMM();$("tnew").onclick();
+var h=(location.hash||"").slice(1);if(TABS.indexOf(h)>=0)tab(h);
+window.addEventListener("hashchange",function(){var x=location.hash.slice(1);if(TABS.indexOf(x)>=0)tab(x)});
+})();
+</script>
+</body>
+</html>
+
+<script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
+</body></html>
