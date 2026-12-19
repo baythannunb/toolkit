@@ -1,11 +1,12 @@
 /* Engineer's Toolkit offline cache. Change the version number each release so phones pick up the update. */
-var CACHE='toolkit-5.6';
+var CACHE='toolkit-5.7';
 var FILES=['./','index.html','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','lib/jspdf.umd.min.js','lib/jszip.min.js'];
 self.addEventListener('install',function(e){e.waitUntil(caches.open(CACHE).then(function(c){return c.addAll(FILES)}).then(function(){return self.skipWaiting()}))});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k!==CACHE}).map(function(k){return caches.delete(k)}))}).then(function(){return self.clients.claim()}))});
 self.addEventListener('fetch',function(e){
  if(e.request.method!=='GET')return;
  if(new URL(e.request.url).origin!==location.origin)return;
+ if(new URL(e.request.url).pathname.slice(-12)==='version.json')return;
  var nav=e.request.mode==='navigate'||/\/(index\.html)?$/.test(new URL(e.request.url).pathname);
  if(nav){/* pages: newest copy first, so an update shows on the next open; the saved copy is used offline or on a slow signal */
   e.respondWith(new Promise(function(res){var done=false;
