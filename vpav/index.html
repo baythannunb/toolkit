@@ -1419,7 +1419,7 @@ function tlWarn(k){var D=TL.days[k];if(!D||D.ev.length<2)return '';var e=D.ev.fi
  return w.length?'<p class="note warn">'+esc(w.join(' '))+'</p>':''}
 
 var WX={};try{WX=JSON.parse(localStorage.getItem('tk-wx')||'{}')||{}}catch(e){}
-var APPD='19 December 2026',PREFV=4,PF=(function(){var p=null;try{p=JSON.parse(localStorage.getItem('tk-prefs')||'null')}catch(e){}return p&&typeof p==='object'&&!Array.isArray(p)?p:{}})();
+var APPD='20 December 2026',PREFV=4,PF=(function(){var p=null;try{p=JSON.parse(localStorage.getItem('tk-prefs')||'null')}catch(e){}return p&&typeof p==='object'&&!Array.isArray(p)?p:{}})();
 function pfSave(){try{localStorage.setItem('tk-prefs',JSON.stringify(PF))}catch(e){}}
 var HM_ORD0=['tix','tlog','sct','svy','ref','calc','db','cat','gde','bkp'],HM_HID0=['ref','calc','db','cat','gde','bkp'];
 /* preferences are versioned: a new version only adds keys it needs, it never resets old ones */
