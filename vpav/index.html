@@ -95,7 +95,7 @@ if(!window.claude){window.claude={use:function(n){return Promise.resolve(n==='do
 </script>
 </head>
 <body data-s="home">
-<header><div class='hdrlogo lgi' aria-hidden='true'></div><h1 aria-label='VP-AV Engineer’s Toolkit, version 6.1.4'><span class='w1'>ENGINEERS</span><span class='w2'>TOOLKIT</span><span class='sub2' id='ver'>Version 6.1.4</span></h1><button id="menu" type="button" aria-label="Menu" aria-haspopup="true">☰</button><button id="help" type="button" aria-label="Help: open the user guide">?</button></header>
+<header><div class='hdrlogo lgi' aria-hidden='true'></div><h1 aria-label='VP-AV Engineer’s Toolkit, version C6.1.4'><span class='w1'>ENGINEERS</span><span class='w2'>TOOLKIT</span><span class='sub2' id='ver'>Version C6.1.4</span></h1><button id="menu" type="button" aria-label="Menu" aria-haspopup="true">☰</button><button id="help" type="button" aria-label="Help: open the user guide">?</button></header>
 <div id="bar" hidden><button id="back">‹ Home</button><span id="btitle"></span></div>
 <div id="mnu" hidden><button type="button" data-go="set">Settings</button><button type="button" data-go="bkp">Backup and restore</button><button type="button" data-go="gde">User guide</button></div>
 <div id="pfo" hidden role="dialog" aria-label="Setup">
@@ -1523,7 +1523,7 @@ function pfLoc(on,cb){
 var PFS=['cs','loc','mi','ar','th','hm','ab'],PFI=0;
 function pfSumUI(){var sv=(typeof SS!=='undefined'&&SS&&SS.rt),h=hmOrder().filter(function(i){return hmHide().indexOf(i)<0}).map(function(i){return HM_N[i]||i});
  var t=[['Location weather',PF.loc===true?'on':'off'],['Mileage',PF.miles===true?'on':'off'],['Appearance',{light:'Light',dark:'Dark',auto:'Follow device'}[PF.theme||'dark']],['Home screen',h.length?h.join(', '):'no sections'],['Area',arMine().length?arMine().join(', '):'not set'],['Cloud sync',sv?'signed in':'not signed in (the app works fully on this phone)']];
- $('pfo_sum').textContent=t.map(function(x){return x[0]+': '+x[1]+'.'}).join(' ');$('pfo_ver').textContent='Version '+APPV+'.4'+'.'+(sv?' Tap Finish and these settings are backed up to your cloud login.':'')}
+ $('pfo_sum').textContent=t.map(function(x){return x[0]+': '+x[1]+'.'}).join(' ');$('pfo_ver').textContent='Version C'+APPV+'.4'+'.'+(sv?' Tap Finish and these settings are backed up to your cloud login.':'')}
 function pfStep(n){PFI=Math.max(0,Math.min(PFS.length-1,n));var o=$('pfo');[].forEach.call(o.querySelectorAll('.pfs'),function(d){d.hidden=d.getAttribute('data-s')!==PFS[PFI]});
  $('pfs_n').textContent='Step '+(PFI+1)+' of '+PFS.length;$('pfo_back').hidden=PFI===0;$('pfo_go').textContent=PFI===PFS.length-1?'Finish':'Next';$('pfo_skip').hidden=PFI===PFS.length-1;
  if(PFS[PFI]==='ab')pfSumUI();o.scrollTop=0;try{window.scrollTo(0,0)}catch(e){}}
@@ -1533,14 +1533,14 @@ function pfNext(){var k=PFS[PFI];function adv(){if(PFI>=PFS.length-1){pfFin();re
  if(k==='loc'){var want=$('pfo_loc').checked;if(want&&PF.loc!==true){pfLoc(true,adv)}else{if(!want&&PF.loc===true){PF.loc=false;pfSave();drawHome()}adv()}return}
  if(k==='ar'){PF.areas=[].map.call(document.querySelectorAll('#pfo_ar [data-arc]:checked'),function(i){return i.getAttribute('data-arc')});pfSave();adv();return}  if(k==='mi'){PF.miles=$('pfo_mi').checked;PF.homepc=$('pfo_hpc').value.trim();pfSave();if(PF.miles&&navigator.geolocation){try{navigator.geolocation.getCurrentPosition(function(){},function(){},{timeout:8000,maximumAge:120000})}catch(e){}miSweep()}pfUI();adv();return}
  adv()}
-function abUI(){var v=$('ab_ver');if(!v)return;v.textContent='Version '+APPV+'.4'+(APPD?' \u00b7 Last updated '+APPD:'')+'.';$('ab_rel').innerHTML=RELN.map(function(r){return '<li><b>'+r[0]+':</b> '+esc(r[1])+'</li>'}).join('')}
+function abUI(){var v=$('ab_ver');if(!v)return;v.textContent='Version C'+APPV+'.4'+(APPD?' \u00b7 Last updated '+APPD:'')+'.';$('ab_rel').innerHTML=RELN.map(function(r){return '<li><b>'+r[0]+':</b> '+esc(r[1])+'</li>'}).join('')}
 function cmpv(a,b){a=String(a).split('.');b=String(b).split('.');for(var i=0;i<3;i++){var x=+a[i]||0,z=+b[i]||0;if(x!==z)return x>z?1:-1}return 0}
 var UPDT=0;
 function updSafe(){var po=$('pfo');return document.body.dataset.s==='home'&&(!po||po.hidden)&&!EDIT&&(typeof tFresh!=='function'||tFresh())}
 function autoUpd(v){try{if(!updSafe())return;if(sessionStorage.getItem('tk-autoupd')===v)return;sessionStorage.setItem('tk-autoupd',v)}catch(e){return}toast('Updating to version '+v+'\u2026');refreshApp()}
 function updPoll(){if(document.hidden||Date.now()-UPDT<60000)return;UPDT=Date.now();updCheck()}
 document.addEventListener('visibilitychange',function(){if(!document.hidden)updPoll()});window.addEventListener('online',function(){updPoll()});setInterval(updPoll,1800000);
-function updCheck(){if(navigator.onLine===false)return;try{fetch('version.json?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){var bn=$('updban');if(!bn)return;if(j&&j.v&&cmpv(j.v,APPV)>0){$('updt').textContent='A new version ('+j.v+'.4) is available.';bn.hidden=false;autoUpd(j.v)}else bn.hidden=true}).catch(function(){})}catch(e){}}
+function updCheck(){if(navigator.onLine===false)return;try{fetch('version.json?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){var bn=$('updban');if(!bn)return;if(j&&j.v&&cmpv(j.v,APPV)>0){$('updt').textContent='A new version (C'+j.v+'.4) is available.';bn.hidden=false;autoUpd(j.v)}else bn.hidden=true}).catch(function(){})}catch(e){}}
 function syChip(t){var f=window.__tkRecState;if(!f||t.test)return '';var s=f('ticket',t.id),L={ok:['Synced','ok'],wt:['Waiting to sync','wt'],bad:['Sync failed','bad'],loc:['Saved on this phone','']};var x=L[s];return (x?' <span class="sy '+x[1]+'">'+x[0]+'</span>':'')+(t.conflict?' <span class="sy wt">Copy from another phone</span>':'')}
 
 var WXN={0:['\u2600\ufe0f','Clear'],1:['\ud83c\udf24\ufe0f','Mainly clear'],2:['\u26c5','Partly cloudy'],3:['\u2601\ufe0f','Overcast'],45:['\ud83c\udf2b\ufe0f','Fog'],48:['\ud83c\udf2b\ufe0f','Fog'],51:['\ud83c\udf26\ufe0f','Light drizzle'],53:['\ud83c\udf26\ufe0f','Drizzle'],55:['\ud83c\udf26\ufe0f','Heavy drizzle'],56:['\ud83c\udf27\ufe0f','Freezing drizzle'],57:['\ud83c\udf27\ufe0f','Freezing drizzle'],61:['\ud83c\udf27\ufe0f','Light rain'],63:['\ud83c\udf27\ufe0f','Rain'],65:['\ud83c\udf27\ufe0f','Heavy rain'],66:['\ud83c\udf27\ufe0f','Freezing rain'],67:['\ud83c\udf27\ufe0f','Freezing rain'],71:['\u2744\ufe0f','Light snow'],73:['\u2744\ufe0f','Snow'],75:['\u2744\ufe0f','Heavy snow'],77:['\u2744\ufe0f','Snow grains'],80:['\ud83c\udf26\ufe0f','Showers'],81:['\ud83c\udf27\ufe0f','Showers'],82:['\ud83c\udf27\ufe0f','Heavy showers'],85:['\u2744\ufe0f','Snow showers'],86:['\u2744\ufe0f','Snow showers'],95:['\u26c8\ufe0f','Thunderstorm'],96:['\u26c8\ufe0f','Thunderstorm'],99:['\u26c8\ufe0f','Thunderstorm']};
